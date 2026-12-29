@@ -6,10 +6,45 @@
 <title>轨绘 | 地铁线路发展史合成器</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="start.css">
+<link rel="stylesheet" href="tutorial.css">
 </head>
-<body>
+<body class="starting">
+<section id="welcome" aria-label="轨绘起始页">
+  <div id="startPane">
+    <div class="mast"><img src="logo.svg" width="38" height="38" alt=""><strong>轨绘</strong><span>地铁线路发展史合成器</span></div>
+    <div class="startBody">
+      <h1>从哪座城市出发？</h1>
+      <p>选择一座城市，在真实地图上绘制你的第一条线路。</p>
+      <form id="startSearch">
+        <i data-i="search"></i>
+        <input type="search" id="startCity" placeholder="输入城市名、拼音或英文" aria-label="选择城市" autocomplete="off" maxlength="80" required>
+        <button class="primary" type="submit">加载地图<i data-i="arrow"></i></button>
+      </form>
+      <div id="quickPicks" aria-label="快速选择城市">
+        <button>徐州</button><button>上海</button><button>南京</button><button>广州</button><button>成都</button>
+      </div>
+      <button class="startChoice" data-act="tutorial">
+        <span class="courseGlyph"><i data-i="guide"></i></span>
+        <span><b>新手教程</b><small>在练习地图上学会设站、换乘和导出视频</small></span>
+        <i data-i="right"></i>
+      </button>
+      <button class="startChoice" id="resumeProject" data-act="resume" hidden>
+        <span class="courseGlyph"><i data-i="history"></i></span>
+        <span><b>继续编辑</b><small class="ellipsis" id="resumeTitle"></small></span>
+        <i data-i="right"></i>
+      </button>
+    </div>
+    <div id="startActions">
+      <button data-act="load"><i data-i="open"></i>打开工程</button>
+      <button data-act="new"><i data-i="plus"></i>架空城市</button>
+      <button data-act="start-demo"><i data-i="map"></i>澜江示例</button>
+    </div>
+  </div>
+  <div class="startArt" aria-hidden="true"></div>
+</section>
 <header>
-  <a class="brand" href="#" data-act="help" title="轨绘使用说明"><img src="logo.svg" alt="">轨绘</a>
+  <a class="brand" href="#" data-act="home" title="返回起始页"><img src="logo.svg" alt="">轨绘</a>
   <div class="divider"></div>
   <button class="project" data-act="project" title="新建、打开或保存工程"><span id="projectName">载入工程</span><i data-i="down"></i></button>
   <span id="saveState" role="status"></span>
@@ -81,5 +116,7 @@
 <script src="dialogs.js"></script>
 <script src="export.js"></script>
 <script src="city-ui.js"></script>
+<script src="start.js"></script>
+<script src="tutorial.js"></script>
 <script>boot()</script>
 </body></html>

@@ -16,11 +16,12 @@ function openStore(){
 let saveTimer,dirty=false;
 function storeProject(){
   clearTimeout(saveTimer);dirty=false;
+  if(inTutorial()){$('saveState').textContent='练习工程';return}
   if(!db){$('saveState').textContent='请手动另存';return}
   $('saveState').textContent='正在保存';
   const tx=db.transaction('working','readwrite');
   tx.objectStore('working').put(project,'current');
-  tx.oncomplete=()=>$('saveState').textContent='已存至本机';
+  tx.oncomplete=()=>{if(!inTutorial())$('saveState').textContent='已存至本机'};
   tx.onabort=()=>{$('saveState').textContent='保存失败';note('本机存储空间不足，请立即另存工程')};
 }
 // Keep immutable data URLs shared so a PDF or city bitmap is not copied for every edit.
@@ -137,7 +138,7 @@ Object.assign(actions,{
 });
 modal.oncancel=e=>{if(rendering)e.preventDefault()};
 document.addEventListener('keydown',e=>{
-  if(!book||modal.open||e.isComposing)return;
+  if(!book||atStart()||modal.open||e.isComposing||inTutorial())return;
   const key=e.key.toLowerCase(),control=e.ctrlKey||e.metaKey;
   if(control&&key==='s'){e.preventDefault();document.activeElement?.blur();actions.save();return}
   if(e.target.matches('input,select,textarea,[contenteditable]')){
@@ -161,12 +162,16 @@ window.addEventListener('beforeunload',e=>{
 async function loadProject(p,isNew=false){
   await assets.prepare(p);
   if(project){remember();setMusic(null)}
+  else if(startDraft&&startDraft!==p&&!inTutorial()){
+    undoStack.push({project:startDraft,eventId:startDraft.events[0]?.id||'',pointId:''});
+  }
+  if(!inTutorial())startDraft=null;
+  document.body.classList.remove('starting');
   project=p;eventId=project.events[0]?.id||'';pointId='';mode=isNew?'station':'select';now=0;
   switchMode(false);refresh({save:false});fitMap();storeProject();
 }
 async function boot(){
-  let p;
-  try{p=await openStore()}catch{note('浏览器未启用本机存储，请使用另存工程')}
-  try{await loadProject(p||example())}catch(err){console.error(err);db=null;await loadProject(example());note('草稿未能加载，本次关闭自动保存。请手动另存工程。')}
-  new ResizeObserver(()=>{if(!watch)sizeMap();paintTrack()}).observe($('work'));
+  try{startDraft=await openStore()}catch{note('本机存储不可用，请用 Ctrl+S 另存工程')}
+  showStart();
+  new ResizeObserver(()=>{if(!book||atStart())return;if(!watch)sizeMap();paintTrack()}).observe($('work'));
 }

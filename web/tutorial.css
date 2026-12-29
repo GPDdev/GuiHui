@@ -1,0 +1,46 @@
+#guideSpot{z-index:60;position:fixed;pointer-events:none;border-radius:10px;outline:3px solid #00d2a7;box-shadow:0 0 0 150vmax #061f22a1,0 0 0 5px #ffffffa8}
+#guideSpot.mapSpot{border-radius:50%;box-shadow:0 0 0 150vmax #092e3566,0 0 0 6px white;border:3px solid white;outline-color:#009176;background:#66ffe838}
+#guideSpot.mapSpot:before,#guideSpot.mapSpot:after{content:'';position:absolute;inset:0;margin:auto;border-radius:50%}
+#guideSpot.mapSpot:before{background:#007565;border:2px solid #fff;box-shadow:0 0 0 3px #007565;width:10px;height:10px}
+#guideSpot.mapSpot:after{border:3px solid #c5fff1;animation:indicate 1.6s infinite}
+@keyframes indicate{0%{transform:scale(.73);opacity:1}90%,100%{transform:scale(1.65);opacity:0}}
+#guideSpot.watchSpot{box-shadow:0 0 0 150vmax #082d3712}
+#guideSpot.finished{background:#081f27a1;outline:0}
+#coach{position:fixed;display:block;z-index:61;width:min(333px,calc(100vw - 20px));max-height:calc(100dvh - 24px);overflow:auto;background:#fff;border:1px solid #dfe8e3;border-radius:15px;box-shadow:0 10px 45px #081d2630,0 1px 4px #23363812;padding:16px 19px 17px;color:#133532;text-align:left}
+#coach .tourTop,#coach .tourTop b,#coach .tourNav,#coach .tourSave{display:flex;align-items:center}
+#coach .tourTop b{gap:6px;color:#007565;font-size:13px}
+#coach .tourTop b svg{width:19px;height:19px}
+#coach .tourTop span{font-size:12px;letter-spacing:.06em;font-weight:600;margin-left:10px;color:#5e766f}
+#coach [data-act=tour-exit]{height:27px;margin-left:auto;padding:0 3px;font-size:12px;color:#55665f;font-weight:500}
+#coach [data-act=tour-exit] svg{height:14px;width:14px}
+#coach .tourBar{height:4px;background:#ebf1ef;margin:12px 0 17px;border-radius:4px}
+#coach .tourBar i{display:block;height:100%;background:#04967c;border-radius:4px;transition:width .16s}
+#coach h2{font-size:19px;line-height:1.45;letter-spacing:0;margin:0 0 6px}
+#coach p{font-size:14px;color:#4b635e;line-height:1.75;margin:0 0 17px}
+#coach .tourNav{gap:6px;justify-content:space-between}
+#coach .tourNav span{color:#677c77;font-size:12px}
+#coach [data-act=tour-prev]{color:#53716b;padding-left:0}
+#coach [data-act=tour-next].demoButton{color:#006b5e;background:#e3f5ee;padding:0 13px}
+#coach [data-act=tour-next].demoButton:hover{background:#d0ebe1}
+#coach [data-act=tour-next].primary{flex-direction:row-reverse}
+#coach [data-act=tour-next]:focus:not(:focus-visible){outline:none}
+#coach[data-finished]{width:min(376px,94vw);padding:22px 24px}
+#coach[data-finished] .tourSave{justify-content:space-between;gap:10px;margin-bottom:19px}
+#coach .tourSave button{flex:1;height:40px}
+#coach .doneIcon{width:42px;height:42px;border-radius:13px;background:#e5f8f1;color:var(--green);display:grid;place-items:center;margin-bottom:18px}
+#coach .doneIcon svg{height:27px;width:27px}
+#coach[data-finished] [data-act=tour-exit]{flex-direction:row-reverse;font-size:13px;color:#006858;font-weight:600}
+.touring #toast{display:none}
+.touring #toast.on{z-index:65;bottom:14px;display:block}
+.touring #saveState{color:#006858}
+@media(max-width:1180px){#coach{width:min(289px,95vw);padding:13px 16px}#coach p{font-size:13px}#coach .tourTop span{margin-left:6px}#coach .tourTop b{font-size:12px}#coach .tourNav span{font-size:11px}}
+@media(max-height:660px){#coach .tourBar{margin:7px 0 12px}#coach p{margin-bottom:10px}}
+@media(prefers-reduced-motion:reduce){#guideSpot.mapSpot:after{animation:none}}
+@media(min-width:940px) and (max-width:1180px) and (max-height:695px){
+ dialog #coach{width:clamp(182px,calc(50vw - 287px),286px);padding:12px}
+ dialog #coach .tourTop b svg,dialog #coach .tourTop [data-act=tour-exit] svg{display:none}
+ dialog #coach .tourTop{flex-wrap:wrap}
+ dialog #coach h2{font-size:16px}
+ dialog #coach .tourNav button{font-size:12px;padding:0 6px;gap:3px}
+ dialog #coach .tourNav button svg{width:13px}
+}

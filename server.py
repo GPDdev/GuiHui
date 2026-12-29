@@ -30,7 +30,7 @@ ROOT = Path(sys.executable if getattr(sys, "frozen", False) else __file__).resol
 WEB = (Path(__file__).resolve().parent / "web").resolve()
 OUTPUT = ROOT / "成片"
 PORT = 18758
-VERSION = "1.0.1"
+VERSION = "1.1.0"
 HOST = "127.0.0.1"
 APP = "metro-history-encoder"
 MB = 1024 * 1024
@@ -513,11 +513,14 @@ def matching_instance(port):
         conn.close()
 
 
-def open_editor(port, browser):
+def open_editor(port, browser, desktop_window=False):
     # Browser drafts are scoped to an origin. Remember a fallback across launches.
     key = hashlib.sha256(os.path.normcase(str(ROOT)).encode()).hexdigest()[:20]
-    state = map_tiles.CACHE.parent / "ports" / key
-    candidates = [port] if port is not None else list(range(PORT, PORT + 5))
+    # The desktop app has its own persistent profile and preferred port, independent
+    # of which folder the executable is launched from or any older browser editions.
+    state = map_tiles.CACHE.parent / "ports" / ("desktop" if desktop_window else key)
+    first = PORT + 10 if desktop_window else PORT
+    candidates = [port] if port is not None else list(range(first, first + 5))
     if port is None:
         try:
             last = int(state.read_text("ascii"))
@@ -534,7 +537,7 @@ def open_editor(port, browser):
                 webbrowser.open(f"http://{HOST}:{candidate}/")
                 return None
             continue
-        if port is None and (candidate != PORT or state.exists()):
+        if port is None and (candidate != first or state.exists()):
             try:
                 state.parent.mkdir(parents=True, exist_ok=True)
                 state.write_text(str(candidate), "ascii")
@@ -547,17 +550,27 @@ def open_editor(port, browser):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--port", type=int)
-    parser.add_argument("--no-browser", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--no-browser", action="store_true", help="只启动本机服务")
+    mode.add_argument("--browser", action="store_true", help="使用系统浏览器")
     args = parser.parse_args()
     if not (WEB / "index.html").is_file():
         raise SystemExit("找不到 web/index.html，请把启动器和 web 文件夹放在同一目录。")
     if args.port is not None and not 0 <= args.port <= 65535:
         parser.error("端口超出范围")
-    server = open_editor(args.port, not args.no_browser)
+    desktop_window = os.name == "nt" and not (args.browser or args.no_browser)
+    if desktop_window:
+        import desktop
+        if desktop.focus_existing():
+            return
+    server = open_editor(args.port, not desktop_window and not args.no_browser, desktop_window)
     if server is None:
         return
     with server:
         url = f"http://{HOST}:{server.server_port}/"
+        if desktop_window:
+            desktop.run(server, url)
+            return
         print(f"地铁线路发展史合成器\n\n  {url}\n  成片保存在 {OUTPUT}\n", flush=True)
         if server.server_port != PORT:
             print("不同端口的草稿各自保存。请按 Ctrl+S 另存重要工程，方便在其他窗口继续编辑。")
@@ -573,4 +586,12 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (OSError, RuntimeError, SystemExit) as error:
+        if (os.name == "nt" and sys.stderr is None and "--no-browser" not in sys.argv
+                and not (isinstance(error, SystemExit) and error.code == 0)):
+            import ctypes
+            ctypes.windll.user32.MessageBoxW(0, str(error), "轨绘启动失败", 0x10)
+            raise SystemExit(1) from error
+        raise

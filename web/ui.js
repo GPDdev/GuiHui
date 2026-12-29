@@ -1,6 +1,10 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const paths={
+ search:'M20 20l-4.5-4.5M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0',
+ arrow:'M4 12h16m-6-6 6 6-6 6',right:'m9 5 7 7-7 7',
+ guide:'M2 9l10-5 10 5-10 5L2 9zm4 2v5c3.5 3 8.5 3 12 0v-5m4-2v8',
+ history:'M3.5 9A9 9 0 1 1 3 15M3 4v5h5m4-2v5l3 2',
  down:'m6 9 6 6 6-6',up:'m6 15 6-6 6 6',left:'m15 5-7 7 7 7',close:'M6 6l12 12M18 6 6 18',
  plus:'M5 12h14M12 5v14',minus:'M5 12h14',
  undo:'M9 4 3 10l6 6M3 10h12a6 6 0 0 1 0 12',redo:'m15 4 6 6-6 6m6-6H9a6 6 0 0 0 0 12',

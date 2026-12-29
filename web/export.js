@@ -1,13 +1,13 @@
 'use strict';
 let jobId='',stopExport=false;
 async function api(path,data=null,method='POST'){
-  if(location.protocol==='file:')throw new Error('请在项目目录双击“启动合成器.exe”后使用此功能。');
+  if(location.protocol==='file:')throw new Error('请通过轨绘桌面程序打开编辑器。');
   const init={method};
   if(data instanceof Blob)init.body=data;
   else if(data){init.headers={'Content-Type':'application/json'};init.body=JSON.stringify(data)}
   let res;
-  try{res=await fetch(path,init)}catch{throw new Error('本地服务连接中断，请检查启动器窗口是否仍在运行。')}
-  if(!(res.headers.get('content-type')||'').includes('application/json'))throw new Error('请通过项目目录内的启动器打开合成器。');
+  try{res=await fetch(path,init)}catch{throw new Error('本地服务连接中断，请重新打开轨绘。')}
+  if(!(res.headers.get('content-type')||'').includes('application/json'))throw new Error('请通过轨绘桌面程序打开编辑器。');
   const info=await res.json();if(!res.ok||!info.ok)throw new Error(info.error||'服务请求失败');
   return info;
 }
@@ -29,7 +29,7 @@ function exportMenu(){
   api('/api/status',null,'GET').then(r=>{
     target.textContent='成片将保存到 '+r.folder;
     if(!r.ffmpeg){
-      target.innerHTML='导出需要 FFmpeg。可从 PyPI 下载约 39 MB 的 Windows 编码器，保存到本机用户目录，也可以将 ffmpeg.exe 放到启动器旁重启。'+btn('encoder','export','下载并启用 FFmpeg','','outline');
+      target.innerHTML='导出需要 FFmpeg。可从 PyPI 下载约 39 MB 的 Windows 编码器，保存到本机用户目录，也可以将 ffmpeg.exe 放到程序旁重启。'+btn('encoder','export','下载并启用 FFmpeg','','outline');
       return;
     }
     start.disabled=false;
@@ -91,7 +91,7 @@ Object.assign(actions,{
     try{
       await api('/api/encoder');
       if(!b.isConnected)return;
-      $('destination').textContent='FFmpeg 已就绪，视频会保存到启动器旁的成片文件夹。';
+      $('destination').textContent='FFmpeg 已就绪，视频会保存到程序旁的成片文件夹。';
       $('error').textContent='';
       modal.querySelector('[data-act=render]').disabled=false;
     }finally{b.disabled=false;b.textContent='下载并启用 FFmpeg'}

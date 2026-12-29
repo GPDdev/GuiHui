@@ -11,6 +11,16 @@ import server
 from playwright.sync_api import sync_playwright
 
 
+def water_tile():
+    """One synthetic water polygon, so city tests do not need the network."""
+    def field(tag, value):
+        return bytes([tag * 8 + 2, len(value)]) + value
+
+    geometry = bytes([9, 0, 0, 26, 128, 32, 0, 0, 128, 32, 255, 31, 0, 15])
+    feature = b'\x18\x03' + field(4, geometry)
+    return field(3, field(1, b'water') + field(2, feature) + b'\x78\x02')
+
+
 class StudioTest(unittest.TestCase):
     def setUp(self):
         self.dir = Path(self.enterContext(tempfile.TemporaryDirectory()))
@@ -27,7 +37,16 @@ class StudioTest(unittest.TestCase):
         p.on("console", lambda m: self.errors.append(m.text) if m.type == "error" else None)
         p.set_default_timeout(6000)
         p.goto("http://127.0.0.1:%d" % app.server_port)
-        p.get_by_text("已存至本机").wait_for()
+        p.locator("#welcome").wait_for()
+
+    def demo(self):
+        self.page.locator("#welcome [data-act=start-demo]").click()
+        self.page.locator("#welcome").wait_for(state="hidden")
+        self.page.get_by_text("已存至本机").wait_for()
+
+    def resume(self):
+        self.page.locator("#resumeProject").click()
+        self.page.locator("#welcome").wait_for(state="hidden")
 
     def click(self, name):
         self.page.locator('[data-act="%s"]:visible' % name).first.click()
@@ -42,9 +61,9 @@ class StudioTest(unittest.TestCase):
             self.click(name)
         fc.value.set_files(file)
 
-    def project(self):
+    def project(self, action="save"):
         with self.page.expect_download() as task:
-            self.click("save")
+            self.click(action)
         path = self.dir / "本地工程.rail.json"
         task.value.save_as(path)
         return json.loads(path.read_text("utf-8"))
@@ -55,8 +74,101 @@ class StudioTest(unittest.TestCase):
         self.field("title", "海城地铁", "dialog")
         self.click("create")
 
+    def test_welcome_city(self):
+        p = self.page
+        self.assertFalse(p.locator("#resumeProject").is_visible())
+        with patch("map_tiles.tile", return_value=water_tile()) as loader:
+            p.fill("#startCity", "徐州")
+            p.press("#startCity", "Enter")
+            p.locator("#cross").wait_for()
+            self.assertTrue(loader.called)
+            self.click("city-new")
+            p.locator("#welcome").wait_for(state="hidden")
+            p.locator("#cityTitle").wait_for()
+            self.assertIn("徐州", p.locator("#cityTitle").inner_text())
+            self.assertTrue(p.locator("#osmCredit").is_visible())
+            p.locator("#map").click(position={"x": 260, "y": 300})
+            self.assertEqual(p.locator("#overview b").nth(1).inner_text(), "1")
+            self.click("undo")
+            self.assertEqual(p.locator("#overview b").nth(1).inner_text(), "0")
+        self.assertEqual(self.errors, [])
+
+    def test_welcome_open_and_undo(self):
+        p = self.page
+        source = Path(__file__).resolve().parents[1] / "示例工程.rail.json"
+        data = json.loads(source.read_text("utf-8"))
+        data["title"] = "自定义线路工程"
+        with p.expect_file_chooser() as fc:
+            p.locator("#welcome [data-act=load]").click()
+        fc.value.set_files({"name": "本地文件.rail.json", "mimeType": "application/json",
+                            "buffer": json.dumps(data, ensure_ascii=False).encode("utf-8")})
+        p.locator("#welcome").wait_for(state="hidden")
+        self.assertEqual(p.locator("#projectName").inner_text(), data["title"])
+        self.assertEqual(self.project(), data)
+        self.field("date", "2012-08-19")
+        self.click("undo")
+        self.assertEqual(self.project(), data)
+        self.click("redo")
+        self.assertEqual(self.project()["events"][0]["date"], "2012-08-19")
+        self.assertEqual(self.errors, [])
+
+    def test_tutorial_preserves_draft(self):
+        p = self.page
+        self.demo()
+        self.blank()
+        p.locator("#map").click(position={"x": 260, "y": 300})
+        self.field("name", "正式工程站")
+        draft = self.project()
+        for exit_mode in ("exit", "reload"):
+            with self.subTest(exit_mode=exit_mode):
+                self.click("home")
+                p.locator("#resumeProject").wait_for()
+                p.locator("#welcome [data-act=tutorial]").click()
+                p.locator("body.touring #coach").wait_for()
+                count = p.locator("#overview b").nth(1)
+                self.assertEqual(count.inner_text(), "0")
+                spot = p.locator("#guideSpot")
+                spot.wait_for()
+                box = spot.bounding_box()
+                p.mouse.click(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+                self.assertEqual(count.inner_text(), "1")
+                if exit_mode == "exit":
+                    p.locator("#coach [data-act=tour-exit]").click()
+                else:
+                    p.reload()
+                p.locator("#welcome").wait_for()
+                self.resume()
+                self.assertEqual(self.project(), draft)
+        self.assertEqual(self.errors, [])
+
+    def test_tutorial_guided_completion(self):
+        p = self.page
+        p.locator("#welcome [data-act=tutorial]").click()
+        p.locator("body.touring #coach").wait_for()
+        finished = p.locator("#coach[data-finished]")
+        for _ in range(36):
+            if finished.is_visible():
+                break
+            p.locator("#coach [data-act=tour-next]").click()
+        self.assertTrue(finished.is_visible(), p.locator("#coach").inner_text())
+        self.assertEqual(p.locator("#overview b").all_text_contents()[:2], ["2", "5"])
+        self.assertFalse(list(server.OUTPUT.glob("*.mp4")))
+        course = self.project("tour-save")
+        line, extension, transfer, plan = course["events"]
+        self.assertEqual([line["no"], extension["no"], transfer["no"]], ["1", "1", "2"])
+        self.assertEqual(plan["type"], "plan")
+        self.assertEqual(course["introId"], line["id"])
+        stops = [pt for pt in line["points"] if pt["kind"] == "station"]
+        self.assertEqual(stops[-1]["link"], extension["points"][0]["link"])
+        self.assertEqual(stops[1]["link"], transfer["points"][0]["link"])
+        p.locator("#coach [data-act=tour-exit]").click()
+        p.locator("#welcome").wait_for()
+        self.assertFalse(p.locator("#resumeProject").is_visible())
+        self.assertEqual(self.errors, [])
+
     def test_edit(self):
         p = self.page
+        self.demo()
         self.blank()
         rect = p.locator("#map").bounding_box()
         x, y = rect['x']+180, rect['y']+220
@@ -112,12 +224,14 @@ class StudioTest(unittest.TestCase):
         p.locator(".event").nth(3).wait_for()
         p.wait_for_timeout(400)
         p.reload()
+        self.resume()
         p.locator(".event").nth(3).wait_for()
         self.assertEqual(self.project(), data)
         self.assertEqual(self.errors, [])
 
     def test_intro_and_preview(self):
         p = self.page
+        self.demo()
         self.click("settings")
         intro = p.locator("dialog [data-key=introId]")
         intro.select_option(index=0)
@@ -144,15 +258,9 @@ class StudioTest(unittest.TestCase):
         self.assertEqual(self.errors, [])
 
     def test_city_project(self):
-        # One synthetic water polygon repeated in each tile. No network needed.
-        def field(tag, value):
-            return bytes([tag * 8 + 2, len(value)]) + value
-
-        geometry = bytes([9, 0, 0, 26, 128, 32, 0, 0, 128, 32, 255, 31, 0, 15])
-        feature = b'\x18\x03' + field(4, geometry)
-        data = field(3, field(1, b'water') + field(2, feature) + b'\x78\x02')
         p = self.page
-        with patch('map_tiles.tile', return_value=data) as loader:
+        self.demo()
+        with patch('map_tiles.tile', return_value=water_tile()) as loader:
             p.fill('#quickCity', '徐州')
             p.press('#quickCity', 'Enter')
             p.locator('#cross').wait_for()
@@ -188,6 +296,7 @@ class StudioTest(unittest.TestCase):
 
     def test_render(self):
         p = self.page
+        self.demo()
         self.blank()
         p.locator("#map").click(position={"x": 162, "y": 186})
         p.locator("#map").click(position={"x": 470, "y": 327})
@@ -209,6 +318,7 @@ class StudioTest(unittest.TestCase):
 
     def test_map_and_document(self):
         p = self.page
+        self.demo()
         self.click("layers")
         geo = {"type":"FeatureCollection","features":[{"type":"Feature","properties":{"highway":"primary"},"geometry":{"type":"LineString","coordinates":[[121.1,31.1],[121.3,31.5],[121.7,31.9]]}}]}
         self.upload("map-geo", {"name":"道路.geojson","mimeType":"application/json","buffer":json.dumps(geo).encode()})

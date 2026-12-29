@@ -1,7 +1,7 @@
 VSVersionInfo(
   ffi=FixedFileInfo(
-    filevers=(1, 0, 1, 0),
-    prodvers=(1, 0, 1, 0),
+    filevers=(1, 1, 0, 0),
+    prodvers=(1, 1, 0, 0),
     mask=0x3f,
     flags=0,
     OS=0x40004,
@@ -14,11 +14,11 @@ VSVersionInfo(
       StringTable('080404B0', [
         StringStruct('CompanyName', 'GPDdev'),
         StringStruct('FileDescription', '轨绘 地铁线路发展史合成器'),
-        StringStruct('FileVersion', '1.0.1'),
+        StringStruct('FileVersion', '1.1.0'),
         StringStruct('InternalName', 'GuiHui'),
         StringStruct('OriginalFilename', 'GuiHui-Windows-x64.exe'),
         StringStruct('ProductName', '轨绘'),
-        StringStruct('ProductVersion', '1.0.1')
+        StringStruct('ProductVersion', '1.1.0')
       ])
     ]),
     VarFileInfo([VarStruct('Translation', [2052, 1200])])

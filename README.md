@@ -1,7 +1,7 @@
 # 轨绘 GuiHui
 
 <div align="center">
-  <img alt="版本 1.0.1" src="https://img.shields.io/badge/release-1.0.1-007565">
+  <img alt="版本 1.1.0" src="https://img.shields.io/badge/release-1.1.0-007565">
   <img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-2769bc">
   <img alt="Python 3.11+" src="https://img.shields.io/badge/Python-3.11%2B-346c9f">
   <img alt="MIT License" src="https://img.shields.io/badge/license-MIT-496761">
@@ -15,27 +15,36 @@
 
 轨绘用来制作轨道交通发展史视频。输入城市名，选取范围，在真实地图上逐站画线。设置各期开通时间，加入规划说明，便可预览并导出 MP4。也可以在虚构城市里从头设计一套线网。
 
-![在徐州真实底图上绘制三段示例线路](docs/editor.png)
-
-截图中的车站和线形用于演示编辑方法，里程按绘制路径估算。
+![轨绘启动页，可以选择城市、进入新手教程或打开工程](docs/welcome.webp)
 
 ## 安装
 
-下载 [GuiHui-Windows-x64.exe](https://github.com/GPDdev/GuiHui/releases/latest/download/GuiHui-Windows-x64.exe)，放到可写目录并双击。程序会打开本机浏览器，建议使用新版 Edge 或 Chrome。使用时保持启动器窗口开启，结束时按 Ctrl+C。
+下载 [GuiHui-Windows-x64.exe](https://github.com/GPDdev/GuiHui/releases/latest/download/GuiHui-Windows-x64.exe)，放到可写目录并双击。轨绘会打开独立的桌面窗口。关闭窗口即可退出，合成途中关闭会先提示确认。
 
-- 单文件程序包含界面、地名索引和 PDF 组件，无需安装 Python 或 Node.js。
+- 单文件程序包含界面、地名索引和 PDF 组件，无需安装 Python 或 Node.js。系统需要 .NET Framework 4.8 和 [Microsoft Edge WebView2 运行时](https://developer.microsoft.com/microsoft-edge/webview2/)。
 - 第一次加载某片城区需要联网。地图会随工程保存，之后可以离线编辑和渲染。
-- 导出使用 FFmpeg。程序会查找本机编码器，找不到时可在导出页面点击“下载并启用 FFmpeg”，约 39 MB。也可以将支持 libx264 和 AAC 的 ffmpeg.exe 放在启动器旁重启。
+- 导出使用 FFmpeg。程序会查找本机编码器，找不到时可在导出页面点击“下载并启用 FFmpeg”，约 39 MB。也可以将支持 libx264 和 AAC 的 ffmpeg.exe 放在程序旁重启。
+
+### 第一次使用
+
+点击 **新手教程**，跟着高亮提示在虚构的澜江画一张两线五站的线网。23 步练习覆盖双语站名、折点、车辆段、分期开通、换乘、规划、片头跟拍与导出。可以点 **帮我操作** 看示范，也能返回上一步重做。教程可离线练习，结束时可以另存工程或导出 MP4。练习内容不会写入正式草稿。
+
+![在练习地图上选择人民广场作为换乘站](docs/tutorial.webp)
+
+> [!TIP]
+> 已有浏览器版草稿时，请在原窗口按 Ctrl+S 保存 `.rail.json`，再在桌面版起始页点 **打开工程**。新版有独立的本机草稿，重开后可点 **继续编辑**。
 
 ## 画一条线
 
-1. 在左侧输入 **徐州**，按回车。确认同名城市，拖动预览图或调整宽度选定范围，点击 **新建工程并设站**。
+1. 在起始页输入 **徐州**，按回车。确认同名城市，拖动预览图或调整宽度选定范围，点击 **新建工程并设站**。
 2. 点击添加站点。靠近参考站会带入地图已有的名称和坐标，点击自己画过的车站可设换乘。按 B 画折点，V 拖动，D 放置车辆段，T 加标注。
 3. 填写线路颜色、制式、编组和日期。分期开通可用“新建延伸段”。规划文件支持输入标题、文号和正文，或加入图片和 PDF 单页。
 4. 在“影片设置”指定片头起止站。镜头会先跟拍这段线路，再拉远显示全网与片名。正片按左栏顺序播放，实时显示站数、里程、日期与线网缩略图。
 5. 按空格预览，Ctrl+S 另存工程。点击“导出视频”生成 720p 至 4K 的 H.264 MP4，帧率可选 24 至 60 fps。默认无声，配乐可另选本机文件。
 
-![搜索城市并选择取景范围](docs/city.png)
+![在徐州真实底图上绘制三段示例线路](docs/editor.png)
+
+截图中的车站和线形用于演示编辑方法，里程按绘制路径估算。
 
 > [!NOTE]
 > 自动保存仅保留一个草稿。新建前请另存重要工程。工程文件含地图快照和规划插页，分享时请检查是否包含私密内容。配乐不写入工程。
@@ -45,9 +54,9 @@
 | 环节 | 数据来源与处理 |
 | --- | --- |
 | 城市检索 | 本机 [GeoNames 地名索引](data/README.md)，支持中文、拼音及英文。无需向在线地理编码服务提交搜索词。 |
-| 地图绘制 | 本机服务向 [OpenFreeMap](https://openfreemap.org/) 请求所选区域的矢量图块。图块坐标会反映取景范围。浏览器按道路、河湖、绿地、教育和医疗用地分类绘制。 |
+| 地图绘制 | 本机服务向 [OpenFreeMap](https://openfreemap.org/) 请求所选区域的矢量图块。图块坐标会反映取景范围。编辑器按道路、河湖、绿地、教育和医疗用地分类绘制。 |
 | 参考车站 | 来自地图数据，名称、坐标和收录范围可能不完整。仅编辑界面显示参考点，可关闭吸附。当前地图不代表各历史年份的实际城市面貌。 |
-| 保存与导出 | 默认只在本机处理。地图缓存位于 %LOCALAPPDATA%\GuiHui\maps，输出位于启动器旁的“成片”目录。 |
+| 保存与导出 | 默认只在本机处理。地图缓存位于 %LOCALAPPDATA%\GuiHui\maps，输出位于程序旁的“成片”目录。 |
 | 可选编码器 | 用户点击后才从 [PyPI 官方发行包](https://pypi.org/project/imageio-ffmpeg/0.8.2/) 获取，校验包和程序的 SHA-256 后缓存至 %LOCALAPPDATA%\GuiHui\ffmpeg。 |
 
 ## 开发与接口
@@ -55,11 +64,11 @@
 源码运行建议使用 Python 3.11 及以上版本，Windows 打包使用 64 位 Python。打开 PowerShell，在仓库根目录执行以下命令。
 
 ```powershell
-python -m pip install pypdfium2
+python -m pip install pywebview==5.4 pypdfium2
 python -B server.py
 ```
 
-默认本机地址为 `http://127.0.0.1:18758/`。旧版正在运行时会自动选用空闲端口，并为当前目录记住地址。各端口草稿独立，请用 Ctrl+S 另存后在新版打开。可用 `--port 18759` 改端口，`--no-browser` 仅启动服务。以下是编辑器使用的本机接口，POST 仅接收同源请求。
+Windows 默认以独立窗口运行，本机服务优先使用 18768 端口。桌面窗口数据保存在 `%LOCALAPPDATA%\GuiHui\WebView2`。开发时可用 `python -B server.py --browser` 打开浏览器版，或用 `python -B server.py --no-browser --port 18758` 仅启动服务。每个地址的草稿独立保存。以下是编辑器使用的本机接口，POST 仅接收同源请求。
 
 | 方法与路径 | 功能 |
 | --- | --- |
@@ -75,10 +84,10 @@ python -B server.py
 <details>
 <summary>运行测试与重新打包</summary>
 
-测试环境需要 Edge、FFmpeg 和 ffprobe。测试使用临时输出目录与模拟地图图块。
+测试环境需要 Edge、FFmpeg 和 ffprobe。测试使用临时输出目录与模拟地图图块。构建工具会用 .NET Framework 自带的 C# 编译器生成窗口程序，再连同编辑器资源打包。
 
 ```powershell
-python -m pip install playwright pypdfium2 pyinstaller
+python -m pip install playwright pywebview==5.4 pypdfium2 pyinstaller
 python -B -m unittest discover -s tests -v
 python -B build_launcher.py
 ```

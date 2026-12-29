@@ -28,6 +28,7 @@ function cityControls(){
       <div id="placeStatus" class="help">按回车自动加载。需要联网获取地图，工程会保存底图。</div>
       <div class="credit">地图由 <a target="_blank" rel="noopener" href="https://openfreemap.org/">OpenFreeMap</a> 提供，使用 <a target="_blank" rel="noopener" href="https://openmaptiles.org/">© OpenMapTiles</a> 和 <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> 数据。地名索引来自 <a target="_blank" rel="noopener" href="https://www.geonames.org/">GeoNames</a>（<a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，已筛选和修订）。</div>
     </div>`,btn('close',null,'取消')+btn('city-current',null,isCity(project)?'调整当前取景':'保留线路换底图','','outline')+btn('city-new','plus','新建工程并设站','','primary'));
+    modal.querySelector('[data-act=city-current]').hidden=atStart();
     $('lookup').onsubmit=e=>{e.preventDefault();search($('cityQuery').value)};
     $('choices').onclick=e=>{
       const option=e.target.closest('button');
@@ -111,7 +112,7 @@ function cityControls(){
       if(job!==request)return;
       CityMap.drawRefs(ctx,output,{x:800,y:450,z:cv.width/1600},cv.width,cv.height,true);
       ready=output;msg.hidden=true;bar.hidden=true;$('cross').hidden=false;
-      $('placeStatus').textContent=`${model.name}，宽 ${km} km。拖动调整中心。新建会替换自动保存的草稿，可用撤销恢复。`;
+      $('placeStatus').textContent=`${model.name}，宽 ${km} km。拖动调整中心。`+(project||startDraft?'新建会替换自动保存的草稿，可用撤销恢复。':'点击下方按钮，开始绘制第一条线路。');
       toggleApply(true);
     }catch(err){
       if(job!==request)return;
@@ -162,7 +163,7 @@ function cityControls(){
   modal.addEventListener('close',()=>{searchId++;clearRequest()});
   $('findCity').onsubmit=e=>{e.preventDefault();open($('quickCity').value.trim())};
   Object.assign(actions,{
-    'find-city':()=>open(),
+    'find-city':()=>open(), 'start-city':query=>open(query),
     'locate-city':()=>open('',true),
     'city-center':()=>{if(selection)choose(selection.origin)},
     'city-new':()=>apply(true),'city-current':()=>apply(false),

@@ -54,10 +54,11 @@ async function fileImage(f,max=5400){
   return canvas.toDataURL(f.type==='image/png'?'image/png':'image/jpeg',.96);
 }
 function saveAs(){
+  const source=project||startDraft;if(!source)return;
   const a=document.createElement('a');
-  const url=URL.createObjectURL(new Blob([JSON.stringify(project)],{type:'application/json'}));
-  a.href=url;a.download=project.title.replace(/[\\/:*?"<>|]/g,'-')+'.rail.json';a.click();
-  setTimeout(()=>URL.revokeObjectURL(url),60000);modal.close();note('已发起工程下载，配乐需在导出前另选');
+  const url=URL.createObjectURL(new Blob([JSON.stringify(source)],{type:'application/json'}));
+  a.href=url;a.download=source.title.replace(/[\\/:*?"<>|]/g,'-')+'.rail.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);modal.close();note('请在保存窗口选择位置，配乐需在导出前另选');
 }
 let layerData=null,pdfFile=null;
 function layerUI(){
@@ -109,13 +110,13 @@ async function planImage(image){
   remember();activeEvent().image=image;await assets.prepare(project);refresh();modal.close();pdfFile=null;
 }
 Object.assign(actions,{
-  project:()=>showDialog('工程',`<div class="fields menus">${btn('new','plus','新建空白工程','','menu')}${btn('load','open','打开本地工程','','menu')}${btn('save','save','另存为工程文件','','menu')}<hr>${btn('settings','sliders','片名与影片设置','','menu')}${btn('example','map','载入澜江示例','','menu')}${btn('help','help','操作指南','','menu')}</div>`),
-  new:()=>showDialog('新建工程',fields(btn('find-city','map','按城市名新建真实地图工程','','outline'),field('title','城市或片名','',{hint:'例如 江州地铁',limit:48}),help('新工程会替换本机自动保存的草稿。若要保留当前作品，请先另存工程。')),btn('save','save','另存当前工程')+btn('create','plus','新建','','primary')),
+  project:()=>showDialog('工程',`<div class="fields menus">${btn('new','plus','新建空白工程','','menu')}${btn('load','open','打开本地工程','','menu')}${btn('save','save','另存为工程文件','','menu')}<hr>${btn('settings','sliders','片名与影片设置','','menu')}${btn('example','map','载入澜江示例','','menu')}${btn('tutorial','guide','新手教程','','menu')}${btn('help','help','操作指南','','menu')}${btn('home','map','返回起始页','','menu')}</div>`),
+  new:()=>showDialog('新建工程',fields(btn('find-city','map','按城市名新建真实地图工程','','outline'),field('title','城市或片名','',{hint:'例如 江州地铁',limit:48}),help(project||startDraft?'新工程会替换本机自动保存的草稿。若要保留当前作品，请先另存工程。':'使用内置的澜江水系与城市路网，开始绘制架空线路。')),(project||startDraft?btn('save','save','另存当前工程'):'')+btn('create','plus','新建','','primary')),
   create:async()=>{
     const p=emptyProject(readFields(modal).title||'我的城市轨道交通发展史');p.events.push(newLine());
     await loadProject(p,true);modal.close();note('在地图上依次点击设站，可在右侧填写站名');
   },
-  example:()=>showDialog('载入澜江示例',fields(help('载入示例会替换当前草稿，请先保存需要保留的工程。')),btn('save','save','另存当前工程')+btn('demo',null,'载入示例','','primary')),
+  example:()=>showDialog('载入澜江示例',fields(help('载入示例会替换当前草稿，请先保存需要保留的工程。')),(project||startDraft?btn('save','save','另存当前工程'):'')+btn('demo',null,'载入示例','','primary')),
   demo:async()=>{await loadProject(example());modal.close()},
   save:saveAs,
   load:()=>pickFile('.json',async f=>{
@@ -156,6 +157,6 @@ Object.assign(actions,{
     '<h3>从空白地图开始</h3><p>点击左上工程名新建，或在示例中新增线路。左下“底图”可换成自己的城市图。左侧排列顺序就是播放顺序，日期可填 2028-05-01 或 2035+。</p>',
     '<h3>在地图上画线</h3><p>按 S 后依次点击设站，输入站名后按回车。点击别的线路上的车站建立换乘，点首站可闭环。按 B 加折点，在已有线段上点击可插站或插折点。按 V 拖动标记，滚轮缩放，拖动空白处平移。按 D 设置车辆段，按 T 加注记。</p>',
     '<h3>安排线路和规划</h3><p>分期建设请用“新建延伸段”，编号相同会累计里程。规划文件可以填文字或插入 PDF 单页。点右上角“影片设置”指定片头区间。线路至少需要两座位置不同的车站。</p>',
-    '<h3>预览并导出</h3><p>空格播放或暂停，点击时间轴跳转，方向键逐步查看，Esc 返回编辑。请从启动器打开以导出 MP4。浏览器只自动保存一份草稿，Ctrl+S 可下载独立工程，配乐需另选。Ctrl+Z 撤销，Ctrl+Y 重做。</p>'
-  ),btn('close',null,'知道了','','primary'))
+    '<h3>预览并导出</h3><p>空格播放或暂停，点击时间轴跳转，方向键逐步查看，Esc 返回编辑。本机自动保存一份草稿，Ctrl+S 可另存独立工程，配乐需另选。Ctrl+Z 撤销，Ctrl+Y 重做。</p>'
+  ),btn('tutorial','guide','进入新手教程','','outline')+btn('close',null,'知道了','','primary'))
 });
