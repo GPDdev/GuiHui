@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>轨绘 | 地铁线路发展史合成器</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="#" data-act="help" title="轨绘使用说明"><img src="logo.svg" alt="">轨绘</a>
+  <div class="divider"></div>
+  <button class="project" data-act="project" title="新建、打开或保存工程"><span id="projectName">载入工程</span><i data-i="down"></i></button>
+  <span id="saveState" role="status"></span>
+  <nav id="modes"><button data-act="edit" class="on"><i data-i="map"></i>地图编辑</button><button data-act="preview"><i data-i="video"></i>成片预览</button></nav>
+  <div class="actions">
+    <button id="undo" data-act="undo" title="撤销 Ctrl+Z"><i data-i="undo"></i></button>
+    <button id="redo" data-act="redo" title="重做 Ctrl+Y"><i data-i="redo"></i></button>
+    <button data-act="save" title="另存工程 Ctrl+S"><i data-i="save"></i></button>
+    <button data-act="settings" title="影片设置"><i data-i="sliders"></i><span>影片设置</span></button>
+    <button data-act="export" class="primary"><i data-i="export"></i>导出<span>视频</span></button>
+  </div>
+</header>
+<main>
+  <aside id="story" class="side">
+    <form id="findCity" class="citySearch">
+      <input type="search" id="quickCity" placeholder="输入城市名，如徐州" aria-label="输入城市名" maxlength="80" autocomplete="off">
+      <button type="submit" title="搜索真实地图" aria-label="搜索真实地图"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
+    </form>
+    <div class="head"><h2>线路与事件</h2><button data-act="sort" title="按日期排序"><i data-i="sort"></i></button></div>
+    <div class="addrow"><button data-act="new-line"><i data-i="plus"></i>新建线路</button><button data-act="new-plan"><i data-i="doc"></i>规划文件</button></div>
+    <div id="events"></div>
+    <div id="overview"></div>
+  </aside>
+  <section id="work">
+    <canvas id="map" tabindex="0" aria-label="线路绘制地图，滚轮缩放，拖动平移，按 S 设站"></canvas>
+    <div id="palette" class="float"></div>
+    <div id="layers" class="float"><button data-act="layers"><i data-i="layers"></i>底图</button></div>
+    <div id="mapSource" hidden>
+      <button data-act="locate-city" title="调整取景范围" id="cityTitle"></button>
+      <button data-act="toggle-refs" id="referenceToggle" title="切换编辑参考地名与车站吸附"></button>
+    </div>
+    <div id="osmCredit" hidden><a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://openmaptiles.org" target="_blank" rel="noopener">© OpenMapTiles</a> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div>
+    <div id="tools" class="float"><button data-act="in" title="放大"><i data-i="plus"></i></button><button data-act="fit" title="适配线网"><i data-i="fit"></i></button><button data-act="out" title="缩小"><i data-i="minus"></i></button></div>
+    <div id="hint"></div>
+    <button id="mobileList" class="float" data-act="show-list" title="线路与事件"><i data-i="list"></i></button>
+    <button id="mobileProps" class="float" data-act="show-props" title="显示属性"><i data-i="sliders"></i></button>
+    <canvas id="film" width="1920" height="1080" aria-label="影片预览"></canvas>
+  </section>
+  <aside class="side" id="inspector"></aside>
+</main>
+<footer>
+  <div class="bar">
+    <div class="row"><button data-act="start" title="回到开头"><i data-i="start"></i></button>
+    <button data-act="play" id="play" title="播放或暂停 空格"><i data-i="play"></i></button>
+    <button data-act="next" title="下一段"><i data-i="next"></i></button>
+    <span class="time"><b id="now">00:00</b> / <span id="total">00:00</span></span></div>
+    <span id="caption"></span>
+    <div class="row"><button data-act="scene-edit" id="goto"><i data-i="pen"></i>编辑本段</button>
+    <select aria-label="预览倍速" id="speed"><option value="0.5">0.5×</option><option value="1" selected>1.0×</option><option value="1.5">1.5×</option><option value="2">2.0×</option><option value="4">4.0×</option></select>
+    <button data-act="full" title="全屏预览"><i data-i="full"></i></button><button data-act="help" title="操作指南"><i data-i="help"></i></button></div>
+  </div>
+  <div id="track" tabindex="0" role="slider" aria-label="影片时间轴">
+    <div id="ruler"></div><div id="clips"></div><div id="needle"></div>
+  </div>
+</footer>
+<dialog id="modal"></dialog>
+<div id="toast" role="status"></div>
+<input type="file" hidden id="file">
+<script src="basemap.js"></script>
+<script src="geo.js"></script>
+<script src="vendor/tiles.js"></script>
+<script src="city-map.js"></script>
+<script src="model.js"></script>
+<script src="draw.js"></script>
+<script src="movie.js"></script>
+<script src="ui.js"></script>
+<script src="studio.js"></script>
+<script src="editor.js"></script>
+<script src="dialogs.js"></script>
+<script src="export.js"></script>
+<script src="city-ui.js"></script>
+<script>boot()</script>
+</body></html>

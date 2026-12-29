@@ -1,0 +1,161 @@
+'use strict';
+const applyButtons=(id,label='应用')=>btn('close',null,'取消')+btn(id,null,label,'','primary');
+function validateProject(p){
+  const fail=()=>{throw new Error('工程格式不正确，请选择由轨绘保存的 JSON 文件')};
+  if(!p||p.version!==1||!Array.isArray(p.events)||p.events.length>2000)fail();
+  function check(o,sample){
+    if(!o||typeof o!=='object')fail();
+    for(const [k,v] of Object.entries(sample)){
+      const item=o[k];
+      if(Array.isArray(v)){if(!Array.isArray(item))fail();continue}
+      if(k==='geo')continue;
+      if(typeof item!==typeof v)fail();
+      if(typeof item==='number'&&!Number.isFinite(item))fail();
+      if(typeof item==='string'){
+        if(k==='image'){if(item&&!/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(item))fail()}
+        else if(item.length>4096)fail();
+      }
+    }
+    if(o.id&&!/^[\w-]+$/.test(o.id))fail();
+  }
+  check(p,emptyProject());
+  const limits={introSec:[1,60],titleSec:[0,60],outroSec:[0,60],opacity:[0,100],zoom:[.3,8],labels:[.5,2],meters:[.000001,50000]};
+  for(const [k,[min,max]] of Object.entries(limits))if(p[k]<min||p[k]>max)fail();
+  if(!['art','image','blank'].includes(p.baseType)||p.baseType==='image'&&!p.image)fail();
+  if(p.geo&&(!['lng','lat','dx','dy'].every(k=>Number.isFinite(p.geo[k]))||p.geo.dx<=0||p.geo.dy<=0))fail();
+  if(p.geo?.projection==='mercator'){
+    const g=p.geo;
+    if(typeof g.city!=='string'||g.city.length>150||!Number.isFinite(g.span)||g.span<1||g.span>500||
+       Math.abs(g.lat)>84||Math.abs(g.lng)>180||!Array.isArray(g.refs)||g.refs.length>5000)fail();
+    for(const n of g.refs)if(!n||typeof n.name!=='string'||typeof n.en!=='string'||!Number.isFinite(n.x)||!Number.isFinite(n.y))fail();
+  }
+  const ids=new Set();
+  const unique=id=>{if(!id||ids.has(id))fail();ids.add(id)};
+  for(const e of p.events){
+    if(!e||!['line','plan'].includes(e.type))fail();
+    check(e,e.type==='line'?newLine():newPlan());unique(e.id);
+    if(e.seconds<1||e.seconds>3600)fail();
+    if(e.type==='plan'){if(e.points||(e.pageMode!==undefined&&!['full','side'].includes(e.pageMode)))fail();continue}
+    if(!/^#[a-f0-9]{6}$/i.test(e.color)||e.points.length>20000||!e.no||e.km<0||e.km>9999)fail();
+    for(const n of e.points){
+      check(n,point('station',0,0));unique(n.id);
+      if(!Object.hasOwn(kinds,n.kind)||!positions.some(v=>v[0]===n.pos)||!n.link||Math.abs(n.x)>2500||Math.abs(n.y)>2000)fail();
+    }
+  }
+  return p;
+}
+async function fileImage(f,max=5400){
+  if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>40*1024**2)throw new Error('请选择不超过 40 MB 的 PNG、JPEG 或 WebP 图片');
+  const img=await createImageBitmap(f);
+  const z=Math.min(1,max/Math.max(img.width,img.height));
+  const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(z*img.width));canvas.height=Math.max(1,Math.round(z*img.height));
+  const c=canvas.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,canvas.width,canvas.height);
+  c.drawImage(img,0,0,canvas.width,canvas.height);img.close();
+  return canvas.toDataURL(f.type==='image/png'?'image/png':'image/jpeg',.96);
+}
+function saveAs(){
+  const a=document.createElement('a');
+  const url=URL.createObjectURL(new Blob([JSON.stringify(project)],{type:'application/json'}));
+  a.href=url;a.download=project.title.replace(/[\\/:*?"<>|]/g,'-')+'.rail.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);modal.close();note('已发起工程下载，配乐需在导出前另选');
+}
+let layerData=null,pdfFile=null;
+function layerUI(){
+  const p=layerData;
+  showDialog('地图底图',fields(
+    btn('find-city','map','搜索城市，加载真实地图','','primary'),
+    field('baseType','底图来源',p.baseType,{choices:[['art','澜江水系与城市路网'],['blank','空白地图'],...(p.image?[['image',p.geo?.projection==='mercator'?p.geo.city+'（真实地图）':p.geo?'已导入的地理数据':'已导入的图片']]:[])]}),
+    two(btn('map-image','map','导入图片','','outline'),btn('map-geo','layers','导入 GeoJSON','','outline')),
+    p.image&&p.baseType==='image'?`<img class="thumb" alt="底图缩略图" src="${p.image}">`:'',
+    two(num('opacity','底图浓度（%）',p.opacity,0,100),num('meters','每单位米数',p.meters,.000001,50000)),
+    p.geo&&p.baseType==='image'?help('点位可输入经纬度。使用局部平面投影，线路长度为估算值。'):
+    help('图片等比居中，基准画幅为 1600 × 900 单位。按底图实际宽度校准每单位米数，或给每段线路直接填写公里数。'),
+    help('支持 PNG、JPEG、WebP 和含道路、水域或用地的 WGS84 GeoJSON。更换底图会保留线路坐标。')
+  ),applyButtons('apply-map'));
+}
+function settingsUI(){
+  const p=project;
+  const opts=book.valid.map(g=>[g.line.id,lineName(g.line)+'  '+g.line.phase+'  '+g.line.date]);
+  const intro=book.valid.find(g=>g.line.id===p.introId)||book.valid.at(-1);
+  showDialog('影片设置',fields(
+    field('title','片名与工程名',p.title,{limit:48}),field('subtitle','副标题',p.subtitle,{hint:'城市轨道交通发展史'}),
+    field('author','画面署名',p.author,{hint:'留空则不显示'}),
+    '<h3>片头跟拍</h3>',
+    field('introId','先展示一段线路，再拉远到全网',intro?.line.id||'',{choices:opts.length?opts:[['','完成一段线路后自动选取']]}),
+    '<div id="interval"></div>',
+    three(num('introSec','跟拍秒数',p.introSec,1,60),num('titleSec','片名秒数',p.titleSec,0,60),num('outroSec','结尾秒数',p.outroSec,0,60)),
+    two(num('zoom','跟拍放大倍数',p.zoom,.3,8),num('labels','站名字号倍率',p.labels,.5,2)),
+    two(field('english','英文站名',p.english,{kind:'check'}),field('mini','右上角线网图',p.mini,{kind:'check'})),
+    two(field('hud','日期与运营数据',p.hud,{kind:'check'}),field('badges','端点线路编号',p.badges,{kind:'check'}))
+  ),applyButtons('apply-settings','保存设置'));
+  const select=modal.querySelector('[data-key=introId]');
+  function options(){
+    const g=book.valid.find(v=>v.line.id===select.value);
+    if(!g)return;
+    const choices=g.nodes.map((n,i)=>[n.id,(i+1)+'  '+n.name]);
+    const from=choices.find(c=>c[0]===p.from)||choices[0];
+    $('interval').innerHTML=two(field('from','从哪站开始',from[0],{choices:choices.slice(0,-1)}),field('to','到哪站结束',p.to||choices.at(-1)[0],{choices:choices.slice(1)}));
+    const first=$('interval').querySelector('[data-key=from]'),last=$('interval').querySelector('[data-key=to]');
+    function ensureEnd(){
+      const i=first.selectedIndex;
+      for(const opt of last.options)opt.disabled=opt.index<i;
+      if(last.selectedIndex<i||!choices.some(c=>c[0]===p.to))last.selectedIndex=last.options.length-1;
+    }
+    ensureEnd();first.onchange=ensureEnd;
+  }
+  options();select.onchange=options;
+}
+async function planImage(image){
+  remember();activeEvent().image=image;await assets.prepare(project);refresh();modal.close();pdfFile=null;
+}
+Object.assign(actions,{
+  project:()=>showDialog('工程',`<div class="fields menus">${btn('new','plus','新建空白工程','','menu')}${btn('load','open','打开本地工程','','menu')}${btn('save','save','另存为工程文件','','menu')}<hr>${btn('settings','sliders','片名与影片设置','','menu')}${btn('example','map','载入澜江示例','','menu')}${btn('help','help','操作指南','','menu')}</div>`),
+  new:()=>showDialog('新建工程',fields(btn('find-city','map','按城市名新建真实地图工程','','outline'),field('title','城市或片名','',{hint:'例如 江州地铁',limit:48}),help('新工程会替换本机自动保存的草稿。若要保留当前作品，请先另存工程。')),btn('save','save','另存当前工程')+btn('create','plus','新建','','primary')),
+  create:async()=>{
+    const p=emptyProject(readFields(modal).title||'我的城市轨道交通发展史');p.events.push(newLine());
+    await loadProject(p,true);modal.close();note('在地图上依次点击设站，可在右侧填写站名');
+  },
+  example:()=>showDialog('载入澜江示例',fields(help('载入示例会替换当前草稿，请先保存需要保留的工程。')),btn('save','save','另存当前工程')+btn('demo',null,'载入示例','','primary')),
+  demo:async()=>{await loadProject(example());modal.close()},
+  save:saveAs,
+  load:()=>pickFile('.json',async f=>{
+    if(f.size>200*1024**2)throw new Error('工程文件超过 200 MB');
+    const p=validateProject(JSON.parse(await f.text()));
+    await loadProject(p);modal.close();note('已载入工程，可撤销返回原草稿');
+  }),
+  settings:settingsUI,
+  'apply-settings':()=>{
+    const next=readFields(modal);if(!next.title){problem('请填写片名');return}
+    remember();Object.assign(project,next);modal.close();now=0;refresh();
+  },
+  layers:()=>{layerData={...project};layerUI()},
+  'map-image':()=>pickFile('image/png,image/jpeg,image/webp',async f=>{
+    Object.assign(layerData,readFields(modal),{image:await fileImage(f),geo:null,baseType:'image',opacity:100});layerUI();
+  }),
+  'map-geo':()=>pickFile('.geojson,.json',async f=>{
+    if(f.size>48*1024**2)throw new Error('GeoJSON 不能超过 48 MB，请先裁剪到城区范围');
+    Object.assign(layerData,RailGeo.import(await f.text()),{baseType:'image',opacity:95});layerUI();
+  }),
+  'apply-map':async()=>{
+    const opts=readFields(modal);remember();Object.assign(project,opts,{image:layerData.image,geo:layerData.geo});
+    await assets.prepare(project);layerData=null;modal.close();refresh();fitMap();
+  },
+  'plan-image':()=>pickFile('.pdf,image/png,image/jpeg,image/webp',async f=>{
+    if(!f.name.toLowerCase().endsWith('.pdf')){await planImage(await fileImage(f,2400));return}
+    if(f.size>32*1024**2)throw new Error('PDF 不能超过 32 MB');
+    pdfFile=f;showDialog('选择规划文件页',fields(help(esc(f.name)),num('page','页码，从 1 开始',1,1,100000),'<div id="pdf-preview"></div>'),btn('pdf-preview','eye','预览该页','','outline')+btn('pdf-apply',null,'插入该页','','primary'));
+    await actions['pdf-preview']();
+  }),
+  'pdf-preview':async()=>{
+    const page=Math.floor(readFields(modal).page),r=await api('/api/pdf?page='+page,pdfFile);
+    if($('pdf-preview')){$('error').textContent='';$('pdf-preview').innerHTML=`<img class="thumb" alt="PDF 第 ${page} 页" src="${r.image}">${help('第 '+page+' 页，共 '+r.pages+' 页')}`}
+  },
+  'pdf-apply':async()=>{const page=Math.floor(readFields(modal).page);await planImage((await api('/api/pdf?page='+page,pdfFile)).image)},
+  help:()=>showDialog('轨绘使用指南',fields(
+    '<h3>从真实城市开始</h3><p>在左侧搜索框输入城市并回车。可以改选同名城市、拖动取景或调整宽度。点击“新建工程并设站”开始绘制。空心小圆点是地图数据中的现有车站，放大后可以吸附站名和坐标。点击左下角“隐藏参考”即可关闭，参考点不会出现在视频中。</p>',
+    '<h3>从空白地图开始</h3><p>点击左上工程名新建，或在示例中新增线路。左下“底图”可换成自己的城市图。左侧排列顺序就是播放顺序，日期可填 2028-05-01 或 2035+。</p>',
+    '<h3>在地图上画线</h3><p>按 S 后依次点击设站，输入站名后按回车。点击别的线路上的车站建立换乘，点首站可闭环。按 B 加折点，在已有线段上点击可插站或插折点。按 V 拖动标记，滚轮缩放，拖动空白处平移。按 D 设置车辆段，按 T 加注记。</p>',
+    '<h3>安排线路和规划</h3><p>分期建设请用“新建延伸段”，编号相同会累计里程。规划文件可以填文字或插入 PDF 单页。点右上角“影片设置”指定片头区间。线路至少需要两座位置不同的车站。</p>',
+    '<h3>预览并导出</h3><p>空格播放或暂停，点击时间轴跳转，方向键逐步查看，Esc 返回编辑。请从启动器打开以导出 MP4。浏览器只自动保存一份草稿，Ctrl+S 可下载独立工程，配乐需另选。Ctrl+Z 撤销，Ctrl+Y 重做。</p>'
+  ),btn('close',null,'知道了','','primary'))
+});
