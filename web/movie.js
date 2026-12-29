@@ -12,7 +12,8 @@ function phaseState(book,scene,t){
   const start=g?.at(0),target={...start,z:p.zoom};
   const mapCam=overview(book,'outro');
   const prev=book.scenes[book.scenes.indexOf(scene)-1];
-  const past=prev?.type==='line'?{...prev.g.at(prev.g.length),z:p.zoom}:prev?.type==='title'?overview(book,'title'):mapCam;
+  const past=prev?.type==='line'?{...prev.g.at(prev.g.length),z:p.zoom}:prev?.type==='change'?changeCam(prev,p):prev?.type==='title'?overview(book,'title'):mapCam;
+  if(type==='change')return {cam:blendCam(past,changeCam(scene,p),smooth(t/.28)),s:0,alpha:smooth(t/.1)};
   if(type==='intro'){
     const u=clamp(t/.85);
     const s=lerp(scene.from,scene.to,u);
@@ -36,12 +37,46 @@ function phaseState(book,scene,t){
   const u=smooth(t/Math.min(.38,1.5/scene.seconds));
   return {cam:blendCam(past,mapCam,u),s:0,alpha:u};
 }
+function changeCam(scene,p){
+  return fitCamera(scene.focus,850,408,Math.max(1.55,p.zoom));
+}
+function changeRibbon(c,scene,t,cam){
+  const {event:e,subject,markers,error}=scene;
+  const tone=error?'#b02e28':e.kind==='resume'?'#007661':['suspend','demolish'].includes(e.kind)?'#914829':'#6740a0';
+  const label=Chronicle.types[e.kind],message=error||subject;
+  c.save();c.font='700 22px '+fontStack;
+  const width=clamp(Math.max(c.measureText(message).width,c.measureText(e.note).width*.78)+168,328,940);
+  shadow(c,()=>rect(c,-10,18,width+10,e.note?83:55,11,'#fffffff7'));
+  rect(c,16,27,112,37,7,tone);
+  textAt(c,label,72,46,20,800,'white','center',0,102);
+  textAt(c,message,144,46,22,700,ink,'left',0,width-155);
+  if(e.note)textAt(c,e.note,19,81,16,600,'#435159','left',0,width-32);
+  const screen=projection(cam,1280,720);
+  if(!error&&e.kind==='relocate'&&markers.length){
+    const old=scene.before.find(g=>g.line.id===e.target)?.nodes.find(n=>n.link===e.link);
+    if(old){
+      const a=screen(old),b=screen(markers[0]);
+      if(dist(a,b)>30){
+        c.save();c.globalAlpha*=1-smooth((t-.68)/.26);
+        c.setLineDash([6,6]);c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);trace(c,2.5,tone);
+        c.setLineDash([]);circle(c,a.x,a.y,6,'#fff',tone,2);
+        textAt(c,'原址',a.x,a.y-18,15,700,tone,'center',3);
+        c.restore();
+      }
+    }
+  }
+  if(!error)for(const n of markers){
+    const pt=screen(n);
+    circle(c,pt.x,pt.y,15+smooth(t%0.5*2)*12,'#ffffff12',tone+'ac',2.5);
+  }
+  c.restore();
+}
 function miniature(c,b,entries){
   const cam=fitCamera(b.box,182,145,.75),screen=projection(cam,214,174);
   c.save();c.translate(1066,0);
   shadow(c,()=>rect(c,0,-10,222,184,13,'#fffffff0'));
   for(const {g,s} of entries){
-    linePath(c,g,s,screen);trace(c,2.8,g.line.color);
+    linePath(c,g,s,screen);trace(c,2.8,g.line.suspended?'#9ba2a9':g.line.color);
   }
   c.restore();
 }
@@ -74,12 +109,13 @@ function statusPanel(c,entries,date,explain){
   let km=0,roll=1;
   const groups=new Map(),seen=new Set();
   for(const {g,s} of entries){
+    if(g.line.suspended)continue;
     const dl=g.km*s/(g.length||1);km+=dl;
     const l=g.line;
     if(!groups.has(l.no))groups.set(l.no,{l,km:0});
     groups.get(l.no).km+=dl;
     for(const n of g.nodes){
-      if(n.s>s+.0001||seen.has(n.link))continue;
+      if(n.suspended||n.s>s+.0001||seen.has(n.link))continue;
       seen.add(n.link);
       if(g===entries.at(-1).g&&s<g.length)roll=Math.min(roll,smooth((s-n.s)/Math.min(16,g.length*.055)));
     }
@@ -178,27 +214,33 @@ function frame(c,b,time){
   const {scene,t,sec}=state,{type,g,index}=scene;
   const {cam,s,alpha}=phaseState(b,scene,t);
   const current=type==='intro'||type==='line';
-  const entries=b.valid.slice(0,type==='title'?b.valid.length:index).map(g=>({g,s:g.length}));
+  const change=type==='change';
+  const entries=(change?scene.after:scene.before).map(g=>({g,s:g.length}));
   if(current)entries.push({g,s});
   const end=type==='outro',title=type==='title',plan=type==='plan';
   drawBase(c,p,cam,1280,720,end?1-smooth((t-.27)/.54):title?.8:1);
   c.save();
   if(title)c.globalAlpha=1-smooth((t-.86)/.14);
   if(type==='intro'&&t>.83){
-    const full=b.valid.map(g=>({g,s:g.length}));
+    const full=b.final.map(g=>({g,s:g.length}));
     c.globalAlpha=1-alpha;
     drawNetwork(c,p,full,cam,1280,720);
     c.globalAlpha=alpha;
   }
   drawNetwork(c,p,entries,cam,1280,720,{active:g?.line.id});
   c.restore();
-  if(current||end){
+  if(current||change||end){
     c.save();c.globalAlpha*=end?1-smooth((t-.62)/.29):alpha;
     if(current){
       openingRibbon(c,g.line,g,scene);
       if(p.mini)miniature(c,b,entries);
     }
-    if(p.hud&&entries.length)statusPanel(c,entries,entries.at(-1).g.line.date,type==='line'&&index===0?1-smooth((sec-2.6)/.8):0);
+    if(change){
+      changeRibbon(c,scene,t,cam);
+      if(p.mini)miniature(c,b,entries);
+    }
+    const date=change?scene.event.date:end?b.steps.filter(s=>s.event.type!=='plan').at(-1)?.event.date:g?.line.date;
+    if(p.hud&&date)statusPanel(c,entries,date,type==='line'&&index===0?1-smooth((sec-2.6)/.8):0);
     c.restore();
   }
   if(title){
@@ -210,6 +252,7 @@ function frame(c,b,time){
     textAt(c,p.subtitle||'城市轨道交通发展史',65-218*(1-smooth((t-.07)/.27)),630,42,700,'#232529','left',4,1144);
     c.restore();
   }else if(plan)drawDocument(c,scene.event,t,smooth((t-.1)/.2)*(1-smooth((t-.85)/.15)));
+  if(!title&&!plan)Measure.scale(c,p,cam,1280,720,false);
   if(!title&&!plan&&p.author){
     c.save();c.globalAlpha*=end?1:alpha;
     textAt(c,p.author,1254,p.network?611:isCity(p)?677:694,16,700,'#343b40','right',4,405);c.restore();

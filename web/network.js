@@ -67,6 +67,25 @@ const Metro=(()=>{
       if(typeof s.source==='number')line.sourceIndex=s.source;
       return line;
     });
+    // The network snapshot uses current names. Build the opening-day version first,
+    // then let ordinary editable timeline chapters restore the documented names.
+    const changes=[];
+    for(const row of net.renames||[]){
+      const candidates=p.events.flatMap(l=>row.no&&row.no!==l.no?[]:stations(l)
+        .filter(n=>n.name===row.name).map(n=>({l,n})));
+      if(new Set(candidates.map(c=>c.n.link)).size!==1)continue;
+      const {l,n}=candidates[0],link=n.link;
+      if(l.date>=row.date)continue;
+      const next={name:n.name,en:n.en};
+      for(const line of p.events)for(const st of stations(line)){
+        if(st.link===link){st.name=row.old;st.en=row.oldEn||''}
+      }
+      const event=(kind,date,source)=>({...Chronicle.make(kind),target:l.id,link,date,source,seconds:2.8});
+      if(row.suspended)changes.push(event('suspend',row.suspended,row.suspensionSource));
+      changes.push({...event('rename',row.date,row.source),...next});
+      if(row.suspended)changes.push(event('resume',row.date,row.source));
+    }
+    if(changes.length){p.events.push(...changes);p.events.sort(Chronicle.order)}
     const intro=p.events.find(e=>stations(e).length>=3)||p.events.find(e=>stations(e).length>=2);
     p.introId=intro?.id||'';
     if(intro){p.from=stations(intro)[0].id;p.to=stations(intro).at(-1).id}
@@ -86,7 +105,7 @@ const Metro=(()=>{
     b.innerHTML=icon('list')+'<span>线网资料</span><small>'+ (n?n+' 段日期待核实':phases.length+' 段已导入')+'</small>'+icon('right');
   }
   function report(){
-    const data=project.network,parts=project.events.filter(e=>e.imported);
+    const data=project.network,parts=project.events.filter(e=>e.imported||e.type==='change');
     const n=parts.filter(pending).length;
     const links=(Array.isArray(data.sources)?data.sources:[]).map((s,i)=>{
       try{
@@ -95,13 +114,17 @@ const Metro=(()=>{
       }catch{return ''}
     }).join('');
     const html=parts.map(e=>{
-      const list=stations(e);
+      if(e.type==='change'){
+        const s=book.steps.find(v=>v.event===e);
+        return `<button class="sectionRow" data-act="network-select" data-id="${esc(e.id)}"><span class="badge" style="background:#6947aa">${icon('history')}</span><span class="copy"><b>${esc(Chronicle.types[e.kind])}</b><small>${esc(s.subject)}</small></span><span>${esc(e.date)}</span>${icon('right')}</button>`;
+      }
+      const list=book.steps.find(s=>s.event===e)?.g?.nodes||stations(e);
       const range=list.length>1?list[0].name+' → '+list.at(-1).name:list[0]?.name||'区间开通';
       const cite=Number.isInteger(e.sourceIndex)?'  ['+(e.sourceIndex+1)+']':'';
       return `<button class="sectionRow" data-act="network-select" data-id="${esc(e.id)}"><span class="badge" style="background:${e.color}">${esc(e.no)}</span><span class="copy"><b>${esc(e.name+' '+e.phase+cite)}</b><small>${esc(range)}</small></span><span class="${pending(e)?'unconfirmed':''}">${esc(e.date)}</span>${icon('right')}</button>`;
     }).join('');
     showDialog(data.city+'线网资料',fields(
-      `<p>${parts.length} 段线路事件，${n?'其中 '+n+' 段开通日期待核实。':'日期可逐段修改。'}点击任一行编辑，修改后可在左侧按日期排序。</p>`,
+      `<p>${parts.length} 项线路与历史事件，${n?'其中 '+n+' 段开通日期待核实。':'日期可逐段修改。'}点击任一行编辑，修改后可在左侧按日期排序。</p>`,
       '<input id="findSection" type="search" placeholder="搜索线路、车站、阶段或日期" aria-label="搜索开通记录">',
       '<div class="networkList">'+html+'<p id="noSections" hidden>没有匹配的记录</p></div>',
       help('线路与站位据 OpenStreetMap 整理，里程按路径估算。按现有线路回放，历史改名、拆分、停运和改线可能与当年不同。'),
@@ -109,7 +132,7 @@ const Metro=(()=>{
       '<div class="netLinks">'+links+'</div>'
     ),btn('close',null,'关闭','','outline')+btn('network-sort','sort','按日期排序','','primary'));
     const search=$('findSection'),rows=modal.querySelectorAll('.sectionRow');
-    const index=parts.map(e=>[e.no,e.name,e.phase,e.date,...stations(e).flatMap(n=>[n.name,n.en])].join(' ').toLowerCase());
+    const index=parts.map(e=>[e.no,e.name,e.phase,e.date,Chronicle.types[e.kind],book.steps.find(s=>s.event===e)?.subject,...stations(e).flatMap(n=>[n.name,n.en]),...(book.steps.find(s=>s.event===e)?.g?.nodes||[]).flatMap(n=>[n.name,n.en])].join(' ').toLowerCase());
     search.oninput=()=>{
       const q=search.value.trim().toLowerCase();
       rows.forEach((row,i)=>row.hidden=!index[i].includes(q));
@@ -122,6 +145,7 @@ const Metro=(()=>{
     'network-select':b=>{
       modal.close();switchMode(false);selectEvent(b.dataset.id);
       const e=activeEvent();if(!e)return;
+      if(e.type==='change'){if(matchMedia('(max-width:940px)').matches)showPanel('inspector');return}
       const box=bounds(e.points);cam=fitCamera(box,Math.max(150,mapCanvas.clientWidth-132),Math.max(140,mapCanvas.clientHeight-180),3);
       drawEditor();
       if(matchMedia('(max-width:940px)').matches)showPanel('inspector');

@@ -126,7 +126,7 @@ function cityControls(){
       $('importLabel').hidden=false;$('importMetro').checked=true;
       action('city-fit').hidden=false;
       $('dateCredit').hidden=false;
-      $('lineStats').textContent=`${network.lines} 条线 / ${network.stations} 站 / ${network.segments.length} 段`+(network.pending?'，'+network.pending+' 段日期待核实':'');
+      $('lineStats').textContent=`${network.lines} 条线 / ${network.stations} 站 / ${network.segments.length} 段`+(network.renames?.length?' / '+network.renames.length+' 站改名':'')+(network.pending?'，'+network.pending+' 段日期待核实':'');
       fit();
     }else{
       network=null;networkPoints=[];

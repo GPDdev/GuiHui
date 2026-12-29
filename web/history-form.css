@@ -1,0 +1,49 @@
+dialog:has(#changeForm){width:min(546px,96vw);max-height:95dvh}
+dialog:has(#changeForm.withMap){width:min(1030px,96vw)}
+#changeForm{padding:18px 22px;display:grid;gap:18px}
+#changeForm.withMap{grid-template-columns:minmax(325px,.8fr) minmax(0,1.2fr)}
+.changeSettings,#changeFields,#changeRoute,#changePoints{display:flex;flex-direction:column;min-width:0;gap:12px}
+.changeSettings{align-self:start}
+.changeWhen,.changeSplit{display:grid;gap:10px;grid-template-columns:1.2fr 1.22fr .8fr}
+.changeSplit{grid-template-columns:.8fr 1.6fr .65fr}
+#changeHint{padding:10px 13px;border-radius:7px;background:#e8f6f1;color:#155f50;font-size:13px;line-height:1.65}
+#changeSource a{height:auto;display:inline-flex;color:var(--green);padding:2px 0}
+#changeSource a:hover{text-decoration:underline;background:none}
+#changeSource svg{width:14px}
+#changeRoute{gap:10px}
+.changeMapTools,.changePointRow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.changeMapTools button{height:30px}
+.changeMapTools .row,.changePointRow .row{gap:2px}
+.changeMapTools [aria-pressed=true]{color:var(--green);background:var(--tint)}
+.changeCanvasWrap{position:relative;border:1px solid #c9d8d5;overflow:hidden;border-radius:9px}
+#changeMap{position:relative;width:100%;height:clamp(220px,34dvh,356px);display:block;touch-action:none;cursor:crosshair}
+.changeCanvasWrap span,.changeCanvasWrap small{position:absolute;pointer-events:none}
+.changeCanvasWrap span{top:8px;left:50%;transform:translateX(-50%);text-align:center;width:max-content;max-width:95%;background:#163834de;color:white;font-size:12px;padding:4px 10px;border-radius:5px}
+.changeCanvasWrap small{bottom:0;right:0;padding:1px 4px;background:#ffffffeb;font-size:10px;color:#526863}
+.changePointRow{align-items:end}
+.changePointRow>label{flex:1}
+#changePoints{gap:8px}
+#changePoints .help b{color:var(--green)}
+@media(max-height:770px){
+  #changeForm{padding:12px 18px}
+  .changeSettings,#changeFields,#changeRoute{gap:8px}
+  #changeMap{height:clamp(205px,31dvh,245px)}
+}
+@media(max-width:820px){
+  dialog:has(#changeForm.withMap){width:min(570px,96vw)}
+  #changeForm.withMap{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:460px){
+  #changeForm{padding:12px 14px}
+  .changeWhen{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:7px}
+  .changeWhen label:first-child{grid-column:1/-1}
+  .changeMapTools button{padding:0 6px}
+  .changeMapTools button.icon-only{width:28px}
+}
+@media(min-width:821px){
+  .changeReroute #changePoints{min-height:178px}
+}
+@media(max-height:670px) and (min-width:821px){
+  .changeReroute #changePoints{min-height:0}
+  dialog:has(#changeForm.withMap){margin-top:2dvh}
+}

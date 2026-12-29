@@ -36,7 +36,7 @@ async function travel(stack,reverse){
   if(!stack.length)return;
   pause();reverse.push(snapshot());
   ({project,eventId,pointId}=stack.pop());await assets.prepare(project);
-  mode='select';hover=null;refresh();if(!watch)drawEditor();
+  mode='select';hover=null;HistoryUI.reset();refresh();if(!watch)drawEditor();
 }
 function refresh({props=true,save=true}={}){
   book=compile(project);now=clamp(now,0,book.total);
@@ -66,9 +66,9 @@ function paintTrack(){
   for(let s=0;s<total;s+=tick)if(s===0||s/total<.95)html+=`<span style="left:${s/total*100}%">${durationText(s)}</span>`;
   $('ruler').innerHTML=html;
   $('clips').innerHTML=book.scenes.map(s=>{
-    const v=s.event,short=s.type==='plan'?'规划文件':s.type==='intro'?'片头':s.type==='outro'?'全网':s.name;
-    const col=s.type==='line'?v.color:({intro:'#14665b',title:'#465d6b',plan:'#887046',outro:'#476570'}[s.type]);
-    return `<div class="clip" title="${esc(s.name)}  ${s.seconds} 秒" style="--col:${col};width:${s.seconds/total*100}%;min-width:0"><span class="ellipsis">${esc(short)}</span>${v?'<small>'+esc(v.date.slice(0,4))+'</small>':''}</div>`;
+    const v=s.event,short=s.type==='change'?Chronicle.types[v.kind].replace(/^车站|^线路/,'').replace('恢复运营','复运'):s.type==='plan'?'规划文件':s.type==='intro'?'片头':s.type==='outro'?'全网':s.name;
+    const col=s.type==='line'?v.color:({intro:'#14665b',change:'#6947aa',title:'#465d6b',plan:'#887046',outro:'#476570'}[s.type]);
+    return `<div class="clip ${s.type==='change'?'historyClip':''}" title="${esc(s.name)}  ${s.seconds} 秒" style="--col:${col};width:${s.seconds/total*100}%;min-width:0"><span class="ellipsis">${esc(short)}</span>${v?'<small>'+esc(v.date.slice(0,4))+'</small>':''}</div>`;
   }).join('');
   $('total').textContent=durationText(book.total);timeline.setAttribute('aria-valuemax',book.total);
   timeUI();
@@ -167,6 +167,7 @@ async function loadProject(p,isNew=false){
   }
   if(!inTutorial())startDraft=null;
   document.body.classList.remove('starting');
+  HistoryUI.reset();
   project=p;eventId=project.events[0]?.id||'';pointId='';mode=isNew?'station':'select';now=0;
   switchMode(false);refresh({save:false});fitMap();storeProject();
 }

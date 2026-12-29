@@ -1,7 +1,7 @@
 # 轨绘 GuiHui
 
 <div align="center">
-  <img alt="版本 1.2.0" src="https://img.shields.io/badge/release-1.2.0-007565">
+  <img alt="版本 1.3.0" src="https://img.shields.io/badge/release-1.3.0-007565">
   <img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-2769bc">
   <img alt="Python 3.11+" src="https://img.shields.io/badge/Python-3.11%2B-346c9f">
   <img alt="MIT License" src="https://img.shields.io/badge/license-MIT-496761">
@@ -9,11 +9,11 @@
 
 [下载 EXE](https://github.com/GPDdev/GuiHui/releases/latest/download/GuiHui-Windows-x64.exe)  |  [版本发布页](https://github.com/GPDdev/GuiHui/releases/latest)  |  [操作手册](使用说明.md)  |  [作品介绍](https://dev.hachile.org/#guihui)
 
-[简介](#简介) / [安装](#安装) / [导入线网](#导入线网) / [画一条线](#画一条线) / [地图与隐私](#地图与隐私) / [开发与接口](#开发与接口) / [参与改进](#参与改进) / [许可](#许可)
+[简介](#简介) / [安装](#安装) / [导入线网](#导入线网) / [历史事件](#历史事件) / [画一条线](#画一条线) / [地图与隐私](#地图与隐私) / [开发与接口](#开发与接口) / [参与改进](#参与改进) / [许可](#许可)
 
 ## 简介
 
-轨绘是一款 Windows 轨道交通发展史视频编辑器。输入城市名，加载真实地图和已有线网，按开通日期回放线路建设过程。你可以直接导出 MP4，也可以修改现有线路、设计架空支线或插入规划文件。
+轨绘是一款 Windows 轨道交通发展史视频编辑器。输入城市名，加载真实地图和已有线网，按开通日期回放线路建设过程。你可以按日期记录迁站、改名、改道和停运，让影片逐段呈现当时的站名、线形与运营里程。也可以在现有线网上设计架空支线、插入规划文件，导出 MP4。
 
 ![轨绘启动页，可以选择城市、进入新手教程或打开工程](docs/welcome.webp)
 
@@ -45,7 +45,20 @@
 
 ![导入徐州的线路和站点后，左侧按期开通，右侧可编辑属性](docs/import.webp)
 
-数据包采用 2026 年 12 月 29 日的线网快照，包括[国内 53 城](docs/networks.md)和[悉尼地铁 M1](docs/world.md)。按城市分计共 367 个线号，跨城线路可能重复。历史回放采用当前站名和走向，未完整复原改线、停运和拆除区间。部分区间按相邻站启用日期推算。请在发布前核对运营方资料。详见[日期口径与出处](docs/openings.md)。其他城市仍可搜索真实路网并手动建线。
+数据包采用 2026 年 12 月 29 日的线网快照，包括[国内 53 城](docs/networks.md)和[悉尼地铁 M1](docs/world.md)。按城市分计共 367 个线号，跨城线路可能重复。随附[7 城 19 站的改名记录](docs/renames.md)及上海东方路站的封站和复运记录。未收录历史变更的区间以现有站名和走向为基础，可自行补录。部分区间按相邻站启用日期推算。请在发布前核对运营方资料。详见[日期口径与出处](docs/openings.md)。其他城市仍可搜索真实路网并手动建线。
+
+## 历史事件
+
+在工程菜单点 **历史事件示例**，可载入一套虚构的澜江线网。选择紫色事件，对照 **变更前**、**变更后** 和 **最终线网**。顺序播放和直接拖动时间轴使用同一份历史记录。
+
+![在澜江示例里对照线路改道前后的线形和运营数据](docs/history.webp)
+
+1. 在地图或左栏选择开通段，点 **添加历史事件**。选择事件类型，填写生效日和时长。
+2. 车站可以改名或迁站。线路改道时，选择两端保留站，在预览地图上点选新站和折点。拆分时为区段指定新线号，合并时选择保留的线路。
+3. 停运段以灰色虚线显示，暂停计入运营里程。选中停运事件可 **安排恢复运营**。拆除会移除相应对象。
+4. 点紫色事件可以修改、删除或预览。历史工程按日期播放，同一天可手动调序。若改动导致后续事件找不到目标，软件会标出 **需修正** 并提示原因。
+
+详见[时间轴、站距与比例尺操作](使用说明.md#记录历史变更)。旧工程可以直接使用。请另外保留旧版本备份，1.2 及更早版本无法识别新增的历史事件。
 
 ## 画一条线
 
@@ -55,9 +68,11 @@
 4. 在“影片设置”指定片头起止站。镜头会先跟拍这段线路，再拉远显示全网与片名。正片按左栏顺序播放，实时显示站数、里程、日期与线网缩略图。
 5. 按空格预览，Ctrl+S 另存工程。点击“导出视频”生成 720p 至 4K 的 H.264 MP4，帧率可选 24 至 60 fps。默认无声，配乐可另选本机文件。
 
-![在徐州真实底图上绘制三段示例线路](docs/editor.png)
+地图和影片有随缩放更新的比例尺。点击左下角 **自动平滑**，相邻车站之间会自动连成曲线。设站时，鼠标旁的 **距上站** 显示沿线距离，包含折点和弯道。
 
-截图中的车站和线形用于演示编辑方法，里程按绘制路径估算。
+![设站时查看平滑走向和站距](docs/measure.webp)
+
+示例车站和线形用于演示编辑方法，距离按地图比例和绘制路径估算。
 
 > [!NOTE]
 > 自动保存仅保留一个草稿。新建前请另存重要工程。工程文件含地图快照和规划插页，分享时请检查是否包含私密内容。配乐不写入工程。
@@ -120,4 +135,4 @@ python -B build_launcher.py
 
 轨绘原创代码使用 [MIT 许可](LICENSE)。[第三方组件](licenses/) 和 [地名索引](data/README.md) 按各自的许可分发。
 
-地图由 [OpenFreeMap](https://openfreemap.org/) 提供，采用 [© OpenMapTiles](https://openmaptiles.org/) 和 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) 的数据。地图数据适用 [ODbL](https://opendatacommons.org/licenses/odbl/1-0/)。随附线网数据库按 ODbL 1.0 提供。开通数据由 Wikipedia contributors 的条目及各地公开资料整理，汇编采用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。[数据许可说明](data/README.md)列出归属、处理方式和影像来源。发布视频时请保留署名和出处。
+地图由 [OpenFreeMap](https://openfreemap.org/) 提供，采用 [© OpenMapTiles](https://openmaptiles.org/) 和 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) 的数据。地图数据适用 [ODbL](https://opendatacommons.org/licenses/odbl/1-0/)。随附线网数据库按 ODbL 1.0 提供。开通和改名资料由 Wikipedia contributors 的条目及各地公开资料整理，汇编采用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。[数据许可说明](data/README.md)列出归属、处理方式和影像来源。发布视频时请保留署名和出处。

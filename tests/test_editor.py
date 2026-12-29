@@ -94,6 +94,137 @@ class StudioTest(unittest.TestCase):
             self.assertEqual(p.locator("#overview b").nth(1).inner_text(), "0")
         self.assertEqual(self.errors, [])
 
+    def test_change_form_and_undo(self):
+        p = self.page
+        self.demo()
+        self.click("toggle-smooth")
+        self.assertTrue(p.evaluate("project.smoothRoute"))
+        self.click("new-change")
+        self.field("date", "2011-10-02", "#changeForm")
+        self.field("name", "新西津", "#changeForm")
+        self.field("en", "New Xijin", "#changeForm")
+        self.click("apply-change")
+        p.locator(".historic.on").wait_for()
+        self.assertEqual(p.evaluate("HistoryUI.lines()[0].nodes[0].name"), "新西津")
+        p.locator("#phaseView [data-view=before]").click()
+        self.assertEqual(p.evaluate("HistoryUI.lines()[0].nodes[0].name"), "西津")
+        self.click("edit-change")
+        self.field("name", "西津码头", "#changeForm")
+        self.click("apply-change")
+        self.assertEqual(p.evaluate("HistoryUI.lines()[0].nodes[0].name"), "西津码头")
+        self.click("undo")
+        p.wait_for_function("activeEvent().name==='新西津'")
+        self.click("redo")
+        p.wait_for_function("activeEvent().name==='西津码头'")
+        self.click("new-change")
+        p.select_option("#changeForm [data-key=kind]", "relocate")
+        self.field("date", "2012-05-06", "#changeForm")
+        p.locator("#changeMap").click(position={"x": 200, "y": 145})
+        self.click("apply-change")
+        p.locator("#changeMap").wait_for(state="hidden")
+        self.assertTrue(p.evaluate("book.steps[2].after[0].nodes[0].x!==book.steps[1].after[0].nodes[0].x"))
+        before = self.project()
+        self.click("project")
+        self.upload("load", self.dir / "本地工程.rail.json")
+        p.locator("dialog").wait_for(state="hidden")
+        self.assertEqual(before, self.project())
+        self.assertEqual(self.errors, [])
+
+    def test_history_snapshots_and_movie(self):
+        p = self.page
+        self.demo()
+        self.click("project")
+        self.click("show-history-demo")
+        self.click("history-demo")
+        p.locator(".changeDate").wait_for()
+        self.assertEqual(p.locator(".historic").count(), 8)
+        results = p.evaluate("""()=>{
+            const scenes=book.scenes.filter(s=>s.type==='change');
+            const ctx=document.createElement('canvas').getContext('2d');
+            ctx.canvas.width=1280;ctx.canvas.height=720;
+            const drawn=drawNetwork,summary={};
+            let current;
+            drawNetwork=(c,p,entries,...args)=>{
+                current=entries.map(q=>q.g);
+                drawn(c,p,entries,...args);
+            };
+            try{
+                for(const s of [...scenes].reverse()){
+                    frame(ctx,book,s.start+s.seconds*.6);
+                    summary[s.event.kind]={
+                        ...Chronicle.stats(current),
+                        stations:current.flatMap(g=>g.nodes.map(n=>n.name)),
+                        exact:current.length===s.after.length&&current.every((g,i)=>g===s.after[i]),
+                    };
+                }
+                const r=book.steps.find(s=>s.event.kind==='relocate');
+                summary.moved=r.before[0].nodes[2].x!==r.after[0].nodes[2].x;
+                summary.unchanged=stations(project.events[0])[1].name;
+            }finally{drawNetwork=drawn}
+            return summary;
+        }""")
+        self.assertEqual(results.pop("unchanged"), "梧桐路")
+        self.assertTrue(results.pop("moved"))
+        self.assertTrue(all(row["exact"] for row in results.values()))
+        self.assertIn("梧桐公园", results["rename"]["stations"])
+        self.assertIn("东门", results["relocate"]["stations"])
+        self.assertNotIn("东门", results["reroute"]["stations"])
+        self.assertIn("文昌里", results["reroute"]["stations"])
+        self.assertEqual(results["split"]["lineCount"], 3)
+        self.assertEqual(results["merge"]["lineCount"], 2)
+        self.assertLess(results["suspend"]["km"], results["resume"]["km"])
+        self.assertEqual(results["suspend"]["lineCount"], 2)
+        self.assertAlmostEqual(results["resume"]["km"], results["split"]["km"])
+        self.assertNotIn("松林路", results["demolish"]["stations"])
+        self.assertEqual(self.errors, [])
+
+    def test_closure_range_and_dependencies(self):
+        self.demo()
+        result = self.page.evaluate("""()=>{
+            const p=emptyProject(),l=newLine(),r=newLine(2);
+            const nodes=['A','B','C','D','E'].map((name,i)=>point('station',100+i*125,200,name));
+            l.points=nodes;l.date='2010';l.km=20;
+            r.points=[{...nodes[0],id:uid()},point('station',100,400,'F')];r.date='2014';
+            const add=(kind,date,opts)=>p.events.push({...Chronicle.make(kind),date,target:l.id,...opts});
+            p.events=[l,r];
+            add('rename','2011',{link:nodes[0].link,name:'New A'});
+            add('relocate','2012',{link:nodes[0].link,points:[point('bend',98,204)]});
+            add('suspend','2015',{scope:'range',from:nodes[1].id,to:nodes[3].id});
+            add('resume','2016',{scope:'segment'});
+            add('demolish','2017',{scope:'segment'});
+            add('rename','2018',{link:nodes[2].link,name:'Orphan'});
+            const b=compile(p);
+            const shared=b.final.flatMap(g=>g.nodes.filter(n=>n.link===nodes[0].link));
+            return [b.issues.length,shared.map(n=>n.name),shared.map(n=>n.x),
+                b.steps.slice(3).map(s=>Chronicle.stats(s.after).count),b.final.length];
+        }""")
+        self.assertEqual(result, [1, ["New A", "New A"], [98, 98], [6, 5, 6, 5, 5], 3])
+        self.assertEqual(self.errors, [])
+
+    def test_deleted_dependencies_and_future_infill(self):
+        self.demo()
+        result = self.page.evaluate("""()=>{
+            const p=emptyProject(),l=newLine(),r=newLine(2),late=newLine();
+            const [a,b,c]=['A','B','C'].map((s,k)=>point('station',100+k*120,200,s));
+            Object.assign(l,{points:[a,{...point('bend',220,200),trackAnchor:true,link:b.link},c],date:'2000'});
+            Object.assign(late,{points:[b],infill:true,date:'2010'});
+            const change={...Chronicle.make('demolish'),target:l.id,date:'2005',scope:'line'};
+            p.events=[l,change,late];
+            const removed=compile(p);
+            change.kind='suspend';
+            const closed=compile(p);
+            Object.assign(change,{kind:'split',scope:'segment',no:'S',name:'S线'});
+            const split=compile(p);
+            r.points=[{...a,id:uid()},{...c,id:uid()}];r.date='2015';p.introId=r.id;
+            p.events=[l,r,...[a,c].map(n=>({...Chronicle.make('demolish'),scope:'station',
+                link:n.link,target:l.id,date:'2008'}))];
+            const lost=compile(p);
+            return [removed.count,removed.issues.length,closed.count,closed.km,
+                    split.final.map(v=>v.line.no),lost.issues.length,lost.scenes[0].g.line.id===l.id];
+        }""")
+        self.assertEqual(result, [0, 1, 0, 0, ["S", "S"], 1, True])
+        self.assertEqual(self.errors, [])
+
     def test_catalog_to_timeline(self):
         import metro_data
         for item in metro_data.catalog():
@@ -111,9 +242,14 @@ class StudioTest(unittest.TestCase):
                     const samples=[b.scenes[0], b.scenes.find(s=>s.g?.nodes.length===1),
                         b.scenes.find(s=>s.g?.nodes.length===0),b.scenes.at(-1)];
                     for(const s of samples.filter(Boolean))frame(ctx,b,s.start+s.seconds*.55);
-                    return [Metro.inside(points,geo),b.valid.length,b.count,b.scenes[0].type];
+                    const names=gs=>new Set(gs.flatMap(g=>g.nodes.map(n=>n.name)));
+                    const corrected=(net.renames||[]).every(r=>names(b.final).has(r.name));
+                    const renames=b.steps.filter(s=>s.event.kind==='rename').length;
+                    return [Metro.inside(points,geo),b.valid.length,b.count,b.scenes[0].type,
+                            b.issues.map(s=>[s.event.no,s.error]),corrected,renames];
                 }""", [item, data])
-                self.assertEqual(summary, [True, len(data["segments"]), data["stations"], "intro"])
+                self.assertEqual(summary, [True, len(data["segments"]), data["stations"], "intro",
+                                           [], True, len(data.get("renames", []))])
         self.assertEqual(self.errors, [])
 
     def test_delayed_station_stays_on_track(self):

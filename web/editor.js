@@ -5,31 +5,39 @@ const hints={select:'点击站点编辑，拖动站点移位，滚轮缩放',sta
 function paintEvents(){
   const ls=project.events.filter(v=>v.type==='line');
   $('events').innerHTML=project.events.map(e=>{
+    if(e.type==='change')return HistoryUI.card(e);
+    const issue=book.issues.find(i=>i.event===e);
     const plan=e.type==='plan',name=plan?e.name:lineName(e)+(e.imported&&e.phase?' '+e.phase:'');
     return `<button class="event ${e.id===eventId?'on':''}" data-act="choose" data-id="${e.id}" title="${esc(name+'  '+e.date)}">
     <span class="badge" style="background:${plan?'#8b7655':e.color}">${plan?icon('doc'):esc(e.no)}</span>
     <span class="copy"><b>${esc(name)}</b><small>${esc(e.date)}${plan?'':'　'+stations(e).length+' 站'}</small></span>
-    <span class="tag">${esc(plan?'规划':e.mode)}</span></button>`;
+    <span class="tag">${issue?'<span class="issue">需修正</span>':esc(plan?'规划':e.mode)}</span></button>`;
   }).join('')||fields(help('点击上方“新建线路”，在地图上标出第一座车站。'));
-  $('overview').innerHTML=[[numberLines(ls),'线路'],[new Set(ls.flatMap(l=>stations(l).map(n=>n.link))).size,'车站'],[book.km.toFixed(1),'公里']].map(([v,t])=>`<div><b>${v}</b><small>${t}</small></div>`).join('');
+  const revised=book.steps.some(s=>s.event.type==='change');
+  $('overview').title=revised?'最终运营线网':'工程统计';
+  $('overview').innerHTML=[[revised?book.lineCount:numberLines(ls),'线路'],[revised?book.count:new Set(ls.flatMap(l=>stations(l).map(n=>n.link))).size,'车站'],[book.km.toFixed(1),'公里']].map(([v,t])=>`<div><b>${v}</b><small>${t}</small></div>`).join('');
 }
 function paintPalette(){
   cityControls();
-  const l=activeEvent(),ok=l?.type==='line';
+  HistoryUI.compareControls();
+  $('smoothToggle').classList.toggle('on',!!project.smoothRoute);
+  $('smoothToggle').setAttribute('aria-pressed',String(!!project.smoothRoute));
+  const l=activeEvent(),ok=l?.type==='line'&&!HistoryUI.view();
   $('palette').style.display=ok?'flex':'none';
   $('palette').innerHTML=Object.entries(modes).map(([k,v])=>`<button data-act="tool" data-tool="${k}" class="${mode===k?'on':''}" title="${hints[k]}">${icon(k)}${v}</button>`).join('');
-  $('hint').textContent=ok?hints[mode]:l?'点击右侧“预览本段”查看规划文件':'先新建一条线路';
+  $('hint').textContent=HistoryUI.view()?'查看历史线网，拖动平移，滚轮缩放':ok?hints[mode]:l?'点击右侧“预览本段”查看规划文件':'先新建一条线路';
   mapCanvas.title='';
   mapCanvas.style.cursor=ok&&mode!=='select'?'crosshair':'grab';
 }
 function selectEvent(id,pt='',tool='select'){
-  eventId=id;pointId=pt;mode=tool;hover=null;hideSides();
+  HistoryUI.reset();eventId=id;pointId=pt;mode=tool;hover=null;hideSides();
+  if(activeEvent()?.type==='change')HistoryUI.focus();
   paintEvents();paintPalette();paintProps();drawEditor();
   $('events').querySelector('.on')?.scrollIntoView({block:'nearest'});
 }
 function setTool(t){
   if(activeEvent()?.type!=='line')return;
-  mode=t;hover=null;
+  HistoryUI.reset();mode=t;hover=null;
   if(pointId){pointId='';paintProps()}
   paintPalette();drawEditor();
 }
@@ -38,6 +46,7 @@ function propsHead(s,buttons=''){return `<div class="head"><h2>${s}</h2>${button
 function paintProps(){
   const e=activeEvent(),n=activePoint(),panel=$('inspector');
   if(!e){panel.innerHTML=propsHead('属性')+fields(help('选择线路或规划文件后，可在此处编辑。'));return}
+  if(e.type==='change'){panel.innerHTML=HistoryUI.details(e);return}
   if(n){
     const transfer=project.events.filter(v=>v.points?.some(p=>p.kind==='station'&&p.link===n.link));
     const names=transfer.map(lineName).join('、');
@@ -76,9 +85,11 @@ function paintProps(){
     )+'</div>';return;
   }
   const geom=book.lines.find(g=>g.line.id===eventId);
+  const issue=book.issues.find(i=>i.event===e);
   const rows=e.points.map(n=>`<button class="point ${onRoute(n)?n.kind:'off'}" data-act="node" data-id="${n.id}">
     <i></i><b>${esc(n.kind==='bend'?'折点':n.name||kinds[n.kind])}</b><small>${esc(n.en||(!onRoute(n)?kinds[n.kind]:''))}</small></button>`);
   panel.innerHTML=head+'<div class="scroll">'+fields(
+    ...(issue?['<div class="issue">'+esc(issue.error)+'</div>']:[]),
     two(field('name','线路名称',e.name,{limit:36}),field('no','编号',e.no,{limit:5})),
     two(field('mode','交通制式',e.mode,{choices:types}),field('color','线路颜色',e.color,{kind:'color'})),
     `<div class="palette">${colors.map(col=>`<button class="swatch ${e.color===col?'on':''}" title="线路色 ${col}" style="--col:${col}" data-act="swatch" data-color="${col}"></button>`).join('')}</div>`,
@@ -86,7 +97,8 @@ function paintProps(){
     two(field('action','事件描述',e.action,{limit:40}),field('train','列车编组',e.train,{limit:16})),
     two(num('km','本段里程（km）',e.km,0,9999),duration),
     help('里程填 0 按地图估算，当前为 '+ '<span id="kilometers">'+geom.km.toFixed(2)+'</span> km。相同编号的区段合并计算里程。'),
-    two(btn('extend','plus','新建延伸段','','outline'),btn('clip','eye','预览本段','','outline'))
+    two(btn('extend','plus','新建延伸段','','outline'),btn('clip','eye','预览本段','','outline')),
+    ...(book.steps.some(s=>s.event===e)?[btn('compare-state','history','查看开通时的线网','','outline')]:[])
   )+fields(
     `<div class="row between"><h3>站点与标记　${stations(e).length} 站</h3>${btn('reverse','reverse','','反转线路走向')}</div>`,
     `<div class="route" style="--col:${e.color}">${rows.join('')||help('选中“设站”，在地图上依次点击添加车站。')}</div>`,
@@ -117,6 +129,7 @@ function modify(key,val){
     if(!n&&key==='no'&&e.name===e.no+'号线')e.name=val+'号线';
     target[key]=val;
   }
+  if(key==='date'&&project.events.some(v=>v.type==='change'))project.events.sort(Chronicle.order);
   const reset=['kind','color','lng','lat'].includes(key);
   refresh({props:reset});
   if(key==='no')$('inspector').querySelector('[data-key=name]').value=e.name;
@@ -127,9 +140,10 @@ $('inspector').addEventListener('focusout',e=>{
   if(e.target.dataset.key==='km'||e.target.dataset.key==='seconds')e.target.value=readValue(e.target);
 });
 function addEvent(l){
-  remember();project.events.push(l);
+  HistoryUI.reset();remember();project.events.push(l);
+  if(project.events.some(v=>v.type==='change'))project.events.sort(Chronicle.order);
   eventId=l.id;pointId='';mode=l.type==='line'?'station':'select';
-  refresh();$('events').scrollTop=$('events').scrollHeight;
+  refresh();$('events').querySelector('.on')?.scrollIntoView({block:'nearest'});
   if(l.type==='plan')showPanel('inspector');
   else hideSides();
 }
@@ -137,6 +151,9 @@ function reorder(step){
   const n=activePoint(),list=n?activeEvent().points:project.events;
   const index=list.indexOf(n||activeEvent()),to=index+step;
   if(to<0||to>=list.length)return;
+  if(!n&&project.events.some(e=>e.type==='change')&&list[index].date!==list[to].date){
+    note('含历史变更的工程按日期播放。调整日期可跨天移动，同日事件可自由排序。');return;
+  }
   remember();[list[index],list[to]]=[list[to],list[index]];refresh();
 }
 function removePoint(){
@@ -147,7 +164,7 @@ Object.assign(actions,{
   choose:b=>{selectEvent(b.dataset.id);if(matchMedia('(max-width:940px)').matches)showPanel('inspector')},
   node:b=>{selectEvent(eventId,b.dataset.id);const n=activePoint();cam={x:n.x,y:n.y,z:Math.max(cam.z,1.6)};drawEditor();$('inspector').classList.add('show')},
   'new-line':()=>{
-    const used=new Set(project.events.map(l=>l.no));let i=1;while(used.has(String(i)))i++;
+    const used=new Set([...project.events,...book.final.map(g=>g.line)].map(l=>l.no));let i=1;while(used.has(String(i)))i++;
     addEvent({...newLine(i),date:project.events.filter(e=>e.date!=='待核实').at(-1)?.date||newLine().date});
   },
   'new-plan':()=>addEvent(newPlan()),
@@ -162,7 +179,7 @@ Object.assign(actions,{
   delete:()=>{
     if(activePoint()){removePoint();return}
     const e=activeEvent();if(!e)return;
-    showDialog('删除这段事件？',fields('<p>'+esc(e.name)+' 将从时间轴移除，可用撤销恢复。</p>'),btn('close',null,'取消')+btn('confirm-delete','trash','删除','','danger outline'));
+    showDialog('删除这段事件？',fields('<p>'+esc(e.type==='change'?Chronicle.types[e.kind]:e.name)+' 将从时间轴移除，可用撤销恢复。</p>'),btn('close',null,'取消')+btn('confirm-delete','trash','删除','','danger outline'));
   },
   'confirm-delete':()=>{
     const i=project.events.indexOf(activeEvent());remember();
@@ -213,7 +230,7 @@ function zoom(factor,focus){
 }
 function hit(pt,stationsOnly=false){
   const v=world(pt);let min=11/cam.z,best=null;
-  for(const g of book.lines){
+  for(const g of stationsOnly?HistoryUI.lines():book.lines){
     for(const n of g.line.points){
       if(stationsOnly&&n.kind!=='station')continue;
       const d=dist(v,n)+(n.kind==='bend'?3/cam.z:0);
@@ -223,6 +240,7 @@ function hit(pt,stationsOnly=false){
   return best;
 }
 function nearestSegment(v,e){
+  if(project.smoothRoute)return Measure.nearest(v,e,cam.z,book.lines.find(g=>g.line===e),project);
   const route=e.points.filter(onRoute);
   let near=10/cam.z,index=-1,point=v;
   for(let i=1;i<route.length;i++){
@@ -240,8 +258,11 @@ function drawEditor(){
   drawBase(c,project,cam,w,h,isCity(project)?.95:.81);
   if(isCity(project))Satellite.draw(c,project,cam,w,h);
   if(isCity(project))CityMap.drawRefs(c,project,cam,w,h);
-  const entries=book.lines.map(g=>({g,s:g.length}));
-  drawNetwork(c,project,entries,cam,w,h,{edit:true,active:eventId,selected:pointId});
+  const viewing=HistoryUI.view();
+  const entries=HistoryUI.lines().map(g=>({g,s:g.length}));
+  drawNetwork(c,project,entries,cam,w,h,{edit:true,active:viewing?'':eventId,selected:viewing?'':pointId});
+  Measure.scale(c,project,cam,w,h,true);
+  if(viewing)return;
   const e=activeEvent();
   if(hover&&!drag&&mode!=='select'&&e?.points){
     const screen=projection(cam,w,h),v=world(hover),snap=mode==='station'?hit(hover,true):null;
@@ -250,11 +271,14 @@ function drawEditor(){
     const reference=!snap&&mode==='station'?CityMap.snap(project,v,cam.z):null;
     const end=snap?screen(snap.n):screen(reference||segment.point);
     const prev=segment.index>=0?null:e.points.filter(onRoute).at(-1);
-    if(prev&&on){
+    const next=snap?.n||reference||segment.point;
+    if(project.smoothRoute&&mode==='station')Measure.preview(c,project,cam,w,h,e,next,segment.index);
+    else if(prev&&on){
       c.save();c.beginPath();const a=screen(prev);c.moveTo(a.x,a.y);c.lineTo(end.x,end.y);
       c.setLineDash([6,6]);trace(c,2.5,e.color);c.restore();
     }
     circle(c,end.x,end.y,snap||reference?10:6,'#ffffffaa',e.color,2.5);
+    if(mode==='station')Measure.distance(c,project,cam,w,h,e,next,segment.index);
     if(reference)textAt(c,reference.name,end.x,end.y-22,14,700,ink,'center',4);
   }
 }
@@ -288,7 +312,7 @@ mapCanvas.oncontextmenu=e=>{e.preventDefault();setTool('select')};
 mapCanvas.onpointerdown=e=>{
   if(e.button===2||drag)return;
   if(document.querySelector('.side.show')&&matchMedia('(max-width:940px)').matches){hideSides();return}
-  const pt=xy(e),node=mode==='select'&&e.button===0?hit(pt):null;
+  const pt=xy(e),node=mode==='select'&&!HistoryUI.view()&&e.button===0?hit(pt):null;
   drag={id:e.pointerId,pt,cam:{...cam},node,moved:false,button:e.button,old:node?snapshot():null};
   mapCanvas.setPointerCapture(e.pointerId);
 };
@@ -296,7 +320,7 @@ mapCanvas.onpointermove=e=>{
   const pt=xy(e);hover=pt;
   if(!drag){
     if(mode==='select'){
-      const target=hit(pt);
+      const target=HistoryUI.view()?null:hit(pt);
       mapCanvas.style.cursor=target?'pointer':'grab';
       mapCanvas.title=target?[target.n.name,target.n.en,target.l.name,target.l.phase,target.l.date].filter(Boolean).join('  '):'';
     }
@@ -322,7 +346,7 @@ mapCanvas.onpointerup=e=>{
     if(node){remember(old);refresh()}
     paintPalette();return;
   }
-  if(button!==0)return;
+  if(button!==0||HistoryUI.view())return;
   if(mode==='select'){
     if(node){selectEvent(node.l.id,node.n.id);$('inspector').classList.add('show')}
     else{

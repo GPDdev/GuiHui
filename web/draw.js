@@ -101,7 +101,10 @@ function drawNetwork(c,p,entries,cam,w,h,opt={}){
     }
     if(g.samples.length){
       linePath(c,g,s,screen);
-      trace(c,lw+Math.min(lw*.42,3),'#ffffffdf');trace(c,lw,l.color);
+      trace(c,lw+Math.min(lw*.42,3),'#ffffffdf');
+      if(l.suspended){
+        c.save();c.setLineDash([lw*1.3,lw*1.65]);trace(c,lw*.8,'#8a939a');c.restore();
+      }else trace(c,lw,l.color);
     }
     for(let i=0;i<g.nodes.length;i++){
       const n=g.nodes[i];if(n.s>s+.001)break;
@@ -113,6 +116,8 @@ function drawNetwork(c,p,entries,cam,w,h,opt={}){
         spot={...pt,n,vertical:Math.abs(a.y-b.y)>Math.abs(a.x-b.x),color:l.color,lines:new Set(),ends:[]};
         spots.set(n.link,spot);
       }
+      if(l.suspended||n.suspended)continue;
+      if(!spot.lines.size){spot.color=l.color;spot.n=n}
       spot.lines.add(l.no);
       if((!i||i===g.nodes.length-1)&&!spot.ends.some(v=>v.no===l.no))spot.ends.push(l);
       if(show===l.id)spot.active=true;
@@ -134,7 +139,11 @@ function drawNetwork(c,p,entries,cam,w,h,opt={}){
   for(const spot of spots.values()){
     const {x,y,color,lines}=spot;
     const r=lw*(edit?.91:.73);
-    if(lines.size>1){
+    if(!lines.size){
+      spot.color='#78818b';
+      circle(c,x,y,r,'#fff','#77818c',1.7);
+      c.beginPath();c.moveTo(x-r*.65,y+r*.65);c.lineTo(x+r*.65,y-r*.65);trace(c,1.8,'#77818c');
+    }else if(lines.size>1){
       circle(c,x,y,r*1.22,'white','#272b30',Math.max(1.5,lw*.24));
       circle(c,x,y,r*.59,color);
     }else circle(c,x,y,r*.81,edit?'white':color,edit?color:'white',Math.max(1.35,lw*.31));
@@ -171,7 +180,7 @@ function drawNetwork(c,p,entries,cam,w,h,opt={}){
     const [ax,ay,dir]=place,cx=ax+wide/2;
     reserved.push([ax,ay,ax+wide,ay+tall]);
     const halo=clamp(f*.23,2,5);
-    textAt(c,n.name,cx,ay+f*.56,f,700,other?color:ink,'center',halo,wide);
+    textAt(c,n.name,cx,ay+f*.56,f,700,other||!obj.lines?.size?color:ink,'center',halo,wide);
     if(small)textAt(c,n.en,cx,ay+f*1.13+subsize*.47,subsize,600,other?color:'#34383c','center',halo*.69,wide);
     const above=['top','tr','tl'].includes(dir);
     if(n.symbol&&z>1.05)stationSymbol(c,n.symbol,cx,above?ay-f*.76:ay+tall+f*.8,f*1.24);

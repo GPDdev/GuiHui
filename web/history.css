@@ -1,0 +1,41 @@
+#story .addrow{padding-bottom:6px;border:0}
+#newChange{margin:0 14px 5px;flex:none;height:34px;padding:0 11px;font-size:13px;color:#634292;background:#f4f0fb;justify-content:flex-start}
+#newChange svg:last-child{margin-left:auto;width:14px}
+#newChange:hover{background:#e8def7}
+.historic .badge{background:#704d9c}
+.historic>svg{width:14px;color:#748179;flex:none}
+.event.historic.on{background:#f3effa;border-color:#e0d3f1}
+.event.historic.on:before{background:#704d9c}
+.historic .copy small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.changeType,.changeStats div,#phaseView{display:flex;align-items:center}
+.changeType{color:#69419a;font-size:16px;font-weight:700;gap:8px}
+.changeStats{padding:6px 13px;background:#f6f8fa;border-radius:10px}
+.changeStats div{justify-content:space-between;padding:9px 0;font-size:12px}
+.changeStats div+div{border-top:1px solid #e0e8e6}
+.changeStats b{font-size:14px;font-variant-numeric:tabular-nums}
+.changeDate,.changeNote{color:#516566;font-size:13px;margin:0}
+.changeNote,.changeSubject{overflow-wrap:anywhere;line-height:1.65}
+.changeSource{color:#006c60;font-size:13px}
+.issue{color:#ab411c;font-size:12px;background:#fff3db;padding:6px;border-radius:5px;line-height:1.55}
+.historic .issue{flex:none}
+#phaseView{top:15px;left:50%;transform:translateX(-50%);gap:3px;white-space:nowrap}
+#phaseView strong{font:650 13px 'Segoe UI';padding:0 8px}
+#phaseView button{font-size:12px;padding:0 9px;height:34px}
+#phaseView button.on{color:white;background:#6d499b}
+#layers #smoothToggle{border-left:1px solid #dce4e2;border-radius:0 6px 6px 0;font-size:12px;padding:0 9px}
+#smoothToggle.on{color:#006556;background:#dcf5eb}
+#smoothToggle span{width:21px;height:12px;border-radius:20px;background:#a7b3b1;padding:2px}
+#smoothToggle span:before{content:'';display:block;width:8px;height:8px;border-radius:50%;background:white}
+#smoothToggle.on span{background:#008570}
+#smoothToggle.on span:before{margin-left:auto}
+#layers{display:flex;align-items:center}
+#hint{max-width:calc(100% - 380px)}
+@media(max-width:1200px){#hint{display:none}}
+@media(max-width:680px){#phaseView strong{display:none}#phaseView button{padding:0 5px}#phaseView svg{display:none}}
+@media(max-width:450px){#phaseView{top:62px}#layers #smoothToggle{padding:0 6px}}
+
+.historyClip{padding-inline:7px 4px;gap:4px}
+.historyClip span{flex-shrink:0}
+.historyClip small{min-width:0;overflow:hidden}
+#track:not(.compact) .historyClip{container-type:inline-size}
+@container(max-width:54px){.historyClip small{display:none}}

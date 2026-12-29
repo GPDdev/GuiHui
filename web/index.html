@@ -9,6 +9,8 @@
 <link rel="stylesheet" href="start.css">
 <link rel="stylesheet" href="network.css">
 <link rel="stylesheet" href="satellite.css">
+<link rel="stylesheet" href="history.css">
+<link rel="stylesheet" href="history-form.css">
 <link rel="stylesheet" href="tutorial.css">
 </head>
 <body class="starting">
@@ -67,6 +69,7 @@
     </form>
     <div class="head"><h2>线路与事件</h2><button data-act="sort" title="按日期排序"><i data-i="sort"></i></button></div>
     <div class="addrow"><button data-act="new-line"><i data-i="plus"></i>新建线路</button><button data-act="new-plan"><i data-i="doc"></i>规划文件</button></div>
+    <button data-act="new-change" id="newChange"><i data-i="history"></i>添加历史事件<i data-i="plus"></i></button>
     <button id="networkReport" data-act="network-report" hidden></button>
     <div id="events"></div>
     <div id="overview"></div>
@@ -74,7 +77,8 @@
   <section id="work">
     <canvas id="map" tabindex="0" aria-label="线路绘制地图，滚轮缩放，拖动平移，按 S 设站"></canvas>
     <div id="palette" class="float"></div>
-    <div id="layers" class="float"><button data-act="layers"><i data-i="layers"></i>底图</button></div>
+    <div id="phaseView" class="float" hidden></div>
+    <div id="layers" class="float"><button data-act="layers"><i data-i="layers"></i>底图</button><button id="smoothToggle" data-act="toggle-smooth" title="自动平滑连接各站，保留手动折点" aria-pressed="false"><span></span>自动平滑</button></div>
     <div id="mapSource" hidden>
       <button data-act="locate-city" title="调整取景范围" id="cityTitle"></button>
       <button id="satelliteToggle" data-act="satellite">卫星图</button>
@@ -112,7 +116,9 @@
 <script src="vendor/tiles.js"></script>
 <script src="city-map.js"></script>
 <script src="model.js"></script>
+<script src="history.js"></script>
 <script src="draw.js"></script>
+<script src="measure.js"></script>
 <script src="movie.js"></script>
 <script src="ui.js"></script>
 <script src="studio.js"></script>
@@ -124,5 +130,7 @@
 <script src="city-ui.js"></script>
 <script src="start.js"></script>
 <script src="tutorial.js"></script>
+<script src="history-ui.js"></script>
+<script src="history-form.js"></script>
 <script>boot()</script>
 </body></html>

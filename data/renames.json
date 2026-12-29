@@ -1,0 +1,154 @@
+{
+  "上海": [
+    {
+      "date": "2006-10-28",
+      "name": "世纪大道",
+      "old": "东方路",
+      "oldEn": "",
+      "source": "https://news.enorth.com.cn/system/2006/11/01/001449416.shtml",
+      "suspended": "2005-10-22",
+      "suspensionSource": "https://news.sina.com.cn/c/2005-10-22/13037236264s.shtml"
+    },
+    {
+      "date": "2021-06-20",
+      "name": "一大会址·黄陂南路",
+      "old": "黄陂南路",
+      "oldEn": "South Huangpi Road",
+      "source": "https://www.shobserver.cn/wx/detail.do?id=375928"
+    },
+    {
+      "date": "2021-06-20",
+      "name": "一大会址·新天地",
+      "old": "新天地",
+      "oldEn": "Xintiandi",
+      "source": "https://www.shobserver.cn/wx/detail.do?id=375928"
+    },
+    {
+      "date": "2024-09-21",
+      "name": "国家会展中心",
+      "no": "2",
+      "old": "徐泾东",
+      "oldEn": "East Xujing",
+      "source": "https://www.shanghai.gov.cn/nw4411/20240922/f5fd81dbfe9244a298fd13806c993ca3.html"
+    },
+    {
+      "date": "2024-09-21",
+      "name": "国家会展中心",
+      "no": "17",
+      "old": "诸光路",
+      "oldEn": "Zhuguang Road",
+      "source": "https://www.shanghai.gov.cn/nw4411/20240922/f5fd81dbfe9244a298fd13806c993ca3.html"
+    },
+    {
+      "date": "2024-09-21",
+      "name": "浦东南路",
+      "no": "2",
+      "old": "东昌路",
+      "oldEn": "Dongchang Road",
+      "source": "https://www.shanghai.gov.cn/nw4411/20240922/f5fd81dbfe9244a298fd13806c993ca3.html"
+    },
+    {
+      "date": "2024-09-21",
+      "name": "浦东1号2号航站楼",
+      "old": "浦东国际机场",
+      "oldEn": "Pudong Airport",
+      "source": "https://www.shanghai.gov.cn/nw4411/20240922/f5fd81dbfe9244a298fd13806c993ca3.html"
+    },
+    {
+      "date": "2024-09-21",
+      "name": "向城路",
+      "old": "浦电路",
+      "oldEn": "Pudian Road",
+      "source": "https://www.shanghai.gov.cn/nw4411/20240922/f5fd81dbfe9244a298fd13806c993ca3.html"
+    },
+    {
+      "date": "2024-09-21",
+      "name": "上海松江站",
+      "old": "松江南站",
+      "oldEn": "Songjiang South Railway Station",
+      "source": "https://www.shanghai.gov.cn/nw4411/20240922/f5fd81dbfe9244a298fd13806c993ca3.html"
+    },
+    {
+      "date": "2024-09-21",
+      "name": "景洪路",
+      "old": "华泾西",
+      "oldEn": "West Huajing",
+      "source": "https://www.shanghai.gov.cn/nw4411/20240922/f5fd81dbfe9244a298fd13806c993ca3.html"
+    }
+  ],
+  "北京": [
+    {
+      "date": "2026-12-26",
+      "name": "运河商务区",
+      "old": "通州北关",
+      "oldEn": "",
+      "source": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202612/t20261225_5016498.html"
+    }
+  ],
+  "广州": [
+    {
+      "date": "2013-12-28",
+      "name": "广州塔",
+      "old": "赤岗塔",
+      "oldEn": "",
+      "source": "https://huacheng.gz-cmc.com/pages/2021/08/22/30f2940f86a040368acf353895bb94f6.html"
+    },
+    {
+      "date": "2013-12-28",
+      "name": "大剧院",
+      "old": "歌剧院",
+      "oldEn": "Guangzhou Opera House",
+      "source": "https://huacheng.gz-cmc.com/pages/2021/08/22/30f2940f86a040368acf353895bb94f6.html"
+    }
+  ],
+  "深圳": [
+    {
+      "date": "2008-08-15",
+      "name": "福田口岸",
+      "old": "皇岗",
+      "oldEn": "",
+      "source": "https://news.sina.com.cn/c/2008-08-14/135114310855s.shtml"
+    }
+  ],
+  "杭州": [
+    {
+      "date": "2022-01-26",
+      "name": "东新园",
+      "old": "香积寺路",
+      "oldEn": "",
+      "source": "https://hznews.hangzhou.com.cn/chengshi/content/2022-01/25/content_8154634.htm"
+    },
+    {
+      "date": "2022-01-26",
+      "name": "临平南高铁站",
+      "old": "余杭高铁站",
+      "oldEn": "",
+      "source": "https://hznews.hangzhou.com.cn/chengshi/content/2022-01/25/content_8154634.htm"
+    }
+  ],
+  "天津": [
+    {
+      "date": "2021-05-12",
+      "name": "国家会展中心",
+      "old": "北洋村",
+      "oldEn": "",
+      "source": "https://news.enorth.com.cn/system/2021/05/10/051365568.shtml"
+    },
+    {
+      "date": "2021-05-12",
+      "name": "国瑞路",
+      "old": "国展路",
+      "oldEn": "",
+      "source": "https://news.enorth.com.cn/system/2021/05/10/051365568.shtml"
+    }
+  ],
+  "香港": [
+    {
+      "date": "1985-05-31",
+      "name": "美孚",
+      "old": "荔灣",
+      "oldEn": "Lai Wan",
+      "source": "https://www.lordwilson-heritagetrust.org.hk/filemanager/archive/project_doc/27-9-69-1/1_TC.pdf#page=9"
+    }
+  ]
+}

@@ -23,6 +23,11 @@ function exportMenu(){
   ),btn('close',null,'取消')+btn('render','export','开始合成','','primary'));
   updateAudio();
   const start=modal.querySelector('[data-act=render]');start.disabled=true;
+  if(book.issues.length){
+    const {event,error}=book.issues[0];
+    problem(event.date+' '+ (Chronicle.types[event.kind]||event.name)+'，'+error+' 请先修改或删除标为“需修正”的事件。');
+    $('destination').textContent='';return;
+  }
   const invalid=book.lines.filter(g=>!book.valid.includes(g));
   if(!book.valid.length||invalid.length){problem((invalid.map(g=>lineName(g.line)).join('、')||'工程')+' 需要至少两座位置不同的车站。请补全或删除未完成的线路。');$('destination').textContent='';return}
   const target=$('destination');

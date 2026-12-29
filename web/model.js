@@ -76,15 +76,66 @@ function example(){
   return p;
 }
 
+// Interpolate the station positions with a common tangent on both sides. The
+// shorter adjacent leg limits the handle, so tiny intervals cannot cause loops.
+function interpolateRoute(route,radius,emit,station){
+  if(!route.length)return;
+  const loop=route.length>=4&&dist(route[0],route.at(-1))<1e-8;
+  const controls=route.map((r,i)=>{
+    const a=route[i-1],b=route[i+1];
+    // Preserve the original rounded corner of a hand-placed bend. A future
+    // station's track anchor is an exact pass-through point instead.
+    if(a&&b&&r.kind==='bend'&&!r.trackAnchor){
+      const start=mixPt(r,a,Math.min(.49,radius/(dist(a,r)||1)));
+      const end=mixPt(r,b,Math.min(.49,radius/(dist(b,r)||1)));
+      return {start,end,corner:r};
+    }
+    const left=a||(loop&&route.at(-2)),right=b||(loop&&route[1]);
+    const knot={start:r,end:r};
+    if(left&&right){
+      const u=dist(left,r),v=dist(r,right),k=Math.min(u,v)/6;
+      knot.handle=k?{x:k*((r.x-left.x)/u+(right.x-r.x)/v),
+                     y:k*((r.y-left.y)/u+(right.y-r.y)/v)}:{x:0,y:0};
+    }
+    return knot;
+  });
+  emit(route[0],0);
+  if(route[0].kind==='station')station(route[0]);
+  for(let i=1;i<route.length;i++){
+    const from=controls[i-1],to=controls[i],a=from.end,b=to.start;
+    const u=from.handle?{x:a.x+from.handle.x,y:a.y+from.handle.y}:mixPt(a,b,1/3);
+    const v=to.handle?{x:b.x-to.handle.x,y:b.y-to.handle.y}:mixPt(a,b,2/3);
+    // Straight spans between two rounded corners need no additional samples.
+    if((from.handle||to.handle)&&dist(a,b)>0){
+      for(let j=1;j<32;j++){
+        const t=j/32,s=1-t,aa=s*s*s,bb=3*t*s*s,cc=3*s*t*t,dd=t*t*t;
+        emit({x:aa*a.x+bb*u.x+cc*v.x+dd*b.x,y:aa*a.y+bb*u.y+cc*v.y+dd*b.y},i);
+      }
+    }
+    emit(b,i);
+    if(to.corner){
+      for(let j=1;j<=20;j++){
+        const t=j/20;
+        emit(mixPt(mixPt(b,to.corner,t),mixPt(to.corner,to.end,t),t),j<=10?i:i+1);
+      }
+    }
+    if(route[i].kind==='station')station(route[i]);
+  }
+}
+
 // A bend is a geometric control, never a counted station. Stations lie exactly on the sampled path.
-function geometry(l,meters,radius=26){
+function geometry(l,meters,radius=26,smoothRoute=false){
   const route=l.points.filter(onRoute), samples=[],nodes=[],extras=[];
   let length=0;
-  function emit(q){
+  function emit(q,edge){
     if(samples.length)length+=dist(samples.at(-1),q);
-    samples.push({x:q.x,y:q.y,s:length});
+    const sample={x:q.x,y:q.y,s:length};
+    if(edge!==undefined)sample.edge=edge;
+    samples.push(sample);
   }
-  for(let i=0;i<route.length;i++){
+  if(smoothRoute){
+    interpolateRoute(route,radius,emit,r=>nodes.push({...r,s:length}));
+  }else for(let i=0;i<route.length;i++){
     const a=route[i-1],r=route[i],b=route[i+1];
     if(a&&b&&r.kind==='bend'&&!r.trackAnchor){
       const u=mixPt(r,a,Math.min(.49,radius/(dist(a,r)||1)));
@@ -119,33 +170,36 @@ function bounds(points){
   return {x:(x+u)/2,y:(y+v)/2,w:Math.max(10,u-x),h:Math.max(10,v-y)};
 }
 function compile(p){
-  const lines=p.events.filter(e=>e.type==='line').map(l=>geometry(l,p.meters,p.geo?.radius));
-  const valid=lines.filter(g=>g.nodes.length>=2&&g.length>0||
-    g.line.infill&&g.nodes.length===1||g.line.trackOpening&&g.length>0);
-  const routes=valid.filter(g=>g.nodes.length>=2&&g.length>0);
-  const chosen=routes.find(g=>g.line.id===p.introId)||routes.at(-1);
+  const lines=p.events.filter(e=>e.type==='line').map(l=>Chronicle.shape(p,l));
+  const valid=lines.filter(Chronicle.valid);
+  const history=Chronicle.walk(p,lines),{steps,final}=history;
+  const routes=steps.filter(s=>s.g?.nodes.length>=2&&s.g.length>0).map(s=>s.g);
+  const intro=routes.find(g=>g.line.id===p.introId)||routes.at(-1);
+  const selected=steps.find(s=>s.g&&s.g===intro);
   const scenes=[];
   let total=0;
   function add(type,seconds,name,data={}){
     if(seconds<=0)return;
     scenes.push({type,seconds,name,start:total,...data});total+=seconds;
   }
-  if(chosen){
+  if(selected){
+    const chosen=selected.g;
     const start=chosen.nodes.find(n=>n.id===p.from)||chosen.nodes[0];
     let end=chosen.nodes.find(n=>n.id===p.to)||chosen.nodes.at(-1);
     if(end.s<=start.s)end=chosen.nodes.at(-1);
-    add('intro',p.introSec,'线路片头',{g:chosen,index:valid.indexOf(chosen),from:start.s<end.s?start.s:0,to:end.s});
+    add('intro',p.introSec,'线路片头',{g:chosen,before:selected.before,index:valid.findIndex(g=>g.line.id===intro.line.id),from:start.s<end.s?start.s:0,to:end.s});
   }
-  add('title',p.titleSec,'片名');
+  add('title',p.titleSec,'片名',{before:final});
   let index=0;
-  for(const e of p.events){
-    if(e.type==='plan')add('plan',e.seconds,e.name,{event:e,index});
-    else if(valid[index]?.line.id===e.id){
-      add('line',e.seconds,lineName(e)+' '+e.phase,{event:e,g:valid[index],index});index++;
-    }
+  for(const step of steps){
+    const e=step.event;
+    const name=e.type==='plan'?e.name:e.type==='change'?Chronicle.types[e.kind]+'  '+step.subject:lineName(e)+' '+e.phase;
+    add(e.type,e.seconds,name,{...step,index});
+    if(e.type==='line')index++;
   }
-  add('outro',p.outroSec,'全网总览',{index});
-  return {project:p,lines,valid,routes,scenes,total,box:bounds(valid.flatMap(g=>g.line.points)),count:new Set(valid.flatMap(g=>g.nodes.map(n=>n.link))).size,km:valid.reduce((sum,g)=>sum+g.km,0)};
+  add('outro',p.outroSec,'全网总览',{index,before:final});
+  const box=bounds([...valid.flatMap(g=>g.line.points),...steps.filter(v=>v.event.type==='change').flatMap(v=>v.event.points)]);
+  return {project:p,lines,valid,routes,scenes,total,box,...history,...Chronicle.stats(final)};
 }
 function timeState(book,time){
   const scene=book.scenes.find(s=>time<s.start+s.seconds)||book.scenes.at(-1);

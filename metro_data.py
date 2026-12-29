@@ -67,7 +67,11 @@ def load(folder, filename):
         network = json.load(f)
     filepath = DATA / "openings" / (network["city"] + ".json")
     openings = json.loads(filepath.read_text("utf-8-sig")) if filepath.is_file() else {}
-    return compile_network(network, openings)
+    result = compile_network(network, openings)
+    path = DATA / "renames.json"
+    if path.is_file():
+        result["renames"] = json.loads(path.read_text("utf-8-sig")).get(network["city"], [])
+    return result
 
 
 def valid_date(s):
