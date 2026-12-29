@@ -1,0 +1,26 @@
+{
+  "city": "呼和浩特",
+  "sources": [
+    "https://en.wikipedia.org/w/index.php?title=Urban_rail_transit_in_China&oldid=1393717015"
+  ],
+  "lines": {
+    "1": [
+      {
+        "date": "2019-12-29",
+        "phase": "一期",
+        "source": 0,
+        "from": "伊利健康谷",
+        "to": "白塔"
+      }
+    ],
+    "2": [
+      {
+        "date": "2020-10-01",
+        "phase": "一期",
+        "source": 0,
+        "from": "塔利东路",
+        "to": "阿尔山路"
+      }
+    ]
+  }
+}

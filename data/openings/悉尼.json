@@ -1,0 +1,34 @@
+{
+  "city": "悉尼",
+  "sources": [
+    "https://www.sydneymetro.info/about",
+    "https://www.nsw.gov.au/media-releases/historic-day-for-sydney-as-metro-comes-alive-under-city",
+    "https://transportnsw.info/news/2026/southwest-metro-now-open",
+    "https://www.sydneymetro.info/article/wait-almost-over-southwest-metro-gets-official-opening-date"
+  ],
+  "lines": {
+    "M1": [
+      {
+        "date": "2019-05-26",
+        "phase": "西北段",
+        "source": 0,
+        "from": "Tallawong",
+        "to": "Chatswood"
+      },
+      {
+        "date": "2024-08-19",
+        "phase": "市区段",
+        "source": 1,
+        "from": "Chatswood",
+        "to": "Sydenham"
+      },
+      {
+        "date": "2026-10-30",
+        "phase": "西南段",
+        "source": 2,
+        "from": "Sydenham",
+        "to": "Bankstown"
+      }
+    ]
+  }
+}

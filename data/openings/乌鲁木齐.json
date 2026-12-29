@@ -1,0 +1,43 @@
+{
+  "city": "乌鲁木齐",
+  "sources": [
+    "https://en.wikipedia.org/w/index.php?title=Urban_rail_transit_in_China&oldid=1393717015",
+    "https://zh.wikipedia.org/wiki/乌鲁木齐地铁2号线"
+  ],
+  "lines": {
+    "1": [
+      {
+        "date": "2018-10-25",
+        "phase": "北段",
+        "source": 0,
+        "from": "国际机场",
+        "to": "八楼"
+      },
+      {
+        "date": "2019-06-28",
+        "phase": "南段",
+        "source": 0,
+        "from": "八楼",
+        "to": "三屯碑"
+      }
+    ],
+    "机场捷运": [
+      {
+        "date": "2025-04-17",
+        "phase": "机场捷运",
+        "source": 1,
+        "from": "国际机场",
+        "to": "国际机场北"
+      }
+    ],
+    "2": [
+      {
+        "date": "2026-11-15",
+        "phase": "北段",
+        "source": 1,
+        "from": "南门",
+        "to": "华山街"
+      }
+    ]
+  }
+}

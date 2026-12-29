@@ -5,7 +5,7 @@ const hints={select:'点击站点编辑，拖动站点移位，滚轮缩放',sta
 function paintEvents(){
   const ls=project.events.filter(v=>v.type==='line');
   $('events').innerHTML=project.events.map(e=>{
-    const plan=e.type==='plan',name=plan?e.name:lineName(e);
+    const plan=e.type==='plan',name=plan?e.name:lineName(e)+(e.imported&&e.phase?' '+e.phase:'');
     return `<button class="event ${e.id===eventId?'on':''}" data-act="choose" data-id="${e.id}" title="${esc(name+'  '+e.date)}">
     <span class="badge" style="background:${plan?'#8b7655':e.color}">${plan?icon('doc'):esc(e.no)}</span>
     <span class="copy"><b>${esc(name)}</b><small>${esc(e.date)}${plan?'':'　'+stations(e).length+' 站'}</small></span>
@@ -19,6 +19,7 @@ function paintPalette(){
   $('palette').style.display=ok?'flex':'none';
   $('palette').innerHTML=Object.entries(modes).map(([k,v])=>`<button data-act="tool" data-tool="${k}" class="${mode===k?'on':''}" title="${hints[k]}">${icon(k)}${v}</button>`).join('');
   $('hint').textContent=ok?hints[mode]:l?'点击右侧“预览本段”查看规划文件':'先新建一条线路';
+  mapCanvas.title='';
   mapCanvas.style.cursor=ok&&mode!=='select'?'crosshair':'grab';
 }
 function selectEvent(id,pt='',tool='select'){
@@ -38,7 +39,7 @@ function paintProps(){
   const e=activeEvent(),n=activePoint(),panel=$('inspector');
   if(!e){panel.innerHTML=propsHead('属性')+fields(help('选择线路或规划文件后，可在此处编辑。'));return}
   if(n){
-    const transfer=project.events.filter(v=>v.points?.some(p=>p.link===n.link));
+    const transfer=project.events.filter(v=>v.points?.some(p=>p.kind==='station'&&p.link===n.link));
     const names=transfer.map(lineName).join('、');
     const geo=project.geo&&project.baseType==='image'?RailGeo.toCoord(project.geo,n.x,n.y):null;
     const i=e.points.indexOf(n);
@@ -108,10 +109,10 @@ function modify(key,val){
     const [x,y]=RailGeo.toWorld(project.geo,...ll);
     movePoint(n,{x,y});
   }else if(n&&['x','y','en','name','pos','symbol'].includes(key)){
-    for(const r of linked(n))r[key]=val;
+    for(const r of linked(n))if(r.kind===n.kind||key==='x'||key==='y')r[key]=val;
   }else{
     if(n&&key==='kind'&&val!==n.kind){
-      n.link=uid();if(!n.name||n.name===kinds[n.kind])n.name=kinds[val];delete n.anchor;
+      n.link=uid();if(!n.name||n.name===kinds[n.kind])n.name=kinds[val];delete n.anchor;delete n.trackAnchor;
     }
     if(!n&&key==='no'&&e.name===e.no+'号线')e.name=val+'号线';
     target[key]=val;
@@ -147,12 +148,14 @@ Object.assign(actions,{
   node:b=>{selectEvent(eventId,b.dataset.id);const n=activePoint();cam={x:n.x,y:n.y,z:Math.max(cam.z,1.6)};drawEditor();$('inspector').classList.add('show')},
   'new-line':()=>{
     const used=new Set(project.events.map(l=>l.no));let i=1;while(used.has(String(i)))i++;
-    addEvent({...newLine(i),date:project.events.at(-1)?.date||newLine().date});
+    addEvent({...newLine(i),date:project.events.filter(e=>e.date!=='待核实').at(-1)?.date||newLine().date});
   },
   'new-plan':()=>addEvent(newPlan()),
   extend:()=>{
     const l=activeEvent(),last=stations(l).at(-1);
-    addEvent({...l,id:uid(),phase:'延伸段',km:0,points:last?[{...last,id:uid()}]:[]});
+    const segment={...l,id:uid(),phase:'延伸段',km:0,points:last?[{...last,id:uid()}]:[]};
+    for(const key of ['sourceIndex','infill','imported','trackOpening'])delete segment[key];
+    addEvent(segment);
     note('已从末站延伸，可修改开通日期并继续设站');
   },
   'move-up':()=>reorder(-1),'move-down':()=>reorder(1),back:()=>selectEvent(eventId),
@@ -168,7 +171,7 @@ Object.assign(actions,{
   },
   'drop-point':removePoint,
   reverse:()=>{remember();activeEvent().points.reverse();refresh()},
-  sort:()=>{remember();project.events.sort((a,b)=>a.date.localeCompare(b.date,'zh',{numeric:true}));refresh();note('已按日期排序')},
+  sort:()=>{remember();project.events.sort(Metro.dateOrder);refresh();note('已按日期排序')},
   swatch:b=>modify('color',b.dataset.color),
   tool:b=>setTool(b.dataset.tool),continue:()=>{hideSides();setTool('station')},
   unlink:()=>{remember();activePoint().link=uid();refresh();note('已解除换乘，可单独移动此站')},
@@ -213,7 +216,7 @@ function hit(pt,stationsOnly=false){
   for(const g of book.lines){
     for(const n of g.line.points){
       if(stationsOnly&&n.kind!=='station')continue;
-      const d=dist(v,n);
+      const d=dist(v,n)+(n.kind==='bend'?3/cam.z:0);
       if(d<min||d===min&&g.line.id===eventId){min=d;best={n,l:g.line}}
     }
   }
@@ -235,6 +238,7 @@ function drawEditor(){
   const c=mapCanvas.getContext('2d'),w=mapCanvas.clientWidth,h=mapCanvas.clientHeight;
   c.setTransform(mapCanvas.width/w,0,0,mapCanvas.height/h,0,0);
   drawBase(c,project,cam,w,h,isCity(project)?.95:.81);
+  if(isCity(project))Satellite.draw(c,project,cam,w,h);
   if(isCity(project))CityMap.drawRefs(c,project,cam,w,h);
   const entries=book.lines.map(g=>({g,s:g.length}));
   drawNetwork(c,project,entries,cam,w,h,{edit:true,active:eventId,selected:pointId});
@@ -291,7 +295,11 @@ mapCanvas.onpointerdown=e=>{
 mapCanvas.onpointermove=e=>{
   const pt=xy(e);hover=pt;
   if(!drag){
-    if(mode==='select')mapCanvas.style.cursor=hit(pt)?'pointer':'grab';
+    if(mode==='select'){
+      const target=hit(pt);
+      mapCanvas.style.cursor=target?'pointer':'grab';
+      mapCanvas.title=target?[target.n.name,target.n.en,target.l.name,target.l.phase,target.l.date].filter(Boolean).join('  '):'';
+    }
     else drawEditor();
     return;
   }

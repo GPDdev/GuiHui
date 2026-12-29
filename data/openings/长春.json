@@ -1,0 +1,153 @@
+{
+  "city": "长春",
+  "sources": [
+    "https://en.wikipedia.org/w/index.php?title=Urban_rail_transit_in_China&oldid=1393717015",
+    "https://zh.wikipedia.org/wiki/长春轨道交通",
+    "https://www.crsc.com.cn/news/tsi_2133_5344_72336.html",
+    "https://jtyst.jl.gov.cn/ygj/jtyw_5912/202612/t20261221_9767594.html",
+    "https://news.cnjiwang.com/jlxwdt/sn/202612/4111476.html",
+    "https://jldrc.jl.gov.cn/zdxm/202608/t20260826_3665575.html",
+    "https://www.crec.cn/zttzjt/xwzx/gsyw/2026100815530326700/index.html"
+  ],
+  "lines": {
+    "1": [
+      {
+        "date": "2017-06-30",
+        "phase": "一期",
+        "source": 1,
+        "from": "北环城路",
+        "to": "红嘴子"
+      },
+      {
+        "date": "2026-12-21",
+        "phase": "南延首通段",
+        "source": 3,
+        "from": "红嘴子",
+        "to": "兴启路（国医中心）"
+      }
+    ],
+    "2": [
+      {
+        "date": "2018-08-30",
+        "phase": "一期",
+        "source": 0,
+        "from": "双丰",
+        "to": "东方广场"
+      },
+      {
+        "date": "2021-10-08",
+        "phase": "西延",
+        "source": 0,
+        "from": "汽车公园",
+        "to": "双丰"
+      },
+      {
+        "date": "2025-09-28",
+        "phase": "东延",
+        "source": 1,
+        "from": "东方广场",
+        "to": "雾开河大街"
+      }
+    ],
+    "3": [
+      {
+        "date": "2002-10-30",
+        "phase": "一期",
+        "source": 1,
+        "from": "长春站",
+        "to": "卫光街"
+      },
+      {
+        "date": "2007-04-03",
+        "phase": "二期贯通",
+        "source": 1,
+        "from": "卫光街",
+        "to": "长影世纪城"
+      },
+      {
+        "date": "2021-12-31",
+        "phase": "东延",
+        "source": 1,
+        "from": "伪满皇宮",
+        "to": "长春站"
+      },
+      {
+        "date": "2026-12-27",
+        "phase": "南延",
+        "source": 4,
+        "from": "长影世纪城",
+        "to": "文远大路"
+      }
+    ],
+    "4": [
+      {
+        "date": "2011-06-30",
+        "phase": "一期高架段",
+        "source": 1,
+        "from": "东大桥",
+        "to": "天工路",
+        "exclude": [
+          "东新路"
+        ]
+      },
+      {
+        "date": "2012-05-06",
+        "phase": "一期贯通",
+        "source": 1,
+        "from": "长春站北",
+        "to": "东大桥"
+      },
+      {
+        "date": "2023-06-06",
+        "phase": "南延",
+        "source": 2,
+        "from": "天工路",
+        "to": "天新路"
+      },
+      {
+        "date": "2023-12-31",
+        "phase": "增开车站",
+        "source": 1,
+        "names": [
+          "东新路"
+        ]
+      }
+    ],
+    "5": [
+      {
+        "date": "2026-09-28",
+        "phase": "一期",
+        "source": 6,
+        "from": "卓越大街",
+        "to": "东大桥"
+      }
+    ],
+    "6": [
+      {
+        "date": "2024-03-28",
+        "phase": "一期",
+        "source": 0,
+        "from": "双丰",
+        "to": "长影世纪城"
+      }
+    ],
+    "7": [
+      {
+        "date": "2026-08-26",
+        "phase": "一期",
+        "source": 5,
+        "from": "汽车公园",
+        "to": "东环城路"
+      }
+    ],
+    "8": [
+      {
+        "date": "2018-10-30",
+        "phase": "一期",
+        "source": 1,
+        "from": "北环城路",
+        "to": "广通路"
+      }
+    ]
+  }
+}

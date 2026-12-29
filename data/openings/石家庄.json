@@ -1,0 +1,72 @@
+{
+  "city": "石家庄",
+  "sources": [
+    "https://en.wikipedia.org/w/index.php?title=Urban_rail_transit_in_China&oldid=1393717015",
+    "https://www.sjz.gov.cn/columns/839b1981-330e-4901-aba5-6c392154ce03/202612/27/fd1cc5e2-1eaa-4bdf-b0a9-5aa9001f5997.html",
+    "https://www.sjz.gov.cn/columns/839b1981-330e-4901-aba5-6c392154ce03/202607/31/16178149-ff72-48a0-bfaa-ef97f606e0ca.html"
+  ],
+  "lines": {
+    "1": [
+      {
+        "date": "2017-06-26",
+        "phase": "一期",
+        "source": 0,
+        "from": "西王",
+        "to": "洨河大道"
+      },
+      {
+        "date": "2019-06-26",
+        "phase": "二期南段",
+        "source": 2,
+        "from": "洨河大道",
+        "to": "福泽"
+      },
+      {
+        "date": "2026-12-26",
+        "phase": "二期北段",
+        "source": 1,
+        "from": "福泽",
+        "to": "东洋"
+      },
+      {
+        "date": "2026-12-26",
+        "phase": "三期",
+        "source": 1,
+        "from": "槐安西路",
+        "to": "西王"
+      }
+    ],
+    "2": [
+      {
+        "date": "2020-08-26",
+        "phase": "一期",
+        "source": 0,
+        "from": "柳辛庄",
+        "to": "嘉华路"
+      }
+    ],
+    "3": [
+      {
+        "date": "2017-06-26",
+        "phase": "一期首开段",
+        "source": 0,
+        "from": "市二中",
+        "to": "石家庄站"
+      },
+      {
+        "date": "2020-01-20",
+        "phase": "一期北段",
+        "source": 0,
+        "from": "西三庄",
+        "to": "市二中"
+      },
+      {
+        "date": "2021-04-06",
+        "phase": "一期东段及二期",
+        "source": 0,
+        "from": "石家庄站",
+        "to": "乐乡"
+      }
+    ]
+  }
+}

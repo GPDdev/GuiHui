@@ -1,0 +1,51 @@
+/* The framing and import preview share one coordinate space with the editing canvas. */
+#metroBar{display:flex;align-items:center;gap:12px;padding:9px 12px;background:#eaf6f2;border:1px solid #d7ebe3;border-radius:9px;color:#19584d}
+#metroBar label{font-size:13px;white-space:nowrap;color:inherit;font-weight:650;gap:7px}
+#lineStats{font-size:12px;flex:1;min-width:0}
+#metroBar button{padding:0 9px;height:29px;font-size:12px;color:#006b5c;background:#fff;border-color:#badad0}
+#placeStatus.warning{color:#ac461e;font-weight:600}
+dialog .cityFields{gap:10px}
+dialog:has(.cityFields){width:min(680px,96vw);max-height:96dvh}
+#cityFrame{min-height:0}
+#cityPreview{width:min(100%,calc((94dvh - 350px) * 1.7778));min-width:min(292px,100%)}
+dialog:not(:has(#lookup)) #cityPreview{width:min(100%,calc((94dvh - 286px) * 1.7778))}
+#cityFrame{background:#e5eeeb}
+#networkReport{width:calc(100% - 24px);margin:10px 12px 0;padding:0 8px;height:35px;flex-shrink:0;color:var(--green);font-size:12px;background:#edf6f2}
+#networkReport svg{width:14px}
+#networkReport small{font-size:11px;margin-left:auto;color:inherit}
+#networkReport.review{background:#fff5e3;color:#97510a}
+#networkReport:hover{background:#d9efe7}
+#networkReport.review:hover{background:#ffebcc}
+#networkReport span{white-space:nowrap}
+dialog:has(.networkList){width:min(560px,96vw)}
+.networkList{max-height:42dvh;overflow:auto;scrollbar-width:thin}
+.sectionRow{width:100%;height:60px;padding:7px 5px;justify-content:start;gap:12px;text-align:left;border-bottom:1px solid #e5eeeb}
+.sectionRow .badge{font-size:15px;max-width:56px;min-width:37px}
+.sectionRow>.copy{gap:2px}
+.sectionRow>svg{width:14px;color:#55756e}
+.unconfirmed{color:#ab5d14}
+.netLinks{display:flex;gap:4px 10px;flex-wrap:wrap}
+.netLinks a{padding:0;height:auto;font-size:12px;color:var(--green)}
+.netLinks a:hover{text-decoration:underline}
+#mapSource #cityTitle{max-width:186px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+#findSection{width:100%;height:36px;padding-inline:10px}
+#noSections{text-align:center;padding:20px;color:#526564}
+.sectionRow .copy{flex:1;min-width:0}
+.sectionRow .copy b,.sectionRow .copy small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#mapSource button{padding:0 9px}
+@media(max-height:750px){dialog .cityFields{gap:7px;padding-block:10px}#metroBar{padding:6px 10px}.cityFields .help{font-size:12px}}
+@media(max-width:600px){
+ #metroBar{flex-wrap:wrap;gap:6px;padding:7px 10px}#lineStats{order:2;min-width:100%}#metroBar button{margin-left:auto}
+ #mapSource button{padding:0 6px;font-size:11px}
+ #mapSource{left:7px}
+ #mapSource #cityTitle{max-width:135px}
+}
+
+#quickPicks{flex-wrap:wrap}
+#quickPicks [data-act=network-cities]{background:#e1f3ed;color:#006855;font-weight:600;gap:2px}
+#quickPicks [data-act=network-cities] svg{width:13px}
+dialog:has(#catalogGrid){width:min(680px,96vw)}
+#catalogGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(85px,1fr));gap:8px;padding:2px 4px 2px 2px;max-height:61dvh;overflow:auto}
+#catalogGrid button{height:55px;gap:3px;flex-direction:column;background:#f3f7f6}
+#catalogGrid button:hover,#catalogGrid button:focus-visible{color:#005d50;background:#d9f2e9}
+#catalogGrid small{font-size:11px;color:#526763}

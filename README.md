@@ -1,7 +1,7 @@
 # 轨绘 GuiHui
 
 <div align="center">
-  <img alt="版本 1.1.0" src="https://img.shields.io/badge/release-1.1.0-007565">
+  <img alt="版本 1.2.0" src="https://img.shields.io/badge/release-1.2.0-007565">
   <img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-2769bc">
   <img alt="Python 3.11+" src="https://img.shields.io/badge/Python-3.11%2B-346c9f">
   <img alt="MIT License" src="https://img.shields.io/badge/license-MIT-496761">
@@ -9,11 +9,11 @@
 
 [下载 EXE](https://github.com/GPDdev/GuiHui/releases/latest/download/GuiHui-Windows-x64.exe)  |  [版本发布页](https://github.com/GPDdev/GuiHui/releases/latest)  |  [操作手册](使用说明.md)  |  [作品介绍](https://dev.hachile.org/#guihui)
 
-[简介](#简介) / [安装](#安装) / [画一条线](#画一条线) / [地图与隐私](#地图与隐私) / [开发与接口](#开发与接口) / [参与改进](#参与改进) / [许可](#许可)
+[简介](#简介) / [安装](#安装) / [导入线网](#导入线网) / [画一条线](#画一条线) / [地图与隐私](#地图与隐私) / [开发与接口](#开发与接口) / [参与改进](#参与改进) / [许可](#许可)
 
 ## 简介
 
-轨绘用来制作轨道交通发展史视频。输入城市名，选取范围，在真实地图上逐站画线。设置各期开通时间，加入规划说明，便可预览并导出 MP4。也可以在虚构城市里从头设计一套线网。
+轨绘是一款 Windows 轨道交通发展史视频编辑器。输入城市名，加载真实地图和已有线网，按开通日期回放线路建设过程。你可以直接导出 MP4，也可以修改现有线路、设计架空支线或插入规划文件。
 
 ![轨绘启动页，可以选择城市、进入新手教程或打开工程](docs/welcome.webp)
 
@@ -21,7 +21,7 @@
 
 下载 [GuiHui-Windows-x64.exe](https://github.com/GPDdev/GuiHui/releases/latest/download/GuiHui-Windows-x64.exe)，放到可写目录并双击。轨绘会打开独立的桌面窗口。关闭窗口即可退出，合成途中关闭会先提示确认。
 
-- 单文件程序包含界面、地名索引和 PDF 组件，无需安装 Python 或 Node.js。系统需要 .NET Framework 4.8 和 [Microsoft Edge WebView2 运行时](https://developer.microsoft.com/microsoft-edge/webview2/)。
+- 单文件程序包含界面、地名索引、线网与开通表和 PDF 组件，无需安装 Python 或 Node.js。系统需要 .NET Framework 4.8 和 [Microsoft Edge WebView2 运行时](https://developer.microsoft.com/microsoft-edge/webview2/)。
 - 第一次加载某片城区需要联网。地图会随工程保存，之后可以离线编辑和渲染。
 - 导出使用 FFmpeg。程序会查找本机编码器，找不到时可在导出页面点击“下载并启用 FFmpeg”，约 39 MB。也可以将支持 libx264 和 AAC 的 ffmpeg.exe 放在程序旁重启。
 
@@ -34,9 +34,22 @@
 > [!TIP]
 > 已有浏览器版草稿时，请在原窗口按 Ctrl+S 保存 `.rail.json`，再在桌面版起始页点 **打开工程**。新版有独立的本机草稿，重开后可点 **继续编辑**。
 
+## 导入线网
+
+起始页点 **线网城市** 可查看全部 54 座城市。也可直接输入 **徐州**，按回车，保持 **导入已有线网** 勾选，点 **导入线网并编辑**。徐州会生成 4 条线、70 座车站和 6 段开通事件。点 **成片预览** 可以直接查看，也可按以下方法修改。
+
+- **查找某一段**　打开左侧 **线网资料**，输入站名、线路、年份或阶段。选中记录后可修改日期和站点，修改后点 **按日期排序**。双向共用的线路只算一次，延后启用的车站单独显示。
+- **添加规划**　选中一条线点 **新建延伸段**，或点 **新建线路** 另起一条。需要换乘时点击已有车站。建议在事件描述、署名或插页中注明架空内容。
+- **扩大取景**　点地图左下角 **调整取景**，调整中心和范围，按需勾选 **精细路网**。点 **应用到当前工程** 后，已有车站、折点和标注保留经纬度。可撤销，无需重建工程。
+- **对照卫星图**　点 **卫星图** 查看影像，点 **路网图** 切回。卫星图仅用于编辑，预览、导出和保存的工程只使用路网底图。
+
+![导入徐州的线路和站点后，左侧按期开通，右侧可编辑属性](docs/import.webp)
+
+数据包采用 2026 年 12 月 29 日的线网快照，包括[国内 53 城](docs/networks.md)和[悉尼地铁 M1](docs/world.md)。按城市分计共 367 个线号，跨城线路可能重复。历史回放采用当前站名和走向，未完整复原改线、停运和拆除区间。部分区间按相邻站启用日期推算。请在发布前核对运营方资料。详见[日期口径与出处](docs/openings.md)。其他城市仍可搜索真实路网并手动建线。
+
 ## 画一条线
 
-1. 在起始页输入 **徐州**，按回车。确认同名城市，拖动预览图或调整宽度选定范围，点击 **新建工程并设站**。
+1. 在起始页输入 **徐州**，按回车。确认同名城市，取消勾选 **导入已有线网**，拖动预览图或调整宽度选定范围，点击 **新建工程并设站**。
 2. 点击添加站点。靠近参考站会带入地图已有的名称和坐标，点击自己画过的车站可设换乘。按 B 画折点，V 拖动，D 放置车辆段，T 加标注。
 3. 填写线路颜色、制式、编组和日期。分期开通可用“新建延伸段”。规划文件支持输入标题、文号和正文，或加入图片和 PDF 单页。
 4. 在“影片设置”指定片头起止站。镜头会先跟拍这段线路，再拉远显示全网与片名。正片按左栏顺序播放，实时显示站数、里程、日期与线网缩略图。
@@ -55,6 +68,8 @@
 | --- | --- |
 | 城市检索 | 本机 [GeoNames 地名索引](data/README.md)，支持中文、拼音及英文。无需向在线地理编码服务提交搜索词。 |
 | 地图绘制 | 本机服务向 [OpenFreeMap](https://openfreemap.org/) 请求所选区域的矢量图块。图块坐标会反映取景范围。编辑器按道路、河湖、绿地、教育和医疗用地分类绘制。 |
+| 已有线网 | 从本机数据包读取站名、线路和开通表。工程中保存可编辑事件和资料链接。 |
+| 卫星图 | 点击后联网获取 [ESA WorldCover 2021 真彩色合成影像](docs/imagery.md)，请求范围会反映当前视野。 |
 | 参考车站 | 来自地图数据，名称、坐标和收录范围可能不完整。仅编辑界面显示参考点，可关闭吸附。当前地图不代表各历史年份的实际城市面貌。 |
 | 保存与导出 | 默认只在本机处理。地图缓存位于 %LOCALAPPDATA%\GuiHui\maps，输出位于程序旁的“成片”目录。 |
 | 可选编码器 | 用户点击后才从 [PyPI 官方发行包](https://pypi.org/project/imageio-ffmpeg/0.8.2/) 获取，校验包和程序的 SHA-256 后缓存至 %LOCALAPPDATA%\GuiHui\ffmpeg。 |
@@ -74,6 +89,7 @@ Windows 默认以独立窗口运行，本机服务优先使用 18768 端口。�
 | --- | --- |
 | GET /api/status | 检查编码器和输出位置 |
 | POST /api/cities | 查询本机地名，JSON 字段为 `query` |
+| POST /api/metro | 传入 `name`、`lng`、`lat` 查询线网和时间线，传入 `{"list":true}` 获取城市清单 |
 | POST /api/tile | 输入 `z`、`x`、`y`，读取缓存或请求对应矢量图块 |
 | POST /api/pdf?page=1 | 将本地 PDF 的指定页渲染为图片 |
 | POST /api/encoder | 获取并验证可选编码器 |
@@ -104,4 +120,4 @@ python -B build_launcher.py
 
 轨绘原创代码使用 [MIT 许可](LICENSE)。[第三方组件](licenses/) 和 [地名索引](data/README.md) 按各自的许可分发。
 
-地图由 [OpenFreeMap](https://openfreemap.org/) 提供，采用 [© OpenMapTiles](https://openmaptiles.org/) 和 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) 的数据。地图数据适用 [ODbL](https://opendatacommons.org/licenses/odbl/1-0/)。使用真实地图发布视频时请保留地图署名和出处。
+地图由 [OpenFreeMap](https://openfreemap.org/) 提供，采用 [© OpenMapTiles](https://openmaptiles.org/) 和 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) 的数据。地图数据适用 [ODbL](https://opendatacommons.org/licenses/odbl/1-0/)。随附线网数据库按 ODbL 1.0 提供。开通数据由 Wikipedia contributors 的条目及各地公开资料整理，汇编采用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。[数据许可说明](data/README.md)列出归属、处理方式和影像来源。发布视频时请保留署名和出处。

@@ -1,0 +1,86 @@
+{
+  "city": "济南",
+  "sources": [
+    "https://en.wikipedia.org/w/index.php?title=Urban_rail_transit_in_China&oldid=1393717015",
+    "https://jtt.shandong.gov.cn/art/2024/11/22/art_15690_10322177.html",
+    "https://www.jinan.gov.cn/col/col118356/art/2026/art_e9d3467da87244e4b66899b3c14788c4.html",
+    "https://www.thepaper.cn/newsDetail_forward_34785390"
+  ],
+  "lines": {
+    "1": [
+      {
+        "date": "2019-04-01",
+        "phase": "开通",
+        "source": 0,
+        "from": "方特",
+        "to": "工研院"
+      }
+    ],
+    "2": [
+      {
+        "date": "2021-03-26",
+        "phase": "一期",
+        "source": 0,
+        "from": "王府庄",
+        "to": "彭家庄"
+      }
+    ],
+    "3": [
+      {
+        "date": "2019-12-28",
+        "phase": "一期",
+        "source": 0,
+        "from": "龙洞",
+        "to": "滩头"
+      },
+      {
+        "date": "2024-11-22",
+        "phase": "二期",
+        "source": 1,
+        "from": "滩头",
+        "to": "遥墙机场南"
+      },
+      {
+        "date": "2026-12-26",
+        "phase": "机场延伸段",
+        "source": 3,
+        "from": "遥墙机场南",
+        "to": "遥墙机场"
+      }
+    ],
+    "4": [
+      {
+        "date": "2025-12-27",
+        "phase": "一期",
+        "source": 2,
+        "from": "第一医科大学",
+        "to": "彭家庄"
+      }
+    ],
+    "6": [
+      {
+        "date": "2025-12-27",
+        "phase": "东段",
+        "source": 2,
+        "from": "山东大学",
+        "to": "梁王"
+      },
+      {
+        "date": "2026-12-27",
+        "phase": "西段",
+        "source": 3,
+        "from": "第一医科大学西门",
+        "to": "北坦"
+      }
+    ],
+    "8": [
+      {
+        "date": "2025-12-27",
+        "phase": "一期",
+        "source": 2,
+        "from": "邢村立交桥东",
+        "to": "清源大街"
+      }
+    ]
+  }
+}

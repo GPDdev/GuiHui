@@ -1,0 +1,59 @@
+{
+  "city": "贵阳",
+  "sources": [
+    "https://en.wikipedia.org/w/index.php?title=Urban_rail_transit_in_China&oldid=1393717015",
+    "https://gz.people.com.cn/n2/2024/1228/c222152-41091042.html"
+  ],
+  "lines": {
+    "1": [
+      {
+        "date": "2017-12-28",
+        "phase": "首通段",
+        "source": 0,
+        "from": "下麦西",
+        "to": "贵阳北站"
+      },
+      {
+        "date": "2018-12-01",
+        "phase": "南段",
+        "source": 0,
+        "from": "贵阳北站",
+        "to": "小孟工业园"
+      },
+      {
+        "date": "2019-12-28",
+        "phase": "延伸段",
+        "source": 0,
+        "from": "窦官",
+        "to": "下麦西"
+      }
+    ],
+    "2": [
+      {
+        "date": "2021-04-28",
+        "phase": "开通",
+        "source": 0,
+        "from": "白云北路",
+        "to": "中兴路"
+      }
+    ],
+    "3": [
+      {
+        "date": "2023-12-16",
+        "phase": "一期",
+        "source": 0,
+        "from": "洛湾",
+        "to": "桐木岭（省委党校）"
+      }
+    ],
+    "S1": [
+      {
+        "date": "2024-12-28",
+        "phase": "一期",
+        "source": 1,
+        "from": "皂角坝",
+        "to": "望城坡"
+      }
+    ]
+  }
+}

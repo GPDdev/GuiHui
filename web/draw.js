@@ -129,6 +129,7 @@ function drawNetwork(c,p,entries,cam,w,h,opt={}){
       if(n.id===opt.selected)circle(c,a.x,a.y,Math.max(10,lw*1.35),'#29b99730','#037969',2.5);
     }
   }
+  const dense=p.network&&spots.size>135&&z<1.15;
   const reserved=[];
   for(const spot of spots.values()){
     const {x,y,color,lines}=spot;
@@ -145,6 +146,7 @@ function drawNetwork(c,p,entries,cam,w,h,opt={}){
     if(edit&&z<.28&&!obj.active&&!obj.ends?.length&&!((obj.lines?.size||0)>1))continue;
     if(!n.name&&!n.en)continue;
     const f=other?fs*.8:fs,small=!!(en&&n.en),transfer=obj.lines?.size>1;
+    if(dense&&!other&&!obj.active&&!transfer&&!obj.ends?.length&&n.id!==opt.selected)continue;
     c.font=`700 ${f}px "Arial",${fontStack}`;
     const chinese=c.measureText(n.name).width;
     c.font=`600 ${subsize}px Arial,${fontStack}`;
@@ -163,7 +165,7 @@ function drawNetwork(c,p,entries,cam,w,h,opt={}){
       }
     }
     if(!place){
-      if((edit&&z<.38)||(!transfer&&!obj.active&&z<1.5))continue;
+      if((p.network&&!other&&n.id!==opt.selected&&n.pos==='auto')||(edit&&z<.38)||(!transfer&&!obj.active&&z<1.5))continue;
       place=[...positions[dirs[0]],dirs[0]];
     }
     const [ax,ay,dir]=place,cx=ax+wide/2;

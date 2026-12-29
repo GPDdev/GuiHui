@@ -25,3 +25,11 @@ python -B tools/build_city_index.py --source "D:\geonames"
 ```
 
 第一条会下载当日的四个源文件，第二条使用指定文件夹里已下载的四个文件。重建后的记录数和排序可能随数据更新变化。字段和许可说明可查阅 [GeoNames 导出文档](https://download.geonames.org/export/dump/readme.txt)。
+
+## 线网和开通记录的独立许可
+
+- `metro/` 和 `world/` 保存由 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) 线路关系、站台和轨道整理的数据库，按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供。整理工作包括选线、双向去重、站名修订、合并分支和轨迹简化。
+- `openings/` 按城市汇编各段开通日期。资料来自 Wikipedia contributors、运营方和政府等公开来源，整理者为 GuiHui 项目贡献者。汇编单独按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 提供。各 JSON 中的 `sources` 列出资料来源，`source` 从零开始编号。对照现行站名和走向拆分区段，原站名、走向、统计口径与当前工程可能不同。原网页及其图像不随应用分发。
+- 编辑器可选卫星图为 ESA WorldCover project 2021，Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。影像联网调取，不写入线网数据库、工程或成片。
+
+[数据说明和重建方法](https://github.com/GPDdev/GuiHui/tree/main/docs) 随源代码提供。导出后请保留署名。

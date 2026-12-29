@@ -1,0 +1,156 @@
+{
+  "city": "青岛",
+  "sources": [
+    "https://en.wikipedia.org/w/index.php?title=Urban_rail_transit_in_China&oldid=1393717015",
+    "https://jtt.shandong.gov.cn/art/2024/12/20/art_100501_10322491.html",
+    "https://news.iqilu.com/shandong/shandonggedi/20261227/5975741.shtml",
+    "https://www.qingdao.gov.cn/zwgk/zdgk/zdlyzt/zdly/gzgqxx/qyyy/202610/t20261013_10752263.shtml",
+    "https://zh.wikipedia.org/wiki/海信桥站",
+    "https://zh.wikipedia.org/wiki/青岛地铁8号线"
+  ],
+  "lines": {
+    "1": [
+      {
+        "date": "2020-12-24",
+        "phase": "北段",
+        "source": 0,
+        "from": "东郭庄",
+        "to": "青岛北站"
+      },
+      {
+        "date": "2021-12-30",
+        "phase": "南段",
+        "source": 0,
+        "from": "青岛北站",
+        "to": "王家港"
+      }
+    ],
+    "2": [
+      {
+        "date": "2017-12-10",
+        "phase": "东段",
+        "source": 0,
+        "from": "芝泉路",
+        "to": "李村公园"
+      },
+      {
+        "date": "2019-12-16",
+        "phase": "西段",
+        "source": 0,
+        "from": "泰山路",
+        "to": "芝泉路",
+        "exclude": [
+          "海信桥"
+        ]
+      },
+      {
+        "date": "2023-06-30",
+        "phase": "增开车站",
+        "source": 4,
+        "names": [
+          "海信桥"
+        ]
+      },
+      {
+        "date": "2024-12-18",
+        "phase": "西延",
+        "source": 1,
+        "from": "四川路",
+        "to": "泰山路"
+      },
+      {
+        "date": "2026-12-26",
+        "phase": "二期",
+        "source": 2,
+        "from": "李村公园",
+        "to": "世博园"
+      }
+    ],
+    "3": [
+      {
+        "date": "2015-12-16",
+        "phase": "北段",
+        "source": 0,
+        "from": "青岛北站",
+        "to": "双山"
+      },
+      {
+        "date": "2016-12-18",
+        "phase": "南段",
+        "source": 0,
+        "from": "双山",
+        "to": "青岛站"
+      }
+    ],
+    "4": [
+      {
+        "date": "2022-12-26",
+        "phase": "开通",
+        "source": 0,
+        "from": "人民会堂",
+        "to": "大河东"
+      }
+    ],
+    "6": [
+      {
+        "date": "2024-04-26",
+        "phase": "一期",
+        "source": 0,
+        "from": "横云山路",
+        "to": "灵山湾"
+      }
+    ],
+    "8": [
+      {
+        "date": "2020-12-24",
+        "phase": "北段",
+        "source": 0,
+        "from": "胶州北站",
+        "to": "青岛北站",
+        "exclude": [
+          "胶东机场"
+        ]
+      },
+      {
+        "date": "2021-07-20",
+        "phase": "增开车站",
+        "source": 5,
+        "names": [
+          "胶东机场"
+        ]
+      },
+      {
+        "date": "2026-09-22",
+        "phase": "南段",
+        "source": 3,
+        "from": "青岛北站",
+        "to": "五四广场"
+      }
+    ],
+    "11": [
+      {
+        "date": "2018-04-23",
+        "phase": "开通",
+        "source": 0,
+        "from": "苗岭路",
+        "to": "钱谷山"
+      }
+    ],
+    "13": [
+      {
+        "date": "2018-12-26",
+        "phase": "首通段",
+        "source": 0,
+        "from": "井冈山路",
+        "to": "董家口火车站"
+      },
+      {
+        "date": "2023-10-26",
+        "phase": "延伸段",
+        "source": 0,
+        "from": "井冈山路",
+        "to": "嘉陵江西路"
+      }
+    ]
+  }
+}

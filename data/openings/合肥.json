@@ -1,0 +1,137 @@
+{
+  "city": "合肥",
+  "sources": [
+    "https://en.wikipedia.org/w/index.php?title=Urban_rail_transit_in_China&oldid=1393717015",
+    "https://ah.people.com.cn/n2/2023/0702/c358428-40478345.html",
+    "https://www.ctdsb.net/c1716_202312/2001271.html",
+    "https://www.cnr.cn/ah/news/20251225/t20251225_527472472.shtml",
+    "https://www.cnr.cn/ah/news/20260630/t20260630_527683300.shtml",
+    "https://www.cnr.cn/ah/news/20241227/t20241227_527022252.shtml",
+    "https://www.crecg.com/web/xwzx61/gsyw87/2026112316363769083/index.html"
+  ],
+  "lines": {
+    "1": [
+      {
+        "date": "2016-12-26",
+        "phase": "一二期",
+        "source": 0,
+        "from": "合肥火车站",
+        "to": "九联圩"
+      },
+      {
+        "date": "2023-07-01",
+        "phase": "三期",
+        "source": 1,
+        "from": "张洼",
+        "to": "合肥火车站"
+      }
+    ],
+    "2": [
+      {
+        "date": "2017-12-26",
+        "phase": "首通段",
+        "source": 0,
+        "from": "南岗",
+        "to": "三十埠"
+      },
+      {
+        "date": "2023-12-26",
+        "phase": "东延",
+        "source": 2,
+        "from": "三十埠",
+        "to": "撮镇"
+      }
+    ],
+    "3": [
+      {
+        "date": "2019-12-26",
+        "phase": "首通段",
+        "source": 0,
+        "from": "相城路",
+        "to": "幸福坝"
+      },
+      {
+        "date": "2023-12-26",
+        "phase": "南延",
+        "source": 2,
+        "from": "幸福坝",
+        "to": "省儿童医院新区"
+      }
+    ],
+    "4": [
+      {
+        "date": "2021-12-26",
+        "phase": "一期",
+        "source": 0,
+        "from": "综保区",
+        "to": "北雁湖"
+      },
+      {
+        "date": "2021-12-26",
+        "phase": "一期西段",
+        "source": 0,
+        "from": "北雁湖",
+        "to": "青龙岗"
+      },
+      {
+        "date": "2024-05-01",
+        "phase": "南延",
+        "source": 0,
+        "from": "北雁湖",
+        "to": "烧脉岗"
+      }
+    ],
+    "5": [
+      {
+        "date": "2020-12-26",
+        "phase": "南段",
+        "source": 0,
+        "from": "望湖城西",
+        "to": "贵阳路"
+      },
+      {
+        "date": "2022-12-26",
+        "phase": "北段",
+        "source": 0,
+        "from": "望湖城西",
+        "to": "汲桥路"
+      }
+    ],
+    "6": [
+      {
+        "date": "2025-12-26",
+        "phase": "一期",
+        "source": 3,
+        "from": "青龙岗",
+        "to": "龙塘"
+      }
+    ],
+    "7": [
+      {
+        "date": "2026-07-01",
+        "phase": "一期",
+        "source": 4,
+        "from": "翡翠公园",
+        "to": "徽富路"
+      }
+    ],
+    "8": [
+      {
+        "date": "2024-12-26",
+        "phase": "一期",
+        "source": 5,
+        "from": "一里井",
+        "to": "北城高铁站"
+      }
+    ],
+    "S1": [
+      {
+        "date": "2026-11-19",
+        "phase": "合肥段",
+        "source": 6,
+        "from": "五里墩",
+        "to": "T2航站楼"
+      }
+    ]
+  }
+}

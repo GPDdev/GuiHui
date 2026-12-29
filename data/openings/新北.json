@@ -1,0 +1,57 @@
+{
+  "city": "新北",
+  "sources": [
+    "https://www.dorts.ntpc.gov.tw/about/route/kq4VmGpM2BoY",
+    "https://www.dorts.ntpc.gov.tw/about/route/LXlR27XkdV8v",
+    "https://www.dorts.ntpc.gov.tw/about/route/jW0OdPGn2nbJ",
+    "https://www.dorts.ntpc.gov.tw/about/route/1MJjdJr7dAv6"
+  ],
+  "lines": {
+    "K": [
+      {
+        "date": "2023-02-10",
+        "phase": "全线通车",
+        "source": 2,
+        "all": true
+      }
+    ],
+    "LB": [
+      {
+        "date": "2026-06-30",
+        "phase": "全线通车",
+        "source": 3,
+        "all": true
+      }
+    ],
+    "V": [
+      {
+        "date": "2018-12-24",
+        "phase": "绿山线",
+        "source": 0,
+        "names": [
+          "紅樹林",
+          "竿蓁林",
+          "淡金鄧公",
+          "淡江大學",
+          "淡金北新",
+          "新市一路",
+          "淡水行政中心",
+          "濱海義山",
+          "濱海沙崙",
+          "淡海新市鎮",
+          "崁頂"
+        ]
+      },
+      {
+        "date": "2020-11-15",
+        "phase": "蓝海线一期",
+        "source": 1,
+        "names": [
+          "臺北海洋大學",
+          "沙崙",
+          "淡水漁人碼頭"
+        ]
+      }
+    ]
+  }
+}

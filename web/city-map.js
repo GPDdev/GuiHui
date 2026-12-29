@@ -37,7 +37,9 @@ const CityMap=(()=>{
     const circumference=earth*Math.cos(city.lat*Math.PI/180);
     const meters=km*1000/world,dx=circumference/(360*meters);
     const geo={lng:city.lng,lat:city.lat,dx,dy:dx,projection:'mercator',city:city.name,span:km,detail,refs:[]};
-    let z=clamp(Math.round(Math.log2((detail?9.8:5.3)*circumference/(km*1000))),7,14);
+    // Keep the detail setting one zoom level above the standard view. A fixed
+    // request cap used to silently reduce both choices to the same zoom level.
+    let z=clamp(Math.floor(Math.log2(6.5*circumference/(km*1000))),7,13)+(detail?1:0);
     let rect;
     do{
       const n=2**z,units=360*dx/n;
@@ -50,7 +52,7 @@ const CityMap=(()=>{
         }
       }
       rect={tiles,geo,meters};z--;
-    }while(rect.tiles.length>108&&z>=7);
+    }while(rect.tiles.length>140&&z>=7);
     return rect;
   }
   function renderTile(canvas,info,bytes,refs){

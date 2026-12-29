@@ -1,0 +1,27 @@
+{
+  "city": "太原",
+  "sources": [
+    "https://en.wikipedia.org/w/index.php?title=Urban_rail_transit_in_China&oldid=1393717015",
+    "https://sx.people.com.cn/n2/2025/0223/c189130-41143801.html"
+  ],
+  "lines": {
+    "1": [
+      {
+        "date": "2025-02-22",
+        "phase": "一期",
+        "source": 1,
+        "from": "河龙湾",
+        "to": "武宿1号2号航站楼"
+      }
+    ],
+    "2": [
+      {
+        "date": "2020-12-26",
+        "phase": "一期",
+        "source": 0,
+        "from": "尖草坪",
+        "to": "西桥"
+      }
+    ]
+  }
+}

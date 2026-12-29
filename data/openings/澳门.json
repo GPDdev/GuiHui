@@ -1,0 +1,55 @@
+{
+  "city": "澳门",
+  "sources": [
+    "https://www.gov.mo/zh-hant/news/310722/",
+    "https://www.gov.mo/zh-hant/news/1031204/",
+    "https://www.gov.mo/zh-hant/news/1086901/",
+    "https://www.gov.mo/zh-hant/news/1101926/",
+    "https://www.gov.mo/zh-hant/news/1110453/"
+  ],
+  "lines": {
+    "氹仔": [
+      {
+        "date": "2019-12-10",
+        "phase": "首通段",
+        "source": 0,
+        "from": "氹仔碼頭",
+        "to": "海洋",
+        "exclude": [
+          "協和醫院"
+        ]
+      },
+      {
+        "date": "2023-12-08",
+        "phase": "延伸至媽閣",
+        "source": 1,
+        "from": "海洋",
+        "to": "媽閣"
+      },
+      {
+        "date": "2024-09-01",
+        "phase": "協和醫院站啟用",
+        "source": 2,
+        "names": [
+          "協和醫院"
+        ]
+      }
+    ],
+    "石排湾": [
+      {
+        "date": "2024-11-01",
+        "phase": "全線通車",
+        "source": 3,
+        "all": true
+      }
+    ],
+    "横琴": [
+      {
+        "date": "2024-12-02",
+        "phase": "全線通車",
+        "source": 4,
+        "all": true
+      }
+    ]
+  }
+}

@@ -25,6 +25,7 @@ function validateProject(p){
   if(p.geo&&(!['lng','lat','dx','dy'].every(k=>Number.isFinite(p.geo[k]))||p.geo.dx<=0||p.geo.dy<=0))fail();
   if(p.geo?.projection==='mercator'){
     const g=p.geo;
+    if(g.radius!==undefined&&(!Number.isFinite(g.radius)||g.radius<=0||g.radius>100000))fail();
     if(typeof g.city!=='string'||g.city.length>150||!Number.isFinite(g.span)||g.span<1||g.span>500||
        Math.abs(g.lat)>84||Math.abs(g.lng)>180||!Array.isArray(g.refs)||g.refs.length>5000)fail();
     for(const n of g.refs)if(!n||typeof n.name!=='string'||typeof n.en!=='string'||!Number.isFinite(n.x)||!Number.isFinite(n.y))fail();
@@ -64,7 +65,8 @@ let layerData=null,pdfFile=null;
 function layerUI(){
   const p=layerData;
   showDialog('地图底图',fields(
-    btn('find-city','map','搜索城市，加载真实地图','','primary'),
+    isCity(project)?btn('locate-city','fit','调整取景范围与精细路网','','primary'):'',
+    btn('find-city','map','搜索城市，加载真实地图','',isCity(project)?'outline':'primary'),
     field('baseType','底图来源',p.baseType,{choices:[['art','澜江水系与城市路网'],['blank','空白地图'],...(p.image?[['image',p.geo?.projection==='mercator'?p.geo.city+'（真实地图）':p.geo?'已导入的地理数据':'已导入的图片']]:[])]}),
     two(btn('map-image','map','导入图片','','outline'),btn('map-geo','layers','导入 GeoJSON','','outline')),
     p.image&&p.baseType==='image'?`<img class="thumb" alt="底图缩略图" src="${p.image}">`:'',
@@ -76,8 +78,8 @@ function layerUI(){
 }
 function settingsUI(){
   const p=project;
-  const opts=book.valid.map(g=>[g.line.id,lineName(g.line)+'  '+g.line.phase+'  '+g.line.date]);
-  const intro=book.valid.find(g=>g.line.id===p.introId)||book.valid.at(-1);
+  const opts=book.routes.map(g=>[g.line.id,lineName(g.line)+'  '+g.line.phase+'  '+g.line.date]);
+  const intro=book.routes.find(g=>g.line.id===p.introId)||book.routes.at(-1);
   showDialog('影片设置',fields(
     field('title','片名与工程名',p.title,{limit:48}),field('subtitle','副标题',p.subtitle,{hint:'城市轨道交通发展史'}),
     field('author','画面署名',p.author,{hint:'留空则不显示'}),
@@ -153,7 +155,9 @@ Object.assign(actions,{
   },
   'pdf-apply':async()=>{const page=Math.floor(readFields(modal).page);await planImage((await api('/api/pdf?page='+page,pdfFile)).image)},
   help:()=>showDialog('轨绘使用指南',fields(
-    '<h3>从真实城市开始</h3><p>在左侧搜索框输入城市并回车。可以改选同名城市、拖动取景或调整宽度。点击“新建工程并设站”开始绘制。空心小圆点是地图数据中的现有车站，放大后可以吸附站名和坐标。点击左下角“隐藏参考”即可关闭，参考点不会出现在视频中。</p>',
+    '<h3>从真实城市开始</h3><p>输入城市并回车。有线网的城市会预选导入，在预览中确认线路和开通记录后点“导入线网并编辑”。也可取消勾选，从空白路网开始。地图上的空心参考点可吸附站名和坐标，不会出现在成片中。</p>',
+    '<h3>改造已有线网</h3><p>点左侧“线网资料”跳转至指定区段，检查标为“待核实”的日期。可拖动车站、改名、调色，或新增一条架空线路。修改后按日期排序再预览。开通资料据维基百科贡献者及各地公开资料整理，详见各城市来源。</p>',
+    '<h3>扩大画面或查看卫星图</h3><p>点地图下方“调整取景”，拖动地图或增大横向范围，按需勾选“精细路网”。点“应用到当前工程”保留线路地理位置。卫星影像仅供编辑参考，预览和视频都使用路网图。</p>',
     '<h3>从空白地图开始</h3><p>点击左上工程名新建，或在示例中新增线路。左下“底图”可换成自己的城市图。左侧排列顺序就是播放顺序，日期可填 2028-05-01 或 2035+。</p>',
     '<h3>在地图上画线</h3><p>按 S 后依次点击设站，输入站名后按回车。点击别的线路上的车站建立换乘，点首站可闭环。按 B 加折点，在已有线段上点击可插站或插折点。按 V 拖动标记，滚轮缩放，拖动空白处平移。按 D 设置车辆段，按 T 加注记。</p>',
     '<h3>安排线路和规划</h3><p>分期建设请用“新建延伸段”，编号相同会累计里程。规划文件可以填文字或插入 PDF 单页。点右上角“影片设置”指定片头区间。线路至少需要两座位置不同的车站。</p>',

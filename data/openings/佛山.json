@@ -1,0 +1,91 @@
+{
+  "city": "佛山",
+  "sources": [
+    "https://en.wikipedia.org/w/index.php?title=Urban_rail_transit_in_China&oldid=1393717015",
+    "https://www.fsonline.com.cn/FS_PLUS/1080356.html?alias=home",
+    "https://news.southcn.com/node_54a44f01a2/3de0dd545b.shtml",
+    "https://zh.wikipedia.org/wiki/佛山站_(地铁)"
+  ],
+  "lines": {
+    "2": [
+      {
+        "date": "2021-12-28",
+        "phase": "一期",
+        "source": 0,
+        "from": "南庄",
+        "to": "广州南站"
+      }
+    ],
+    "3": [
+      {
+        "date": "2022-12-28",
+        "phase": "首通段",
+        "source": 0,
+        "from": "顺德学院站",
+        "to": "镇安"
+      },
+      {
+        "date": "2024-08-23",
+        "phase": "后通段南段",
+        "source": 1,
+        "from": "镇安",
+        "to": "中山公园"
+      },
+      {
+        "date": "2024-08-23",
+        "phase": "后通段北段",
+        "source": 1,
+        "from": "联和",
+        "to": "佛山大学"
+      },
+      {
+        "date": "2026-06-18",
+        "phase": "贯通段",
+        "source": 2,
+        "from": "中山公园",
+        "to": "联和",
+        "exclude": [
+          "佛山站"
+        ]
+      },
+      {
+        "date": "2026-07-01",
+        "phase": "增开车站",
+        "source": 3,
+        "names": [
+          "佛山站"
+        ]
+      }
+    ],
+    "广佛": [
+      {
+        "date": "2010-11-03",
+        "phase": "首通段",
+        "source": 0,
+        "from": "魁奇路",
+        "to": "西塱"
+      },
+      {
+        "date": "2015-12-28",
+        "phase": "后通段",
+        "source": 0,
+        "from": "西塱",
+        "to": "燕岗"
+      },
+      {
+        "date": "2016-12-28",
+        "phase": "二期",
+        "source": 0,
+        "from": "新城东",
+        "to": "魁奇路"
+      },
+      {
+        "date": "2018-12-28",
+        "phase": "东延",
+        "source": 0,
+        "from": "燕岗",
+        "to": "沥滘"
+      }
+    ]
+  }
+}

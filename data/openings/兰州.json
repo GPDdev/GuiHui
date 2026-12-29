@@ -1,0 +1,26 @@
+{
+  "city": "兰州",
+  "sources": [
+    "https://en.wikipedia.org/w/index.php?title=Urban_rail_transit_in_China&oldid=1393717015"
+  ],
+  "lines": {
+    "1": [
+      {
+        "date": "2019-06-23",
+        "phase": "一期",
+        "source": 0,
+        "from": "陈官营",
+        "to": "东岗"
+      }
+    ],
+    "2": [
+      {
+        "date": "2023-06-29",
+        "phase": "一期",
+        "source": 0,
+        "from": "东方红广场",
+        "to": "雁白大桥"
+      }
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "city": "南通",
+  "sources": [
+    "https://en.wikipedia.org/w/index.php?title=Urban_rail_transit_in_China&oldid=1393717015",
+    "https://finance.sina.com.cn/wm/2026-10-26/doc-iniwqart2148355.shtml"
+  ],
+  "lines": {
+    "1": [
+      {
+        "date": "2022-11-10",
+        "phase": "一期",
+        "source": 0,
+        "from": "平潮",
+        "to": "振兴路"
+      }
+    ],
+    "2": [
+      {
+        "date": "2023-12-27",
+        "phase": "一期",
+        "source": 0,
+        "from": "幸福",
+        "to": "先锋",
+        "exclude": [
+          "南通火车站"
+        ]
+      },
+      {
+        "date": "2026-10-28",
+        "phase": "增开车站",
+        "source": 1,
+        "names": [
+          "南通火车站"
+        ]
+      }
+    ]
+  }
+}

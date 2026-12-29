@@ -7,6 +7,8 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="start.css">
+<link rel="stylesheet" href="network.css">
+<link rel="stylesheet" href="satellite.css">
 <link rel="stylesheet" href="tutorial.css">
 </head>
 <body class="starting">
@@ -15,14 +17,14 @@
     <div class="mast"><img src="logo.svg" width="38" height="38" alt=""><strong>轨绘</strong><span>地铁线路发展史合成器</span></div>
     <div class="startBody">
       <h1>从哪座城市出发？</h1>
-      <p>选择一座城市，在真实地图上绘制你的第一条线路。</p>
+      <p>导入已有线网和开通时间，或在真实地图上自由建线。</p>
       <form id="startSearch">
         <i data-i="search"></i>
         <input type="search" id="startCity" placeholder="输入城市名、拼音或英文" aria-label="选择城市" autocomplete="off" maxlength="80" required>
         <button class="primary" type="submit">加载地图<i data-i="arrow"></i></button>
       </form>
       <div id="quickPicks" aria-label="快速选择城市">
-        <button>徐州</button><button>上海</button><button>南京</button><button>广州</button><button>成都</button>
+        <button>徐州</button><button>上海</button><button>南京</button><button>广州</button><button data-act="network-cities">线网城市 <i data-i="right"></i></button>
       </div>
       <button class="startChoice" data-act="tutorial">
         <span class="courseGlyph"><i data-i="guide"></i></span>
@@ -65,6 +67,7 @@
     </form>
     <div class="head"><h2>线路与事件</h2><button data-act="sort" title="按日期排序"><i data-i="sort"></i></button></div>
     <div class="addrow"><button data-act="new-line"><i data-i="plus"></i>新建线路</button><button data-act="new-plan"><i data-i="doc"></i>规划文件</button></div>
+    <button id="networkReport" data-act="network-report" hidden></button>
     <div id="events"></div>
     <div id="overview"></div>
   </aside>
@@ -74,6 +77,7 @@
     <div id="layers" class="float"><button data-act="layers"><i data-i="layers"></i>底图</button></div>
     <div id="mapSource" hidden>
       <button data-act="locate-city" title="调整取景范围" id="cityTitle"></button>
+      <button id="satelliteToggle" data-act="satellite">卫星图</button>
       <button data-act="toggle-refs" id="referenceToggle" title="切换编辑参考地名与车站吸附"></button>
     </div>
     <div id="osmCredit" hidden><a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://openmaptiles.org" target="_blank" rel="noopener">© OpenMapTiles</a> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div>
@@ -115,6 +119,8 @@
 <script src="editor.js"></script>
 <script src="dialogs.js"></script>
 <script src="export.js"></script>
+<script src="satellite.js"></script>
+<script src="network.js"></script>
 <script src="city-ui.js"></script>
 <script src="start.js"></script>
 <script src="tutorial.js"></script>

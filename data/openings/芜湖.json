@@ -1,0 +1,26 @@
+{
+  "city": "芜湖",
+  "sources": [
+    "https://en.wikipedia.org/w/index.php?title=Urban_rail_transit_in_China&oldid=1393717015"
+  ],
+  "lines": {
+    "1": [
+      {
+        "date": "2021-11-03",
+        "phase": "开通",
+        "source": 0,
+        "from": "保顺路",
+        "to": "白马山"
+      }
+    ],
+    "2": [
+      {
+        "date": "2021-12-28",
+        "phase": "一期",
+        "source": 0,
+        "from": "万春湖路",
+        "to": "鸠兹广场"
+      }
+    ]
+  }
+}

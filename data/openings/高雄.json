@@ -1,0 +1,118 @@
+{
+  "city": "高雄",
+  "sources": [
+    "https://zh.wikipedia.org/zh-tw/高雄環狀輕軌",
+    "https://zh.wikipedia.org/zh-tw/高雄捷運橘線",
+    "https://zh.wikipedia.org/zh-tw/高雄捷運紅線",
+    "https://mtbu.kcg.gov.tw/KaohsiungMetro/ApprovedRoutes/Luzhu01/Luzhu0103.html"
+  ],
+  "lines": {
+    "C": [
+      {
+        "date": "2015-10-16",
+        "phase": "一期首通段",
+        "source": 0,
+        "from": "籬仔內",
+        "to": "凱旋中華"
+      },
+      {
+        "date": "2016-06-26",
+        "phase": "一期高雄展览馆段",
+        "source": 0,
+        "from": "凱旋中華",
+        "to": "高雄展覽館"
+      },
+      {
+        "date": "2017-06-30",
+        "phase": "一期驳二大义段",
+        "source": 0,
+        "from": "高雄展覽館",
+        "to": "駁二大義"
+      },
+      {
+        "date": "2017-09-26",
+        "phase": "一期哈玛星段",
+        "source": 0,
+        "from": "駁二大義",
+        "to": "哈瑪星"
+      },
+      {
+        "date": "2021-01-12",
+        "phase": "二期大南环东段",
+        "source": 0,
+        "from": "凱旋公園",
+        "to": "籬仔內"
+      },
+      {
+        "date": "2021-01-12",
+        "phase": "二期大南环西段",
+        "source": 0,
+        "from": "哈瑪星",
+        "to": "鼓山區公所"
+      },
+      {
+        "date": "2021-12-16",
+        "phase": "二期台铁美术馆段",
+        "source": 0,
+        "from": "鼓山區公所",
+        "to": "臺鐵美術館"
+      },
+      {
+        "date": "2022-10-05",
+        "phase": "二期爱河之心段",
+        "source": 0,
+        "from": "臺鐵美術館",
+        "to": "愛河之心"
+      },
+      {
+        "date": "2024-01-01",
+        "phase": "二期成环段",
+        "source": 0,
+        "from": "愛河之心",
+        "to": "凱旋公園"
+      }
+    ],
+    "O": [
+      {
+        "date": "2008-09-14",
+        "phase": "全线通车",
+        "source": 1,
+        "all": true
+      }
+    ],
+    "R": [
+      {
+        "date": "2008-03-09",
+        "phase": "首通段",
+        "source": 2,
+        "from": "小港",
+        "to": "橋頭火車站",
+        "exclude": [
+          "美麗島"
+        ]
+      },
+      {
+        "date": "2008-09-14",
+        "phase": "美丽岛站启用",
+        "source": 2,
+        "names": [
+          "美麗島"
+        ]
+      },
+      {
+        "date": "2012-12-23",
+        "phase": "南冈山延伸段",
+        "source": 2,
+        "from": "橋頭火車站",
+        "to": "岡山高醫"
+      },
+      {
+        "date": "2024-06-30",
+        "phase": "冈山路竹延伸线一期",
+        "source": 3,
+        "from": "岡山高醫",
+        "to": "岡山"
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "city": "台中",
+  "sources": [
+    "https://www.tmrt.com.tw/about/major-events"
+  ],
+  "lines": {
+    "1": [
+      {
+        "date": "2021-04-25",
+        "phase": "全线通车",
+        "source": 0,
+        "all": true
+      }
+    ]
+  }
+}

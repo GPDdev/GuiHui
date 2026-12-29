@@ -82,6 +82,7 @@ class StudioTest(unittest.TestCase):
             p.press("#startCity", "Enter")
             p.locator("#cross").wait_for()
             self.assertTrue(loader.called)
+            p.locator("#importMetro").uncheck()
             self.click("city-new")
             p.locator("#welcome").wait_for(state="hidden")
             p.locator("#cityTitle").wait_for()
@@ -92,6 +93,112 @@ class StudioTest(unittest.TestCase):
             self.click("undo")
             self.assertEqual(p.locator("#overview b").nth(1).inner_text(), "0")
         self.assertEqual(self.errors, [])
+
+    def test_catalog_to_timeline(self):
+        import metro_data
+        for item in metro_data.catalog():
+            with self.subTest(city=item["city"]):
+                data = metro_data.load(item["dir"], item["file"])
+                summary = self.page.evaluate("""([city,net])=>{
+                    const points=net.segments.flatMap(s=>s.points);
+                    const {center,km}=Metro.frame(points,{...city,name:city.city},40);
+                    const {geo,meters}=CityMap.layout(center,km,false);
+                    const p=Metro.populate({...emptyProject(),geo,meters,baseType:'blank'},net);
+                    const b=compile(validateProject(JSON.parse(JSON.stringify(p))));
+                    const ctx=document.createElement('canvas').getContext('2d');
+                    ctx.canvas.width=1280;ctx.canvas.height=720;
+                    // Exercise station-only and bare-track scenes as well as the overview.
+                    const samples=[b.scenes[0], b.scenes.find(s=>s.g?.nodes.length===1),
+                        b.scenes.find(s=>s.g?.nodes.length===0),b.scenes.at(-1)];
+                    for(const s of samples.filter(Boolean))frame(ctx,b,s.start+s.seconds*.55);
+                    return [Metro.inside(points,geo),b.valid.length,b.count,b.scenes[0].type];
+                }""", [item, data])
+                self.assertEqual(summary, [True, len(data["segments"]), data["stations"], "intro"])
+        self.assertEqual(self.errors, [])
+
+    def test_delayed_station_stays_on_track(self):
+        p = self.page
+        with patch("map_tiles.tile", return_value=water_tile()):
+            p.fill("#startCity", "澳门")
+            p.press("#startCity", "Enter")
+            p.locator("#cross").wait_for()
+            self.click("city-new")
+            p.locator("#welcome").wait_for(state="hidden")
+            self.assertTrue(p.evaluate("""()=>{
+                const late=project.events.find(e=>e.infill);
+                const n=late.points[0],bend=linked(n).find(pt=>pt.trackAnchor);
+                if(!bend)return false;
+                selectEvent(late.id,n.id);
+                movePoint(n,{x:n.x+8,y:n.y+4});
+                modify('name','测试医院');
+                const older=book.valid.find(g=>g.line.points.includes(bend));
+                return n.name==='测试医院' && !bend.name && n.x===bend.x && n.y===bend.y &&
+                    older.samples.some(s=>s.x===n.x && s.y===n.y);
+            }"""))
+            self.assertEqual(self.errors, [])
+
+    def test_import_modify_and_reframe(self):
+        p = self.page
+        with patch("map_tiles.tile", return_value=water_tile()):
+            self.click("network-cities")
+            p.locator("#catalogGrid [data-name='徐州']").click()
+            p.locator("#cross").wait_for()
+            self.assertTrue(p.is_checked("#importMetro"))
+            self.assertIn("70 站", p.inner_text("#lineStats"))
+            self.click("city-new")
+            p.locator("#welcome").wait_for(state="hidden")
+            self.assertEqual(p.evaluate("[book.valid.length,book.count]"), [6, 70])
+            self.click("network-report")
+            self.assertEqual(p.locator(".sectionRow").count(), 6)
+            p.fill("#findSection", "徐州东站")
+            self.assertEqual(p.locator(".sectionRow:visible").count(), 2)
+            self.click("network-select")
+            self.field("date", "2019-09-29")
+            p.locator("#inspector .point").filter(has_text="徐州东站").first.click()
+            self.field("name", "东站枢纽")
+            self.field("en", "East Hub")
+            linked = p.evaluate("linked(activePoint()).map(n=>[n.name,n.en])")
+            self.assertGreaterEqual(len(linked), 2)
+            self.assertTrue(all(n == ["东站枢纽", "East Hub"] for n in linked))
+            self.click("new-line")
+            self.field("name", "架空支线")
+            self.field("date", "2038-01-01")
+            for x in [80, 210]:
+                p.locator("#map").click(position={"x": x, "y": 180})
+            self.assertEqual(p.evaluate("[book.valid.length, book.count]"), [7, 72])
+            km = p.evaluate("book.km")
+            before = p.evaluate("Metro.coordinates(project)")
+            self.click("locate-city")
+            p.locator("#cross").wait_for()
+            p.select_option("#cityWidth", "12")
+            p.locator("#cross").wait_for()
+            self.assertTrue(p.locator("[data-act=city-current]").is_disabled())
+            p.select_option("#cityWidth", "100")
+            p.check("#cityDetail")
+            p.locator("#cross").wait_for()
+            self.click("city-current")
+            p.locator("dialog").wait_for(state="hidden")
+            after = p.evaluate("Metro.coordinates(project)")
+            self.assertAlmostEqual(p.evaluate("book.km"), km, places=7)
+            self.assertEqual(len(before), len(after))
+            for a, b in zip(before, after):
+                for k in ("lng", "lat"):
+                    self.assertAlmostEqual(a[k], b[k], places=8)
+            out = self.project()
+            self.assertEqual(out["events"][0]["date"], "2019-09-29")
+            self.assertEqual(out["events"][-1]["name"], "架空支线")
+            self.assertNotIn("imported", out["events"][-1])
+            self.assertTrue(out["geo"]["detail"])
+            self.assertEqual(out["geo"]["span"], 100)
+            self.click("undo")
+            p.wait_for_function("project.geo.span===50 && !project.geo.detail")
+            self.click("redo")
+            p.wait_for_function("project.geo.span===100 && project.geo.detail")
+            self.click("project")
+            self.upload("load", self.dir / "本地工程.rail.json")
+            p.locator("dialog").wait_for(state="hidden")
+            self.assertEqual(self.project(), out)
+            self.assertEqual(self.errors, [])
 
     def test_welcome_open_and_undo(self):
         p = self.page
@@ -265,6 +372,7 @@ class StudioTest(unittest.TestCase):
             p.press('#quickCity', 'Enter')
             p.locator('#cross').wait_for()
             self.assertTrue(loader.called)
+            p.locator("#importMetro").uncheck()
             self.click("city-new")
             p.locator("dialog").wait_for(state="hidden")
             self.assertIn('徐州', p.locator('#cityTitle').inner_text())

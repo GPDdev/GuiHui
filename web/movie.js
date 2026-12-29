@@ -49,7 +49,8 @@ function openingRibbon(c,l,g,scene){
   const first=g.nodes.find(n=>n.s===scene.from)||g.nodes[0];
   const last=g.nodes.find(n=>n.s===scene.to)||g.nodes.at(-1);
   const name=l.name===l.no+'号线'?'':l.name+' ';
-  const description=`${name}${l.phase}（${first.name}–${last.name}）${l.action}`;
+  const route=first&&last&&first!==last?first.name+'–'+last.name:first?.name||'区间';
+  const description=name+l.phase+'（'+route+'）'+l.action;
   const stock=l.train?'〔'+l.train+'〕':'';
   c.font='700 21px '+fontStack;
   const w=Math.min(780,c.measureText(description).width+9);
@@ -211,11 +212,14 @@ function frame(c,b,time){
   }else if(plan)drawDocument(c,scene.event,t,smooth((t-.1)/.2)*(1-smooth((t-.85)/.15)));
   if(!title&&!plan&&p.author){
     c.save();c.globalAlpha*=end?1:alpha;
-    textAt(c,p.author,1254,isCity(p)?677:694,16,700,'#343b40','right',4,405);c.restore();
+    textAt(c,p.author,1254,p.network?611:isCity(p)?677:694,16,700,'#343b40','right',4,405);c.restore();
   }
-  if(isCity(p)){
+  if(end&&p.network){
+    textAt(c,'开通资料  Wikipedia contributors 及公开资料  CC BY-SA 4.0    github.com/GPDdev/GuiHui',1260,634,12,500,'#344552','right',3,590);
+  }
+  if(isCity(p)||p.network){
     const info=end?'OpenFreeMap  © OpenMapTiles  © OpenStreetMap contributors    openstreetmap.org/copyright':'OpenFreeMap  © OpenMapTiles  © OpenStreetMap contributors';
-    textAt(c,info,1260,704,end?14:12,500,'#344552','right',3,680);
+    textAt(c,info,1260,p.network?653:704,end?14:12,500,'#344552','right',3,680);
   }
   c.restore();
 }

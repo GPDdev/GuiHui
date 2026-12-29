@@ -1,0 +1,17 @@
+{
+  "city": "台州",
+  "sources": [
+    "https://en.wikipedia.org/w/index.php?title=Urban_rail_transit_in_China&oldid=1393717015"
+  ],
+  "lines": {
+    "S1": [
+      {
+        "date": "2022-12-28",
+        "phase": "一期",
+        "source": 0,
+        "from": "台州火车站",
+        "to": "城南"
+      }
+    ]
+  }
+}

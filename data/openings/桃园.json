@@ -1,0 +1,24 @@
+{
+  "city": "桃园",
+  "sources": [
+    "https://www.tymetro.com.tw/tymetro-new/tw/_pages/about/index.php"
+  ],
+  "lines": {
+    "A": [
+      {
+        "date": "2017-03-02",
+        "phase": "首通段",
+        "source": 0,
+        "from": "台北車站",
+        "to": "環北"
+      },
+      {
+        "date": "2023-07-31",
+        "phase": "老街溪延伸段",
+        "source": 0,
+        "from": "環北",
+        "to": "老街溪"
+      }
+    ]
+  }
+}

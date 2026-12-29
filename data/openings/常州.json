@@ -1,0 +1,26 @@
+{
+  "city": "常州",
+  "sources": [
+    "https://en.wikipedia.org/w/index.php?title=Urban_rail_transit_in_China&oldid=1393717015"
+  ],
+  "lines": {
+    "1": [
+      {
+        "date": "2019-09-21",
+        "phase": "一期",
+        "source": 0,
+        "from": "森林公园",
+        "to": "南夏墅"
+      }
+    ],
+    "2": [
+      {
+        "date": "2021-06-28",
+        "phase": "一期",
+        "source": 0,
+        "from": "青枫公园",
+        "to": "五一路"
+      }
+    ]
+  }
+}

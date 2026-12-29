@@ -1,0 +1,74 @@
+{
+  "city": "南昌",
+  "sources": [
+    "https://en.wikipedia.org/w/index.php?title=Urban_rail_transit_in_China&oldid=1393717015",
+    "https://www.ncmtr.com/topic_detail_4/1719.html",
+    "https://www.ncmtr.com/dtxl/2.html"
+  ],
+  "lines": {
+    "1": [
+      {
+        "date": "2015-12-26",
+        "phase": "一期",
+        "source": 0,
+        "from": "双港",
+        "to": "瑶湖西"
+      },
+      {
+        "date": "2025-06-28",
+        "phase": "北延",
+        "source": 1,
+        "from": "双港",
+        "to": "昌北机场"
+      },
+      {
+        "date": "2025-06-28",
+        "phase": "东延",
+        "source": 1,
+        "from": "瑶湖西",
+        "to": "麻丘"
+      }
+    ],
+    "2": [
+      {
+        "date": "2017-08-18",
+        "phase": "首通段",
+        "source": 0,
+        "from": "地铁大厦",
+        "to": "南路"
+      },
+      {
+        "date": "2019-06-30",
+        "phase": "后通段",
+        "source": 0,
+        "from": "辛家庵",
+        "to": "地铁大厦"
+      },
+      {
+        "date": "2025-06-28",
+        "phase": "东延",
+        "source": 2,
+        "from": "辛家庵",
+        "to": "南昌东站"
+      }
+    ],
+    "3": [
+      {
+        "date": "2020-12-26",
+        "phase": "一期",
+        "source": 0,
+        "from": "银三角北",
+        "to": "京东大道"
+      }
+    ],
+    "4": [
+      {
+        "date": "2021-12-26",
+        "phase": "一期",
+        "source": 0,
+        "from": "鱼尾洲",
+        "to": "白马山"
+      }
+    ]
+  }
+}

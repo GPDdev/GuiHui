@@ -1,0 +1,438 @@
+{
+  "city": "香港",
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_MTR_stations",
+    "https://www.kcrc.com/tc/about-kcrc/history.html",
+    "https://www.mtr.com.hk/en/corporate/images/investor/2014frpt/EMTRAR2014F.pdf#page=30",
+    "https://zh.wikipedia.org/wiki/荃灣綫",
+    "https://www.legco.gov.hk/yr01-02/english/panels/tp/papers/tp0712cb1-2202-2e.pdf",
+    "https://www.mtr.com.hk/archive/corporate/ch/investor/annual2021/CMTRAR21.pdf#page=188",
+    "https://www.mtr.com.hk/archive/corporate/en/press_release/PR-22-030-C.pdf",
+    "https://hongkongstory.org/chronicle/archive/1979/12",
+    "https://www.amo.gov.hk/filemanager/amo/common/form/panelsonclocktower.pdf#page=2"
+  ],
+  "lines": {
+    "EAL": [
+      {
+        "date": "1910-10-01",
+        "phase": "九廣鐵路英段",
+        "source": 1,
+        "from": "上水",
+        "to": "旺角東",
+        "exclude": [
+          "上水",
+          "太和",
+          "大學",
+          "火炭",
+          "大圍",
+          "九龍塘"
+        ]
+      },
+      {
+        "date": "1910-10-01",
+        "phase": "九廣鐵路英段",
+        "source": 8,
+        "from": "羅湖",
+        "to": "上水",
+        "exclude": [
+          "羅湖",
+          "上水"
+        ]
+      },
+      {
+        "date": "1913",
+        "phase": "上水小站啟用",
+        "source": 1,
+        "names": [
+          "上水"
+        ]
+      },
+      {
+        "date": "1949-10-14",
+        "phase": "羅湖邊境總站",
+        "source": 0,
+        "names": [
+          "羅湖"
+        ]
+      },
+      {
+        "date": "1956-09-24",
+        "phase": "馬料水站啟用",
+        "source": 0,
+        "names": [
+          "大學"
+        ]
+      },
+      {
+        "date": "1975-11-30",
+        "phase": "紅磡新總站",
+        "source": 0,
+        "from": "紅磡",
+        "to": "旺角東"
+      },
+      {
+        "date": "1978-10-07",
+        "phase": "馬場支綫",
+        "source": 0,
+        "from": "大學",
+        "to": "沙田"
+      },
+      {
+        "date": "1982-05-06",
+        "phase": "九龍塘站啟用",
+        "source": 1,
+        "names": [
+          "九龍塘"
+        ]
+      },
+      {
+        "date": "1983-08-15",
+        "phase": "大圍站啟用",
+        "source": 0,
+        "names": [
+          "大圍"
+        ]
+      },
+      {
+        "date": "1985-02-15",
+        "phase": "火炭站啟用",
+        "source": 0,
+        "names": [
+          "火炭"
+        ]
+      },
+      {
+        "date": "1989-05-09",
+        "phase": "太和站啟用",
+        "source": 0,
+        "names": [
+          "太和"
+        ]
+      },
+      {
+        "date": "2007-08-15",
+        "phase": "落馬洲支綫",
+        "source": 0,
+        "from": "上水",
+        "to": "落馬洲"
+      },
+      {
+        "date": "2022-05-15",
+        "phase": "過海段",
+        "source": 6,
+        "from": "紅磡",
+        "to": "金鐘"
+      }
+    ],
+    "KTL": [
+      {
+        "date": "1979-10-01",
+        "phase": "修正早期系統首段",
+        "source": 2,
+        "from": "觀塘",
+        "to": "石硤尾"
+      },
+      {
+        "date": "1979-12-16",
+        "phase": "修正早期系統延伸",
+        "source": 7,
+        "from": "石硤尾",
+        "to": "油麻地",
+        "exclude": [
+          "太子",
+          "旺角",
+          "油麻地"
+        ]
+      },
+      {
+        "date": "1979-12-22",
+        "phase": "窩打老站啟用",
+        "source": 0,
+        "names": [
+          "油麻地"
+        ]
+      },
+      {
+        "date": "1979-12-31",
+        "phase": "亞皆老站啟用",
+        "source": 0,
+        "names": [
+          "旺角"
+        ]
+      },
+      {
+        "date": "1982-05-10",
+        "phase": "太子站啟用",
+        "source": 3,
+        "names": [
+          "太子"
+        ]
+      },
+      {
+        "date": "1989-10-01",
+        "phase": "藍田站啟用",
+        "source": 0,
+        "from": "觀塘",
+        "to": "藍田"
+      },
+      {
+        "date": "2002-08-04",
+        "phase": "延伸至油塘",
+        "source": 4,
+        "from": "藍田",
+        "to": "油塘"
+      },
+      {
+        "date": "2002-08-18",
+        "phase": "延伸至調景嶺",
+        "source": 4,
+        "from": "油塘",
+        "to": "調景嶺"
+      },
+      {
+        "date": "2016-10-23",
+        "phase": "延伸至黃埔",
+        "source": 0,
+        "from": "油麻地",
+        "to": "黃埔"
+      }
+    ],
+    "TWL": [
+      {
+        "date": "1979-12-16",
+        "phase": "修正早期系統延伸",
+        "source": 7,
+        "from": "旺角",
+        "to": "尖沙咀",
+        "exclude": [
+          "旺角",
+          "油麻地"
+        ]
+      },
+      {
+        "date": "1979-12-22",
+        "phase": "窩打老站啟用",
+        "source": 3,
+        "names": [
+          "油麻地"
+        ]
+      },
+      {
+        "date": "1979-12-31",
+        "phase": "亞皆老站啟用",
+        "source": 3,
+        "names": [
+          "旺角"
+        ]
+      },
+      {
+        "date": "1980-02-12",
+        "phase": "修正早期系統過海段",
+        "source": 3,
+        "from": "尖沙咀",
+        "to": "中環"
+      },
+      {
+        "date": "1982-05-10",
+        "phase": "荃灣支綫通車",
+        "source": 3,
+        "from": "荃灣",
+        "to": "旺角",
+        "exclude": [
+          "美孚",
+          "荔枝角",
+          "長沙灣",
+          "深水埗"
+        ]
+      },
+      {
+        "date": "1982-05-17",
+        "phase": "沿途四站啟用",
+        "source": 3,
+        "names": [
+          "美孚",
+          "荔枝角",
+          "長沙灣",
+          "深水埗"
+        ]
+      }
+    ],
+    "ISL": [
+      {
+        "date": "1985-05-31",
+        "phase": "首通段",
+        "source": 2,
+        "from": "柴灣",
+        "to": "金鐘"
+      },
+      {
+        "date": "1986-05-23",
+        "phase": "延伸至上環",
+        "source": 0,
+        "from": "金鐘",
+        "to": "上環"
+      },
+      {
+        "date": "2014-12-28",
+        "phase": "西港島綫",
+        "source": 0,
+        "from": "上環",
+        "to": "堅尼地城",
+        "exclude": [
+          "西營盤"
+        ]
+      },
+      {
+        "date": "2015-03-29",
+        "phase": "西營盤站啟用",
+        "source": 0,
+        "names": [
+          "西營盤"
+        ]
+      }
+    ],
+    "TCL": [
+      {
+        "date": "1998-06-22",
+        "phase": "首通段",
+        "source": 2,
+        "from": "東涌",
+        "to": "香港",
+        "exclude": [
+          "欣澳",
+          "南昌"
+        ]
+      },
+      {
+        "date": "2003-12-16",
+        "phase": "南昌站啟用",
+        "source": 0,
+        "names": [
+          "南昌"
+        ]
+      },
+      {
+        "date": "2005-06-01",
+        "phase": "欣澳站啟用",
+        "source": 0,
+        "names": [
+          "欣澳"
+        ]
+      }
+    ],
+    "AEL": [
+      {
+        "date": "1998-07-06",
+        "phase": "首通段",
+        "source": 2,
+        "from": "機場",
+        "to": "香港"
+      },
+      {
+        "date": "2005-12-20",
+        "phase": "延伸至博覽館",
+        "source": 0,
+        "from": "機場",
+        "to": "博覽館"
+      }
+    ],
+    "TKL": [
+      {
+        "date": "1989-08-06",
+        "phase": "東隧鐵路鰂魚涌站啟用",
+        "source": 0,
+        "names": [
+          "鰂魚涌"
+        ]
+      },
+      {
+        "date": "2001-09-27",
+        "phase": "原觀塘綫北角延伸",
+        "source": 0,
+        "from": "北角",
+        "to": "鰂魚涌"
+      },
+      {
+        "date": "2002-08-04",
+        "phase": "油塘轉車站啟用",
+        "source": 4,
+        "from": "鰂魚涌",
+        "to": "油塘"
+      },
+      {
+        "date": "2002-08-18",
+        "phase": "將軍澳綫通車",
+        "source": 4,
+        "from": "油塘",
+        "to": "寶琳"
+      },
+      {
+        "date": "2009-07-26",
+        "phase": "康城支綫",
+        "source": 0,
+        "from": "將軍澳",
+        "to": "康城"
+      }
+    ],
+    "TML": [
+      {
+        "date": "2003-12-20",
+        "phase": "西鐵",
+        "source": 0,
+        "from": "南昌",
+        "to": "屯門"
+      },
+      {
+        "date": "2004-10-24",
+        "phase": "東鐵尖沙咀支綫",
+        "source": 0,
+        "from": "紅磡",
+        "to": "尖東"
+      },
+      {
+        "date": "2004-12-21",
+        "phase": "馬鞍山鐵路",
+        "source": 0,
+        "from": "烏溪沙",
+        "to": "大圍"
+      },
+      {
+        "date": "2009-08-16",
+        "phase": "九龍南綫",
+        "source": 2,
+        "from": "南昌",
+        "to": "尖東"
+      },
+      {
+        "date": "2020-02-14",
+        "phase": "屯馬綫一期",
+        "source": 5,
+        "from": "大圍",
+        "to": "啟德"
+      },
+      {
+        "date": "2021-06-27",
+        "phase": "屯馬綫二期",
+        "source": 5,
+        "from": "啟德",
+        "to": "紅磡"
+      }
+    ],
+    "DRL": [
+      {
+        "date": "2005-08-01",
+        "phase": "全綫通車",
+        "source": 0,
+        "all": true
+      }
+    ],
+    "SIL": [
+      {
+        "date": "2016-12-28",
+        "phase": "全綫通車",
+        "source": 0,
+        "all": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "city": "厦门",
+  "sources": [
+    "https://en.wikipedia.org/w/index.php?title=Urban_rail_transit_in_China&oldid=1393717015",
+    "https://news.xmnn.cn/xmxw/202609/t20260916_451146.html",
+    "https://jtyst.fj.gov.cn/zwgk/jtyw/mtsy/202609/t20260916_7214318.htm"
+  ],
+  "lines": {
+    "1": [
+      {
+        "date": "2017-12-31",
+        "phase": "开通",
+        "source": 0,
+        "from": "岩内",
+        "to": "镇海路"
+      }
+    ],
+    "2": [
+      {
+        "date": "2019-12-25",
+        "phase": "开通",
+        "source": 0,
+        "from": "五缘湾",
+        "to": "天竺山"
+      }
+    ],
+    "3": [
+      {
+        "date": "2021-06-25",
+        "phase": "首通段",
+        "source": 0,
+        "from": "厦门火车站",
+        "to": "蔡厝"
+      }
+    ],
+    "4": [
+      {
+        "date": "2026-09-16",
+        "phase": "公众试乘",
+        "source": 1,
+        "from": "集美软件园北",
+        "to": "前浯"
+      }
+    ],
+    "6": [
+      {
+        "date": "2026-09-16",
+        "phase": "公众试乘",
+        "source": 2,
+        "from": "华侨大学",
+        "to": "角江路"
+      }
+    ]
+  }
+}

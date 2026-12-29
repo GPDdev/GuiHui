@@ -30,7 +30,7 @@ ROOT = Path(sys.executable if getattr(sys, "frozen", False) else __file__).resol
 WEB = (Path(__file__).resolve().parent / "web").resolve()
 OUTPUT = ROOT / "成片"
 PORT = 18758
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 HOST = "127.0.0.1"
 APP = "metro-history-encoder"
 MB = 1024 * 1024
@@ -394,10 +394,15 @@ class Handler(BaseHTTPRequestHandler):
                     except RuntimeError as exc:
                         raise RequestError(str(exc), 502) from exc
             return {"ffmpeg": bool(FFMPEG)}
-        if path in ("/api/cities", "/api/tile"):
+        if path in ("/api/cities", "/api/tile", "/api/metro"):
             data = json.loads(self.body(2048))
             if not isinstance(data, dict):
                 raise RequestError("请求参数无效")
+            if path == "/api/metro":
+                from metro_data import catalog, network_for
+                if data.get("list") is True:
+                    return {"cities": [{"name": c["city"], "lines": c["lines"]} for c in catalog()]}
+                return {"network": network_for(data.get("name"), data.get("lng"), data.get("lat"))}
             if path == "/api/cities":
                 from city_names import search
                 term = data.get("query")

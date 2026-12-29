@@ -1,0 +1,226 @@
+{
+  "city": "南京",
+  "sources": [
+    "https://en.wikipedia.org/w/index.php?title=Urban_rail_transit_in_China&oldid=1393717015",
+    "https://www.js.gov.cn/art/2025/12/20/art_84347_11694227.html",
+    "https://www.nanjing.gov.cn/njxx/202508/t20250806_5622465.html",
+    "https://www.nanjing.gov.cn/msxx/202609/t20260929_5919052.html",
+    "https://www.zgjssw.gov.cn/shixianchuanzhen/nanjing/202412/t20241229_8442758.shtml",
+    "https://www.jiangning.gov.cn/xwzx/msgz/202604/t20260427_5830069.html",
+    "https://zh.wikipedia.org/wiki/南京地铁1号线"
+  ],
+  "lines": {
+    "1": [
+      {
+        "date": "2005-09-03",
+        "phase": "一期",
+        "source": 0,
+        "from": "迈皋桥",
+        "to": "安德门"
+      },
+      {
+        "date": "2010-05-28",
+        "phase": "南延",
+        "source": 0,
+        "from": "安德门",
+        "to": "中国药科大学"
+      },
+      {
+        "date": "2022-12-28",
+        "phase": "北延",
+        "source": 0,
+        "from": "八卦洲大桥南",
+        "to": "迈皋桥"
+      }
+    ],
+    "2": [
+      {
+        "date": "2010-05-28",
+        "phase": "首通段",
+        "source": 0,
+        "from": "油坊桥",
+        "to": "经天路"
+      },
+      {
+        "date": "2021-12-28",
+        "phase": "西延",
+        "source": 0,
+        "from": "鱼嘴",
+        "to": "油坊桥"
+      }
+    ],
+    "3": [
+      {
+        "date": "2015-04-01",
+        "phase": "首通段",
+        "source": 0,
+        "from": "林场",
+        "to": "秣周东路"
+      },
+      {
+        "date": "2025-12-19",
+        "phase": "三期",
+        "source": 1,
+        "from": "秣周东路",
+        "to": "秣陵"
+      }
+    ],
+    "4": [
+      {
+        "date": "2017-01-18",
+        "phase": "一期",
+        "source": 0,
+        "from": "龙江",
+        "to": "仙林湖"
+      }
+    ],
+    "5": [
+      {
+        "date": "2024-03-31",
+        "phase": "南段",
+        "source": 0,
+        "from": "吉印大道",
+        "to": "文靖路"
+      },
+      {
+        "date": "2025-08-06",
+        "phase": "北段",
+        "source": 2,
+        "from": "文靖路",
+        "to": "方家营"
+      }
+    ],
+    "6": [
+      {
+        "date": "2026-09-29",
+        "phase": "首通段",
+        "source": 3,
+        "from": "南京南站",
+        "to": "栖霞山"
+      }
+    ],
+    "7": [
+      {
+        "date": "2022-12-28",
+        "phase": "北段",
+        "source": 0,
+        "from": "仙新路",
+        "to": "幕府西路"
+      },
+      {
+        "date": "2023-12-28",
+        "phase": "南段",
+        "source": 0,
+        "from": "西善桥",
+        "to": "应天大街"
+      },
+      {
+        "date": "2024-12-28",
+        "phase": "中段",
+        "source": 4,
+        "from": "应天大街",
+        "to": "幕府西路"
+      }
+    ],
+    "10": [
+      {
+        "date": "2005-09-03",
+        "phase": "原1号线西段",
+        "source": 6,
+        "from": "安德门",
+        "to": "奥体中心"
+      },
+      {
+        "date": "2014-07-01",
+        "phase": "一期新建段",
+        "source": 0,
+        "from": "雨山路",
+        "to": "奥体中心"
+      },
+      {
+        "date": "2025-12-19",
+        "phase": "二期",
+        "source": 1,
+        "from": "安德门",
+        "to": "东麒路"
+      }
+    ],
+    "S1": [
+      {
+        "date": "2014-07-01",
+        "phase": "首通段",
+        "source": 0,
+        "from": "南京南站",
+        "to": "禄口机场"
+      },
+      {
+        "date": "2018-05-26",
+        "phase": "东延",
+        "source": 0,
+        "from": "禄口机场",
+        "to": "空港新城江宁"
+      }
+    ],
+    "S2": [
+      {
+        "date": "2026-04-22",
+        "phase": "首通段",
+        "source": 5,
+        "from": "西善桥",
+        "to": "太白"
+      }
+    ],
+    "S3": [
+      {
+        "date": "2017-12-06",
+        "phase": "首通段",
+        "source": 0,
+        "from": "高家冲",
+        "to": "南京南站"
+      }
+    ],
+    "S6": [
+      {
+        "date": "2021-12-28",
+        "phase": "首通段",
+        "source": 0,
+        "from": "马群",
+        "to": "句容"
+      }
+    ],
+    "S7": [
+      {
+        "date": "2018-05-26",
+        "phase": "首通段",
+        "source": 0,
+        "from": "空港新城江宁",
+        "to": "无想山"
+      }
+    ],
+    "S8": [
+      {
+        "date": "2014-08-01",
+        "phase": "首通段",
+        "source": 0,
+        "from": "泰山新村",
+        "to": "金牛湖"
+      },
+      {
+        "date": "2022-09-30",
+        "phase": "南延",
+        "source": 0,
+        "from": "长江大桥北",
+        "to": "泰山新村"
+      }
+    ],
+    "S9": [
+      {
+        "date": "2017-12-30",
+        "phase": "首通段",
+        "source": 0,
+        "from": "翔宇路南",
+        "to": "高淳"
+      }
+    ]
+  }
+}

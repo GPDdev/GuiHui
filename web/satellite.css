@@ -1,0 +1,17 @@
+#mapSource #satelliteToggle:not(:last-child){border-radius:0}
+#satelliteToggle[aria-pressed=true]{background:#ddf3eb;color:#005b4d;font-weight:650}
+#satelliteStatus{position:absolute;top:73px;left:50%;transform:translateX(-50%);max-width:calc(100% - 104px);width:max-content;pointer-events:none;background:#112e32e0;color:#fff;box-shadow:var(--frame);padding:6px 12px;border-radius:8px;font-size:12px;line-height:1.5;text-align:center}
+#satelliteStatus.retry{pointer-events:auto;cursor:pointer;background:#623c17eb}
+#satelliteStatus.retry:focus-visible{outline:2px solid white}
+#satelliteStatus.retry:hover{background:#503011}
+#satelliteCredit{font-size:10px;line-height:1.35}
+#satelliteCredit a{text-decoration:underline;text-underline-offset:1px}
+.satellite-view #osmCredit{max-width:100%;text-align:right;background:#fffffff2}
+.satellite-view #layers,.satellite-view #tools{bottom:52px}
+.satellite-view #mapSource{bottom:101px}
+.satellite-view #hint{bottom:54px}
+@media(max-width:725px){
+ #satelliteStatus{top:70px;font-size:11px;padding:6px}
+ .satellite-view #layers,.satellite-view #tools{bottom:66px}
+ .satellite-view #mapSource{bottom:113px}
+}

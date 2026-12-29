@@ -1,0 +1,48 @@
+{
+  "city": "绍兴",
+  "sources": [
+    "https://en.wikipedia.org/w/index.php?title=Urban_rail_transit_in_China&oldid=1393717015",
+    "https://zh.wikipedia.org/wiki/绍兴轨道交通1号线"
+  ],
+  "lines": {
+    "1": [
+      {
+        "date": "2021-06-28",
+        "phase": "柯桥段",
+        "source": 0,
+        "from": "姑娘桥",
+        "to": "中国轻纺城"
+      },
+      {
+        "date": "2022-04-29",
+        "phase": "主线贯通",
+        "source": 0,
+        "from": "中国轻纺城",
+        "to": "芳泉"
+      },
+      {
+        "date": "2024-04-01",
+        "phase": "支线首通段",
+        "source": 0,
+        "from": "黄酒小镇",
+        "to": "大庆寺"
+      },
+      {
+        "date": "2025-06-30",
+        "phase": "支线后通段",
+        "source": 1,
+        "from": "大庆寺",
+        "to": "会展中心"
+      }
+    ],
+    "2": [
+      {
+        "date": "2023-07-26",
+        "phase": "一期",
+        "source": 0,
+        "from": "人民医院总院",
+        "to": "檀渎"
+      }
+    ]
+  }
+}

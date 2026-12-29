@@ -1,0 +1,213 @@
+{
+  "city": "西安",
+  "sources": [
+    "https://en.wikipedia.org/w/index.php?title=Urban_rail_transit_in_China&oldid=1393717015",
+    "https://sn.people.com.cn/n2/2024/0926/c186331-40990053.html",
+    "https://zh.wikipedia.org/wiki/西安东站_(地铁)",
+    "https://zh.wikipedia.org/wiki/西安地铁4号线",
+    "https://zh.wikipedia.org/wiki/西安地铁8号线",
+    "https://www.xixianxinqu.gov.cn/zwgk/fdzdgknr/ggfw/szfw/1892481399452139521.html",
+    "https://tl.powerchina.cn/col/col9313/art/2025/art_8f34d8b239434e8a8efe2aeb7181a163.html"
+  ],
+  "lines": {
+    "1": [
+      {
+        "date": "2013-09-15",
+        "phase": "一期",
+        "source": 0,
+        "from": "后卫寨",
+        "to": "纺织城"
+      },
+      {
+        "date": "2019-09-26",
+        "phase": "二期",
+        "source": 0,
+        "from": "沣河森林公园",
+        "to": "后卫寨"
+      },
+      {
+        "date": "2023-09-21",
+        "phase": "三期",
+        "source": 0,
+        "from": "沣河森林公园",
+        "to": "咸阳西站"
+      }
+    ],
+    "2": [
+      {
+        "date": "2011-09-16",
+        "phase": "首通段",
+        "source": 0,
+        "from": "西安北站",
+        "to": "电视塔"
+      },
+      {
+        "date": "2014-06-16",
+        "phase": "南段",
+        "source": 0,
+        "from": "电视塔",
+        "to": "韦曲南"
+      },
+      {
+        "date": "2023-06-27",
+        "phase": "二期北段",
+        "source": 0,
+        "from": "草滩",
+        "to": "西安北站"
+      },
+      {
+        "date": "2023-06-27",
+        "phase": "二期南段",
+        "source": 0,
+        "from": "韦曲南",
+        "to": "常宁宫"
+      }
+    ],
+    "3": [
+      {
+        "date": "2016-11-08",
+        "phase": "一期",
+        "source": 0,
+        "from": "鱼化寨",
+        "to": "保税区"
+      }
+    ],
+    "4": [
+      {
+        "date": "2018-12-26",
+        "phase": "首通段",
+        "source": 0,
+        "from": "西安北站",
+        "to": "航天新城",
+        "exclude": [
+          "西安站"
+        ]
+      },
+      {
+        "date": "2022-09-25",
+        "phase": "增开车站",
+        "source": 3,
+        "names": [
+          "西安站"
+        ]
+      }
+    ],
+    "5": [
+      {
+        "date": "2020-12-28",
+        "phase": "首通段",
+        "source": 0,
+        "from": "创新港",
+        "to": "马腾空"
+      },
+      {
+        "date": "2024-09-26",
+        "phase": "东段",
+        "source": 1,
+        "from": "马腾空",
+        "to": "雁鸣湖"
+      },
+      {
+        "date": "2026-06-30",
+        "phase": "东延",
+        "source": 2,
+        "from": "雁鸣湖",
+        "to": "西安东站"
+      }
+    ],
+    "6": [
+      {
+        "date": "2020-12-28",
+        "phase": "一期首通段",
+        "source": 0,
+        "from": "西安国际医学中心",
+        "to": "西北工业大学"
+      },
+      {
+        "date": "2022-12-29",
+        "phase": "二期",
+        "source": 0,
+        "from": "西北工业大学",
+        "to": "纺织城"
+      },
+      {
+        "date": "2024-09-26",
+        "phase": "一期南段",
+        "source": 1,
+        "from": "西安国际医学中心",
+        "to": "西安南站"
+      }
+    ],
+    "8": [
+      {
+        "date": "2024-12-26",
+        "phase": "环线",
+        "source": 4,
+        "all": true
+      }
+    ],
+    "9": [
+      {
+        "date": "2020-12-28",
+        "phase": "一期",
+        "source": 0,
+        "from": "纺织城",
+        "to": "秦陵西"
+      }
+    ],
+    "10": [
+      {
+        "date": "2024-09-26",
+        "phase": "一期",
+        "source": 1,
+        "from": "井上村",
+        "to": "昭慧广场"
+      }
+    ],
+    "14": [
+      {
+        "date": "2019-09-29",
+        "phase": "机场城际段",
+        "source": 0,
+        "from": "机场西（T1、T2、T3）",
+        "to": "西安北站",
+        "exclude": [
+          "机场（T5）"
+        ]
+      },
+      {
+        "date": "2021-06-29",
+        "phase": "东段",
+        "source": 0,
+        "from": "西安北站",
+        "to": "贺韶"
+      },
+      {
+        "date": "2025-02-18",
+        "phase": "增开车站",
+        "source": 5,
+        "names": [
+          "机场（T5）"
+        ]
+      }
+    ],
+    "15": [
+      {
+        "date": "2025-12-29",
+        "phase": "一期",
+        "source": 6,
+        "from": "细柳",
+        "to": "东兆余"
+      }
+    ],
+    "16": [
+      {
+        "date": "2023-06-27",
+        "phase": "一期",
+        "source": 0,
+        "from": "秦创原中心",
+        "to": "诗经里"
+      }
+    ]
+  }
+}

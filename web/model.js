@@ -77,7 +77,7 @@ function example(){
 }
 
 // A bend is a geometric control, never a counted station. Stations lie exactly on the sampled path.
-function geometry(l,meters){
+function geometry(l,meters,radius=26){
   const route=l.points.filter(onRoute), samples=[],nodes=[],extras=[];
   let length=0;
   function emit(q){
@@ -86,9 +86,9 @@ function geometry(l,meters){
   }
   for(let i=0;i<route.length;i++){
     const a=route[i-1],r=route[i],b=route[i+1];
-    if(a&&b&&r.kind==='bend'){
-      const u=mixPt(r,a,Math.min(.49,26/(dist(a,r)||1)));
-      const v=mixPt(r,b,Math.min(.49,26/(dist(b,r)||1)));
+    if(a&&b&&r.kind==='bend'&&!r.trackAnchor){
+      const u=mixPt(r,a,Math.min(.49,radius/(dist(a,r)||1)));
+      const v=mixPt(r,b,Math.min(.49,radius/(dist(b,r)||1)));
       emit(u);
       for(let j=1;j<=20;j++){
         const t=j/20;
@@ -119,9 +119,11 @@ function bounds(points){
   return {x:(x+u)/2,y:(y+v)/2,w:Math.max(10,u-x),h:Math.max(10,v-y)};
 }
 function compile(p){
-  const lines=p.events.filter(e=>e.type==='line').map(l=>geometry(l,p.meters));
-  const valid=lines.filter(g=>g.nodes.length>=2 && g.length>0);
-  const chosen=valid.find(g=>g.line.id===p.introId)||valid.at(-1);
+  const lines=p.events.filter(e=>e.type==='line').map(l=>geometry(l,p.meters,p.geo?.radius));
+  const valid=lines.filter(g=>g.nodes.length>=2&&g.length>0||
+    g.line.infill&&g.nodes.length===1||g.line.trackOpening&&g.length>0);
+  const routes=valid.filter(g=>g.nodes.length>=2&&g.length>0);
+  const chosen=routes.find(g=>g.line.id===p.introId)||routes.at(-1);
   const scenes=[];
   let total=0;
   function add(type,seconds,name,data={}){
@@ -143,7 +145,7 @@ function compile(p){
     }
   }
   add('outro',p.outroSec,'全网总览',{index});
-  return {project:p,lines,valid,scenes,total,box:bounds(valid.flatMap(g=>g.line.points)),count:new Set(valid.flatMap(g=>g.nodes.map(n=>n.link))).size,km:valid.reduce((sum,g)=>sum+g.km,0)};
+  return {project:p,lines,valid,routes,scenes,total,box:bounds(valid.flatMap(g=>g.line.points)),count:new Set(valid.flatMap(g=>g.nodes.map(n=>n.link))).size,km:valid.reduce((sum,g)=>sum+g.km,0)};
 }
 function timeState(book,time){
   const scene=book.scenes.find(s=>time<s.start+s.seconds)||book.scenes.at(-1);

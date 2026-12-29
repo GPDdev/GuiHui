@@ -1,0 +1,26 @@
+{
+  "city": "洛阳",
+  "sources": [
+    "https://en.wikipedia.org/w/index.php?title=Urban_rail_transit_in_China&oldid=1393717015"
+  ],
+  "lines": {
+    "1": [
+      {
+        "date": "2021-03-28",
+        "phase": "一期",
+        "source": 0,
+        "from": "红山",
+        "to": "杨湾"
+      }
+    ],
+    "2": [
+      {
+        "date": "2021-12-26",
+        "phase": "一期",
+        "source": 0,
+        "from": "二乔路",
+        "to": "八里堂"
+      }
+    ]
+  }
+}

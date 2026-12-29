@@ -1,0 +1,101 @@
+{
+  "city": "长沙",
+  "sources": [
+    "https://en.wikipedia.org/w/index.php?title=Urban_rail_transit_in_China&oldid=1393717015",
+    "https://www.hunan.gov.cn/hnyw/szdt/202406/t20240629_33341225.html",
+    "https://www.hunan.gov.cn/hnyw/zwdt/202609/t20260905_34057435.html"
+  ],
+  "lines": {
+    "1": [
+      {
+        "date": "2016-06-28",
+        "phase": "一期",
+        "source": 0,
+        "from": "开福区政府",
+        "to": "尚双塘"
+      },
+      {
+        "date": "2024-06-28",
+        "phase": "北延一期",
+        "source": 1,
+        "from": "金盆丘",
+        "to": "开福区政府"
+      }
+    ],
+    "2": [
+      {
+        "date": "2014-04-29",
+        "phase": "一期",
+        "source": 0,
+        "from": "望城坡",
+        "to": "光达"
+      },
+      {
+        "date": "2015-12-28",
+        "phase": "西延一期",
+        "source": 0,
+        "from": "梅溪湖西",
+        "to": "望城坡"
+      },
+      {
+        "date": "2026-09-04",
+        "phase": "西延二期",
+        "source": 2,
+        "from": "龙虎岭",
+        "to": "梅溪湖西"
+      }
+    ],
+    "3": [
+      {
+        "date": "2020-06-28",
+        "phase": "一期",
+        "source": 0,
+        "from": "山塘",
+        "to": "广生"
+      },
+      {
+        "date": "2023-06-28",
+        "phase": "西环线",
+        "source": 0,
+        "from": "湘潭北站",
+        "to": "山塘"
+      }
+    ],
+    "4": [
+      {
+        "date": "2019-05-26",
+        "phase": "一期",
+        "source": 0,
+        "from": "罐子岭",
+        "to": "杜家坪"
+      }
+    ],
+    "5": [
+      {
+        "date": "2020-06-28",
+        "phase": "一期",
+        "source": 0,
+        "from": "水渡河",
+        "to": "毛竹塘"
+      }
+    ],
+    "6": [
+      {
+        "date": "2022-06-28",
+        "phase": "首通段",
+        "source": 0,
+        "from": "黄花机场T1T2",
+        "to": "谢家桥"
+      }
+    ],
+    "磁浮": [
+      {
+        "date": "2016-05-06",
+        "phase": "首通段",
+        "source": 0,
+        "from": "磁浮机场站",
+        "to": "磁浮高铁站"
+      }
+    ]
+  }
+}

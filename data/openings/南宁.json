@@ -1,0 +1,75 @@
+{
+  "city": "南宁",
+  "sources": [
+    "https://en.wikipedia.org/w/index.php?title=Urban_rail_transit_in_China&oldid=1393717015",
+    "https://www.crecg.com/web/xwzx61/gsyw87/2025092915342632930/index.html"
+  ],
+  "lines": {
+    "1": [
+      {
+        "date": "2016-06-28",
+        "phase": "东段",
+        "source": 0,
+        "from": "南湖",
+        "to": "火车东站"
+      },
+      {
+        "date": "2016-12-28",
+        "phase": "西段",
+        "source": 0,
+        "from": "石埠",
+        "to": "南湖"
+      }
+    ],
+    "2": [
+      {
+        "date": "2017-12-28",
+        "phase": "一期",
+        "source": 0,
+        "from": "西津",
+        "to": "玉洞"
+      },
+      {
+        "date": "2020-11-23",
+        "phase": "东延",
+        "source": 0,
+        "from": "玉洞",
+        "to": "坛泽"
+      }
+    ],
+    "3": [
+      {
+        "date": "2019-06-06",
+        "phase": "一期",
+        "source": 0,
+        "from": "科园大道",
+        "to": "平良立交"
+      }
+    ],
+    "4": [
+      {
+        "date": "2020-11-23",
+        "phase": "首通段",
+        "source": 0,
+        "from": "洪运路",
+        "to": "楞塘村"
+      },
+      {
+        "date": "2025-09-26",
+        "phase": "后通段",
+        "source": 1,
+        "from": "楞塘村",
+        "to": "龙岗"
+      }
+    ],
+    "5": [
+      {
+        "date": "2021-12-16",
+        "phase": "一期",
+        "source": 0,
+        "from": "国凯大道",
+        "to": "金桥客运站"
+      }
+    ]
+  }
+}

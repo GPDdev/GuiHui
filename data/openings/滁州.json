@@ -1,0 +1,18 @@
+{
+  "city": "滁州",
+  "sources": [
+    "https://en.wikipedia.org/w/index.php?title=Urban_rail_transit_in_China&oldid=1393717015",
+    "https://jtj.nanjing.gov.cn/bmdt/202306/t20230629_3949994.html"
+  ],
+  "lines": {
+    "宁滁": [
+      {
+        "date": "2023-06-28",
+        "phase": "滁州段",
+        "source": 1,
+        "from": "滁州高铁站",
+        "to": "汊河"
+      }
+    ]
+  }
+}

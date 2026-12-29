@@ -1,0 +1,61 @@
+{
+  "city": "徐州",
+  "sources": [
+    "https://en.wikipedia.org/w/index.php?title=Urban_rail_transit_in_China&oldid=1393717015",
+    "https://www.xzdtjt.com/article/-1/0/1801.html",
+    "https://js.people.com.cn/n2/2024/1203/c360302-41062296.html",
+    "https://jsnews.jschina.com.cn/jsyw/202509/t20250928_s68d907f0e4b0f3e9766218d3.shtml"
+  ],
+  "lines": {
+    "1": [
+      {
+        "date": "2019-09-28",
+        "phase": "一期",
+        "source": 0,
+        "from": "路窝",
+        "to": "徐州东站"
+      }
+    ],
+    "2": [
+      {
+        "date": "2020-11-28",
+        "phase": "一期",
+        "source": 0,
+        "from": "客运北站",
+        "to": "新城区东"
+      }
+    ],
+    "3": [
+      {
+        "date": "2021-06-28",
+        "phase": "一期",
+        "source": 0,
+        "from": "下淀",
+        "to": "高新区南"
+      },
+      {
+        "date": "2024-12-03",
+        "phase": "二期北段",
+        "source": 2,
+        "from": "振兴大道",
+        "to": "下淀"
+      },
+      {
+        "date": "2024-12-03",
+        "phase": "二期南段",
+        "source": 2,
+        "from": "高新区南",
+        "to": "银山"
+      }
+    ],
+    "6": [
+      {
+        "date": "2025-09-28",
+        "phase": "一期",
+        "source": 3,
+        "from": "铜山中医院",
+        "to": "徐州东站"
+      }
+    ]
+  }
+}

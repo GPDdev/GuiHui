@@ -1,0 +1,27 @@
+{
+  "city": "东莞",
+  "sources": [
+    "https://en.wikipedia.org/w/index.php?title=Urban_rail_transit_in_China&oldid=1393717015",
+    "https://dgjtjt.com.cn/dgluqiao/jtxw/202512/11f3d54a48ab4af6abda4615f3153736.shtml"
+  ],
+  "lines": {
+    "1": [
+      {
+        "date": "2025-11-28",
+        "phase": "一期",
+        "source": 1,
+        "from": "东莞西站",
+        "to": "梅塘"
+      }
+    ],
+    "2": [
+      {
+        "date": "2016-05-27",
+        "phase": "一期",
+        "source": 0,
+        "from": "东莞火车站",
+        "to": "虎门火车站"
+      }
+    ]
+  }
+}

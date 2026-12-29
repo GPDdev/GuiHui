@@ -1,0 +1,68 @@
+{
+  "city": "无锡",
+  "sources": [
+    "https://en.wikipedia.org/w/index.php?title=Urban_rail_transit_in_China&oldid=1393717015",
+    "https://www.crec.cn/web/xwzx61/gsyw87/2026121515440640422/index.html"
+  ],
+  "lines": {
+    "1": [
+      {
+        "date": "2014-07-01",
+        "phase": "首通段",
+        "source": 0,
+        "from": "堰桥",
+        "to": "长广溪"
+      },
+      {
+        "date": "2019-09-28",
+        "phase": "南延",
+        "source": 0,
+        "from": "长广溪",
+        "to": "南方泉"
+      }
+    ],
+    "2": [
+      {
+        "date": "2014-12-28",
+        "phase": "开通",
+        "source": 0,
+        "from": "梅园开原寺",
+        "to": "无锡东站"
+      }
+    ],
+    "3": [
+      {
+        "date": "2020-10-28",
+        "phase": "一期",
+        "source": 0,
+        "from": "苏庙",
+        "to": "硕放机场"
+      }
+    ],
+    "4": [
+      {
+        "date": "2021-12-17",
+        "phase": "一期",
+        "source": 0,
+        "from": "刘潭",
+        "to": "博览中心"
+      },
+      {
+        "date": "2026-12-14",
+        "phase": "二期",
+        "source": 1,
+        "from": "博览中心",
+        "to": "锡士路"
+      }
+    ],
+    "S1": [
+      {
+        "date": "2024-01-31",
+        "phase": "开通",
+        "source": 0,
+        "from": "堰桥",
+        "to": "江阴外滩"
+      }
+    ]
+  }
+}
