@@ -1,7 +1,7 @@
 # 轨绘 GuiHui
 
 <div align="center">
-  <img alt="版本 1.0.0" src="https://img.shields.io/badge/release-1.0.0-007565">
+  <img alt="版本 1.0.1" src="https://img.shields.io/badge/release-1.0.1-007565">
   <img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-2769bc">
   <img alt="Python 3.11+" src="https://img.shields.io/badge/Python-3.11%2B-346c9f">
   <img alt="MIT License" src="https://img.shields.io/badge/license-MIT-496761">
@@ -59,7 +59,7 @@ python -m pip install pypdfium2
 python -B server.py
 ```
 
-默认本机地址为 `http://127.0.0.1:18758/`。可用 `--port 18759` 改端口，`--no-browser` 仅启动服务。以下是编辑器使用的本机接口，POST 仅接收同源请求。
+默认本机地址为 `http://127.0.0.1:18758/`。旧版正在运行时会自动选用空闲端口，并为当前目录记住地址。各端口草稿独立，请用 Ctrl+S 另存后在新版打开。可用 `--port 18759` 改端口，`--no-browser` 仅启动服务。以下是编辑器使用的本机接口，POST 仅接收同源请求。
 
 | 方法与路径 | 功能 |
 | --- | --- |

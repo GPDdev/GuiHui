@@ -148,5 +148,29 @@ class EncodeTest(unittest.TestCase):
         self.assertEqual(list(self.output.iterdir()), [])
 
 
+class LauncherTest(unittest.TestCase):
+    def test_legacy_and_compatible_instances(self):
+        with patch("server.HTTPConnection") as connection:
+            response = connection.return_value.getresponse.return_value
+            state = {"app": server.APP, "folder": str(server.OUTPUT)}
+            response.read.return_value = json.dumps(state).encode()
+            self.assertFalse(server.matching_instance(18758))
+            state["version"] = server.VERSION
+            response.read.return_value = json.dumps(state).encode()
+            self.assertTrue(server.matching_instance(18758))
+
+    def test_fallback_remembers_browser_origin(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(server.map_tiles, "CACHE", Path(tmp)/"maps"), \
+                patch("server.Server") as bind, patch("server.matching_instance", return_value=False):
+            bind.side_effect = [OSError(), "ok", "ok", OSError()]
+            self.assertEqual(server.open_editor(None, True), "ok")
+            bind.assert_called_with(server.PORT + 1)
+            self.assertEqual(server.open_editor(None, True), "ok")
+            bind.assert_called_with(server.PORT + 1)
+            with self.assertRaises(SystemExit):
+                server.open_editor(server.PORT, False)
+            bind.assert_called_with(server.PORT)
+
+
 if __name__ == "__main__":
     unittest.main()

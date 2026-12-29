@@ -1,5 +1,6 @@
 """Local preview and deterministic JPEG -> H.264 export. Python 3.10+, FFmpeg."""
 import argparse
+import hashlib
 import base64
 import json
 import math
@@ -19,7 +20,7 @@ import zlib
 
 import map_tiles
 from contextlib import closing
-from http.client import HTTPConnection
+from http.client import HTTPConnection, HTTPException
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, quote, unquote, urlsplit
@@ -29,6 +30,7 @@ ROOT = Path(sys.executable if getattr(sys, "frozen", False) else __file__).resol
 WEB = (Path(__file__).resolve().parent / "web").resolve()
 OUTPUT = ROOT / "成片"
 PORT = 18758
+VERSION = "1.0.1"
 HOST = "127.0.0.1"
 APP = "metro-history-encoder"
 MB = 1024 * 1024
@@ -361,7 +363,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def get(self, path):
         if path == "/api/status":
-            return {"app": APP, "ffmpeg": bool(FFMPEG), "folder": str(OUTPUT)}
+            return {"app": APP, "version": VERSION, "ffmpeg": bool(FFMPEG), "folder": str(OUTPUT)}
         if re.fullmatch(r"/api/download/\d{8}-\d{6}_[^/\\:\x00]+_[a-f0-9]{8}\.mp4", path):
             return self.serve_file(OUTPUT / path.split("/")[-1], "video/mp4", True)
         if not path.startswith("/") or any(c in path for c in ("//", "\\", ":", "\0")):
@@ -497,32 +499,68 @@ class Handler(BaseHTTPRequestHandler):
     do_GET = do_HEAD = do_POST = dispatch
 
 
+def matching_instance(port):
+    """Do not reopen a pre-map launcher that used the same app ID."""
+    conn = HTTPConnection(HOST, port, timeout=0.7)
+    try:
+        conn.request("GET", "/api/status")
+        status = json.loads(conn.getresponse().read(2048))
+        return (isinstance(status, dict) and status.get("app") == APP
+                and status.get("folder") == str(OUTPUT) and status.get("version") == VERSION)
+    except (OSError, ValueError, HTTPException):
+        return False
+    finally:
+        conn.close()
+
+
+def open_editor(port, browser):
+    # Browser drafts are scoped to an origin. Remember a fallback across launches.
+    key = hashlib.sha256(os.path.normcase(str(ROOT)).encode()).hexdigest()[:20]
+    state = map_tiles.CACHE.parent / "ports" / key
+    candidates = [port] if port is not None else list(range(PORT, PORT + 5))
+    if port is None:
+        try:
+            last = int(state.read_text("ascii"))
+            if last in candidates:
+                candidates.remove(last)
+                candidates.insert(0, last)
+        except (OSError, ValueError):
+            pass
+    for candidate in candidates:
+        try:
+            server = Server(candidate)
+        except OSError:
+            if browser and matching_instance(candidate):
+                webbrowser.open(f"http://{HOST}:{candidate}/")
+                return None
+            continue
+        if port is None and (candidate != PORT or state.exists()):
+            try:
+                state.parent.mkdir(parents=True, exist_ok=True)
+                state.write_text(str(candidate), "ascii")
+            except OSError:
+                print("未能记住本次端口，退出前请按 Ctrl+S 另存工程。")
+        return server
+    raise SystemExit("本机端口被占用，请关闭旧窗口或用 --port 指定其他端口。")
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--port", type=int, default=PORT)
+    parser.add_argument("--port", type=int)
     parser.add_argument("--no-browser", action="store_true")
     args = parser.parse_args()
     if not (WEB / "index.html").is_file():
         raise SystemExit("找不到 web/index.html，请把启动器和 web 文件夹放在同一目录。")
-    try:
-        server = Server(args.port)
-    except OSError:
-        if not args.no_browser:
-            conn = HTTPConnection(HOST, args.port, timeout=2)
-            try:
-                conn.request("GET", "/api/status")
-                status = json.loads(conn.getresponse().read(2048))
-                if status.get("app") == APP and status.get("folder") == str(OUTPUT):
-                    webbrowser.open(f"http://{HOST}:{args.port}/")
-                    return
-            except Exception:
-                pass
-            finally:
-                conn.close()
-        raise SystemExit(f"端口 {args.port} 已占用，请关闭旧窗口或使用 --port 指定其他端口。")
+    if args.port is not None and not 0 <= args.port <= 65535:
+        parser.error("端口超出范围")
+    server = open_editor(args.port, not args.no_browser)
+    if server is None:
+        return
     with server:
         url = f"http://{HOST}:{server.server_port}/"
         print(f"地铁线路发展史合成器\n\n  {url}\n  成片保存在 {OUTPUT}\n", flush=True)
+        if server.server_port != PORT:
+            print("不同端口的草稿各自保存。请按 Ctrl+S 另存重要工程，方便在其他窗口继续编辑。")
         if not FFMPEG:
             print("可在导出视频时下载 FFmpeg，或将 ffmpeg.exe 放在启动器旁并重启。")
         print("使用时请保持此窗口开启。退出时请按 Ctrl+C。", flush=True)
