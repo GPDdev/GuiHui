@@ -1,0 +1,19 @@
+{
+  "city": "徐州",
+  "sources": [
+    "https://js.people.com.cn/n2/2021/0628/c360302-34798175.html",
+    "https://js.people.com.cn/n2/2024/1203/c360302-41062296.html",
+    "https://www.xzdtjt.com/article/55/NEWS/3947.html"
+  ],
+  "summary": "1号线于9月20日至22日开放公众试乘。核对3号线一期及二期南北两段，二期同时增开杨庄至振兴大道五站和南端银山站。尚未核实运营后改名或迁址的车站。",
+  "events": [
+    {
+      "kind": "trial",
+      "no": "1",
+      "date": "2019-09-20",
+      "opened": "2019-09-28",
+      "note": "1号线于9月20日至22日开放公众试乘。",
+      "source": 2
+    }
+  ]
+}

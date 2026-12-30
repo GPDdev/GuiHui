@@ -1,0 +1,22 @@
+{
+  "city": "芜湖",
+  "sources": [
+    "https://www.wuhurailtransit.com/1hx/index.aspx?lcid=8",
+    "https://www.wuhurailtransit.com/1hx/index.aspx?lcid=9",
+    "https://www.wuhurailtransit.com/StationInformation/info.aspx?itemid=356",
+    "https://www.metroman.cn/changelog"
+  ],
+  "summary": "核对两条单轨的首通区间和日期。运营方站牌使用方特与徽州路并列名，按地铁通更新月份切换，确切启用日未核定。",
+  "events": [
+    {
+      "kind": "rename",
+      "no": "2",
+      "name": "徽州路",
+      "old": "徽州路",
+      "date": "2025-03",
+      "source": 3,
+      "new": "方特·徽州路",
+      "note": "按地铁通更新月份标示，具体启用日未核定。"
+    }
+  ]
+}

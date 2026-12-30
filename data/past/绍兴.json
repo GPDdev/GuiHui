@@ -1,0 +1,32 @@
+{
+  "city": "绍兴",
+  "sources": [
+    "https://zjnews.zjol.com.cn/zjnews/sxnews/202106/t20210626_22723937.shtml",
+    "https://shaoxing-world.com/index.php/2022-12-09-08-16-34/20250630",
+    "https://www.chinep.net/news/show.php?itemid=14705",
+    "https://zh.wikipedia.org/wiki/%E5%BC%A0%E5%A2%85%E7%AB%99",
+    "https://www.sina.cn/news/detail/4763533244108495.html",
+    "https://news.66wz.com/system/2021/07/26/105387505.shtml",
+    "https://web.chinamshare.com/kqt_html/yw/61026996.shtml"
+  ],
+  "summary": "补入台风烟花期间柯桥段停运和复运。核对1号线柯桥段、主线贯通和支线分期。暂未核得张墅站正式开站公告，主线从其站址通过，不计为载客车站。",
+  "events": [
+    {
+      "kind": "suspend",
+      "no": "1",
+      "date": "2021-07-25",
+      "until": "2021-07-27",
+      "source": 5,
+      "untilSource": 6,
+      "note": "台风烟花影响，柯桥段临时停运。"
+    }
+  ],
+  "exclude": [
+    {
+      "no": "1",
+      "names": [
+        "张墅"
+      ]
+    }
+  ]
+}

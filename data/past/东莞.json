@@ -1,0 +1,19 @@
+{
+  "city": "东莞",
+  "sources": [
+    "https://webzdg.sun0769.com/web/news/content/659329?share=1",
+    "https://pub.timedg.com/a/2025-10/09/AP68e79539e4b0d5088aca91bc.html",
+    "https://gdjt.dg.gov.cn/xwzx/tzgg/content/mpost_4335584.html"
+  ],
+  "summary": "鸿福路站于2号线首通时启用，1号线开通前改名为市民中心。2号线转入正式运营不计作再次开通。",
+  "events": [
+    {
+      "kind": "rename",
+      "no": "2",
+      "name": "市民中心",
+      "old": "鸿福路",
+      "date": "2025-10-15",
+      "source": 0
+    }
+  ]
+}

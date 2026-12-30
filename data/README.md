@@ -29,6 +29,7 @@ python -B tools/build_city_index.py --source "D:\geonames"
 ## 线网和开通记录的独立许可
 
 - `metro/` 和 `world/` 保存由 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) 线路关系、站台和轨道整理的数据库，按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供。整理工作包括选线、双向去重、站名修订、合并分支和轨迹简化。
+- `past/` 保存逐城历史修订，`history-index.json` 是选城界面使用的生成索引。旧站、旧线和补录线路中取自 OpenStreetMap 的几何与站位数据沿用 ODbL 1.0。泰达导轨电车使用 [Geofabrik 天津历史提取](https://download.geofabrik.de/asia/china/tianjin.html)，相关站位和轨迹已做合并和简化。资料表中的开通、改名、改属、停复运等历史事实由 GuiHui 项目贡献者据当地运营方、政府公告、媒体和 Wikipedia contributors 等来源汇编，历史记录汇编按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 提供。逐城依据及不确定性见[历史覆盖表](../docs/history-coverage.md)，更新方法见[历史数据说明](../docs/history-data.md)。
 - `openings/` 按城市汇编各段开通日期，`renames.json` 记录部分车站的改名、停用与复运日期，详见[改名表说明](../docs/renames.md)。资料来自 Wikipedia contributors、运营方和政府等公开来源，整理者为 GuiHui 项目贡献者。汇编单独按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 提供。各 JSON 中的 `sources` 列出资料来源，`source` 从零开始编号。对照现行站名和走向拆分区段，原站名、走向、统计口径与当前工程可能不同。原网页及其图像不随应用分发。
 - 编辑器可选卫星图为 ESA WorldCover project 2021，Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。影像联网调取，不写入线网数据库、工程或成片。
 

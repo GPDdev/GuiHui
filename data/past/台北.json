@@ -1,0 +1,96 @@
+{
+  "city": "台北",
+  "summary": "还原木栅线和内湖线并入文湖线、旧站名和环状线震后分段复驶。板桥以北当日恢复单线运营，未另计小时级中断。新店区公所更名仅精确到年。",
+  "sources": [
+    "https://zh.wikipedia.org/wiki/新店區公所站",
+    "https://zh.wikipedia.org/wiki/南京復興站",
+    "https://www.metro.taipei/cp.aspx?n=B27E7BC8CBBCDA61",
+    "https://www.dorts.ntpc.gov.tw/about/route/zj6Dd5ajdA1o"
+  ],
+  "events": [
+    {
+      "kind": "rename",
+      "no": "G",
+      "name": "新店區公所",
+      "old": "新店市公所",
+      "oldEn": "Xindian City Hall",
+      "date": "2011",
+      "source": 0
+    },
+    {
+      "kind": "rename",
+      "no": "BR",
+      "name": "南京復興",
+      "old": "南京東路",
+      "oldEn": "Nanjing East Road",
+      "date": "2014-11-15",
+      "source": 1,
+      "lineOnly": true
+    },
+    {
+      "kind": "recode",
+      "no": "BR",
+      "match": "動物園",
+      "oldName": "木柵線",
+      "oldNo": "M",
+      "oldColor": "#a06f37",
+      "date": "2009-10-08",
+      "source": 2
+    },
+    {
+      "kind": "recode",
+      "no": "BR",
+      "match": "松山機場",
+      "oldName": "內湖線",
+      "oldNo": "N",
+      "oldColor": "#a06f37",
+      "date": "2009-10-08",
+      "source": 2
+    },
+    {
+      "kind": "suspend",
+      "no": "Y",
+      "match": "十四張",
+      "date": "2024-04-03",
+      "until": "2024-04-07",
+      "source": 3,
+      "note": "受地震影响，环状线分段停运。板橋以北当日恢复单线运营。",
+      "untilNote": "中和至大坪林恢复运营。"
+    },
+    {
+      "kind": "suspend",
+      "no": "Y",
+      "match": "板新",
+      "date": "2024-04-03",
+      "until": "2024-12-12",
+      "source": 3,
+      "note": "中和至板橋区间停运检修。",
+      "untilNote": "环状线全线复驶。"
+    }
+  ],
+  "overrides": {
+    "Y": [
+      {
+        "date": "2020-01-31",
+        "phase": "环状线一期",
+        "from": "大坪林",
+        "to": "中和",
+        "source": 3
+      },
+      {
+        "date": "2020-01-31",
+        "phase": "环状线一期",
+        "from": "中和",
+        "to": "板橋",
+        "source": 3
+      },
+      {
+        "date": "2020-01-31",
+        "phase": "环状线一期",
+        "from": "板橋",
+        "to": "新北產業園區",
+        "source": 3
+      }
+    ]
+  }
+}

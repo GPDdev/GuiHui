@@ -1,0 +1,300 @@
+{
+  "city": "广州",
+  "sources": [
+    "https://news.sina.com.cn/c/2018-08-11/doc-ihhnunsr1569271.shtml",
+    "https://news.sina.com.cn/s/2010-09-17/060418125146s.shtml",
+    "https://news.sina.com.cn/c/2002-12-26/1733854132.shtml",
+    "https://bdatct.bjtu.edu.cn/docs/2022-08/20220816203729249646.pdf#page=68",
+    "https://news.dayoo.com/gzrbrmt/202508/20/170614_54863814.htm",
+    "https://zh.wikipedia.org/wiki/%E5%B9%BF%E5%B7%9E%E5%9C%B0%E9%93%81%E8%BD%A6%E7%AB%99%E5%88%97%E8%A1%A8",
+    "https://zh.wikipedia.org/wiki/%E6%9C%BA%E5%9C%BA%E5%8D%97%E7%AB%99_%28%E5%B9%BF%E5%B7%9E%E5%B8%82%29",
+    "https://www.gzmtr.com/ygwm/gsgk/shzr/202007/P020200709643866334242.pdf#page=17",
+    "https://news.southcn.com/node_de9aedeec1/d7ef5e3a21.shtml",
+    "https://gzw.gz.gov.cn/qy/qydt/content/post_6936246.html",
+    "https://www.gzwxb.gov.cn/context/contextId/207098",
+    "https://huacheng.gz-cmc.com/pages/2021/08/22/30f2940f86a040368acf353895bb94f6.html",
+    "https://news.sina.com.cn/o/2011-02-23/031021997396.shtml"
+  ],
+  "summary": "还原原2号线三元里至晓港、琶洲、万胜围各期及2010年停运拆分，江南西至晓港旧直达段按站间示意。补入机场南站及暂停服务，校正高增、海心沙、彩虹桥和西村的过站时期。3号线天河客运站支线仍按3号线记录。",
+  "additions": [
+    {
+      "no": "3",
+      "name": "机场南",
+      "en": "Airport South",
+      "after": "高增",
+      "before": "机场北",
+      "at": [
+        113.2975694,
+        23.3887
+      ],
+      "source": 6
+    }
+  ],
+  "overrides": {
+    "3": [
+      {
+        "date": "2005-12-26",
+        "phase": "首通段",
+        "source": 5,
+        "names": [
+          "客村",
+          "广州塔",
+          "珠江新城",
+          "体育西路",
+          "林和西",
+          "广州东站"
+        ]
+      },
+      {
+        "date": "2006-12-30",
+        "phase": "新站开通",
+        "source": 5,
+        "names": [
+          "番禺广场",
+          "市桥",
+          "汉溪长隆",
+          "大石",
+          "厦滘",
+          "沥滘",
+          "大塘",
+          "石牌桥",
+          "岗顶",
+          "华师",
+          "五山",
+          "天河客运站"
+        ]
+      },
+      {
+        "date": "2010-10-30",
+        "phase": "北延段",
+        "source": 6,
+        "from": "广州东站",
+        "to": "机场南",
+        "exclude": [
+          "高增"
+        ]
+      },
+      {
+        "date": "2017-12-28",
+        "phase": "增开车站",
+        "source": 5,
+        "names": [
+          "高增"
+        ]
+      },
+      {
+        "date": "2018-04-26",
+        "phase": "机场北段",
+        "source": 7,
+        "from": "机场南",
+        "to": "机场北"
+      },
+      {
+        "date": "2024-11-01",
+        "phase": "新站开通",
+        "source": 5,
+        "names": [
+          "海傍",
+          "海涌路",
+          "石碁南",
+          "傍江"
+        ]
+      }
+    ],
+    "8": [
+      {
+        "date": "2002-12-29",
+        "phase": "首通段",
+        "source": 2,
+        "names": [
+          "晓港"
+        ]
+      },
+      {
+        "date": "2003-06-28",
+        "phase": "新站开通",
+        "source": 3,
+        "names": [
+          "中大",
+          "鹭江",
+          "客村",
+          "赤岗",
+          "磨碟沙",
+          "新港东",
+          "琶洲"
+        ]
+      },
+      {
+        "date": "2005-12-26",
+        "phase": "增开车站",
+        "source": 3,
+        "names": [
+          "万胜围"
+        ]
+      },
+      {
+        "date": "2010-09-25",
+        "phase": "增开车站",
+        "source": 1,
+        "names": [
+          "昌岗"
+        ]
+      },
+      {
+        "date": "2010-11-03",
+        "phase": "新站开通",
+        "source": 5,
+        "names": [
+          "凤凰新村",
+          "沙园",
+          "宝岗大道"
+        ]
+      },
+      {
+        "date": "2019-12-28",
+        "phase": "新站开通",
+        "source": 5,
+        "names": [
+          "文化公园",
+          "同福西"
+        ]
+      },
+      {
+        "date": "2020-11-26",
+        "phase": "北延段",
+        "source": 9,
+        "from": "文化公园",
+        "to": "滘心",
+        "exclude": [
+          "彩虹桥",
+          "西村"
+        ]
+      },
+      {
+        "date": "2022-09-28",
+        "phase": "增开车站",
+        "source": 10,
+        "names": [
+          "彩虹桥"
+        ]
+      },
+      {
+        "date": "2022-12-28",
+        "phase": "增开车站",
+        "source": 5,
+        "names": [
+          "西村"
+        ]
+      }
+    ],
+    "APM": [
+      {
+        "date": "2010-11-08",
+        "phase": "首通段",
+        "source": 5,
+        "names": [
+          "大剧院",
+          "花城大道",
+          "妇儿中心",
+          "黄埔大道",
+          "天河南",
+          "体育中心南",
+          "林和西"
+        ]
+      },
+      {
+        "date": "2010-11-28",
+        "phase": "跨江段",
+        "from": "大剧院",
+        "to": "广州塔",
+        "exclude": [
+          "海心沙"
+        ],
+        "source": 11
+      },
+      {
+        "date": "2011-02-24",
+        "phase": "增开车站",
+        "source": 12,
+        "names": [
+          "海心沙"
+        ]
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "withdrawn",
+      "no": "2",
+      "line": "2号线",
+      "color": "#00629b",
+      "mode": "地铁",
+      "opened": "2002-12-29",
+      "date": "2010-09-22",
+      "stations": [
+        "江南西",
+        "晓港"
+      ],
+      "source": 1,
+      "note": "江南西至晓港原直达段停止载客，旧线形按两站连线示意。",
+      "openingSource": 2
+    },
+    {
+      "kind": "suspend",
+      "no": "2",
+      "match": "三元里",
+      "opened": "2002-12-29",
+      "date": "2010-09-22",
+      "until": "2010-09-25",
+      "source": 1,
+      "note": "原2号线全线停运三天，拆分为2号线和8号线。"
+    },
+    {
+      "kind": "recode",
+      "no": "8",
+      "match": "晓港",
+      "opened": "2002-12-29",
+      "oldNo": "2",
+      "suspended": "2010-09-22",
+      "date": "2010-09-25",
+      "source": 1
+    },
+    {
+      "kind": "recode",
+      "no": "8",
+      "match": "客村",
+      "opened": "2003-06-28",
+      "oldNo": "2",
+      "suspended": "2010-09-22",
+      "date": "2010-09-25",
+      "source": 1
+    },
+    {
+      "kind": "recode",
+      "no": "8",
+      "match": "万胜围",
+      "opened": "2005-12-26",
+      "oldNo": "2",
+      "suspended": "2010-09-22",
+      "date": "2010-09-25",
+      "source": 1
+    },
+    {
+      "kind": "rename",
+      "no": "1",
+      "name": "西塱",
+      "old": "西朗",
+      "date": "2018-08-10",
+      "source": 0,
+      "note": "按广州地铁通报日记录，1号线与广佛线的标识自当年9月起分批更新。"
+    },
+    {
+      "kind": "suspend",
+      "no": "3",
+      "name": "机场南",
+      "date": "2026-05-07",
+      "source": 8,
+      "note": "配合白云机场T1航站楼停用，列车不停站通过。"
+    }
+  ]
+}

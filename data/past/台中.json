@@ -1,0 +1,40 @@
+{
+  "city": "台中",
+  "summary": "追溯绿线第一次公开试乘、联结器故障后暂停、重新试乘和通车前整备，保留正式通车日。",
+  "sources": [
+    "https://www.tmrt.com.tw/about/major-events",
+    "https://www.tmrt.com.tw/announcement/draft-news/detail?id=f71292a0-3fdf-4ce5-afdc-b35d8e2db22b",
+    "https://www.tmrt.com.tw/Content/Uploads/PublicClassArticle/9ad3a311-c8e4-4bb8-883a-d36d756eeeae.pdf#page=20"
+  ],
+  "events": [
+    {
+      "kind": "regular",
+      "no": "1",
+      "trial": "2020-11-16",
+      "trialSource": 0,
+      "phase": "全线",
+      "opened": "2021-04-25",
+      "date": "2021-04-25",
+      "source": 0
+    },
+    {
+      "kind": "suspend",
+      "no": "1",
+      "date": "2020-11-22",
+      "until": "2021-03-25",
+      "source": 1,
+      "untilSource": 0,
+      "note": "列车联结器故障，暂停试乘。",
+      "untilNote": "绿线18站重新开放免费试乘。"
+    },
+    {
+      "kind": "suspend",
+      "no": "1",
+      "date": "2021-04-24",
+      "until": "2021-04-25",
+      "source": 2,
+      "untilSource": 0,
+      "note": "试乘结束，全线整备一天。"
+    }
+  ]
+}

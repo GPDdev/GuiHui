@@ -1,0 +1,21 @@
+{
+  "city": "台州",
+  "sources": [
+    "https://www.cncico.com/content/31354",
+    "https://tz.zjol.com.cn/xw18022/sh18033/202212/t20221229_25238372_ext.shtml",
+    "https://tz.zjol.com.cn/tzxw/202409/t20240919_30532886.shtml",
+    "https://m.thepaper.cn/newsDetail_forward_28799023"
+  ],
+  "summary": "收录2024年台风普拉桑期间的停复运。已核对S1线2022年12月28日从台州火车站至城南开通，全线15站。暂未核得已载客车站更名或改线的日期。",
+  "events": [
+    {
+      "kind": "suspend",
+      "no": "S1",
+      "date": "2024-09-19",
+      "until": "2024-09-20",
+      "source": 2,
+      "untilSource": 3,
+      "note": "受台风普拉桑影响，S1线暂停运营。"
+    }
+  ]
+}

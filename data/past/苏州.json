@@ -1,0 +1,43 @@
+{
+  "city": "苏州",
+  "sources": [
+    "https://www.ourjiangsu.com/a/20191008/1570525764232.shtml",
+    "https://news.2500sz.com/doc/2024/10/05/1109870.shtml",
+    "https://www.suzhou.gov.cn/szsrmzf/tpxw/202412/045a900a03f3416e8c2e9fe24ebb1a81.shtml",
+    "https://www.metroman.cn/changelog",
+    "https://www.sungent.com/index.php?article=4113&id=26&m=article",
+    "https://en.wikipedia.org/wiki/Nibang_station"
+  ],
+  "summary": "苏州乐园按新旧站名并用起始日切换。4号线支线2024年10月10日收车后割接，按12月1日7号线正式开通日切换。倪浜增添副站名的时间按地铁通更新月份示意。",
+  "events": [
+    {
+      "kind": "rename",
+      "no": "1",
+      "name": "狮子山",
+      "old": "苏州乐园",
+      "date": "2019-10-08",
+      "source": 0,
+      "note": "更名改造期间新旧站名并用。"
+    },
+    {
+      "kind": "recode",
+      "no": "7",
+      "match": "木里",
+      "oldNo": "4",
+      "oldName": "4号线支线",
+      "date": "2024-12-01",
+      "source": 2,
+      "note": "红庄至木里段原属4号线支线，10月完成割接。"
+    },
+    {
+      "kind": "rename",
+      "no": "3",
+      "name": "倪浜",
+      "old": "倪浜",
+      "date": "2025-03",
+      "source": 3,
+      "new": "倪浜·阳澄数谷",
+      "note": "倪浜增添副站名，日期按地铁通更新月份示意。"
+    }
+  ]
+}

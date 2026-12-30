@@ -1,0 +1,29 @@
+{
+  "city": "南昌",
+  "sources": [
+    "https://m.jxnews.com.cn/ce/system/2024/12/13/020729015.shtml",
+    "https://www.ncmtr.com/topic_detail_4/313.html",
+    "https://jx.sina.com.cn/news/b/2023-02-27/detail-imyiazmf2284731.shtml?from=jx_ydph"
+  ],
+  "summary": "依据运营更名公告复原3号线振兴大道站、2号线大岗站旧名，按复兴大道东、南昌中学站名正式启用日切换。",
+  "events": [
+    {
+      "kind": "rename",
+      "no": "3",
+      "name": "复兴大道东",
+      "old": "振兴大道",
+      "date": "2023-03-01",
+      "source": 2,
+      "newEn": "Fuxing Avenue East"
+    },
+    {
+      "kind": "rename",
+      "no": "2",
+      "name": "南昌中学",
+      "old": "大岗",
+      "date": "2024-12-15",
+      "source": 0,
+      "oldEn": "Dagang"
+    }
+  ]
+}

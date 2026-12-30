@@ -6,7 +6,7 @@ const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const mixPt=(a,b,f)=>({x:lerp(a.x,b.x,f),y:lerp(a.y,b.y,f)});
 const uid=()=>crypto.randomUUID().slice(0,13);
 const colors=['#be2443','#0985c5','#f18b1c','#0ca371','#8242aa','#0ba9b1','#ce589c','#795443'];
-const types=['地铁','轻轨','有轨电车','市域铁路','单轨','磁浮','城际铁路','其他'];
+const types=['地铁','轻轨','有轨电车','市域铁路','单轨','磁浮','城际铁路','铁路','其他'];
 const kinds={station:'车站',bend:'折点',depot:'车辆段',yard:'停车场',label:'注记'};
 const onRoute=p=>['station','bend'].includes(p.kind);
 const stations=l=>l.points.filter(p=>p.kind==='station');

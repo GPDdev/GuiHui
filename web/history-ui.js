@@ -6,6 +6,7 @@ const HistoryUI=(()=>{
   const reset=()=>{compare=compareId=''};
   function lines(){
     const phase=view();
+    if(phase==='after'&&step()?.trial)return [...step().after,step().trial];
     if(phase)return phase==='final'?book.final:step()?.[phase]||book.lines;
     const current=activeEvent();
     if(current?.type==='line'&&mode!=='select'&&book.steps.some(s=>s.event.type==='change')){

@@ -1,0 +1,17 @@
+{
+  "city": "兰州",
+  "sources": [
+    "https://gs.ifeng.com/c/8UvlGq0iXlp"
+  ],
+  "summary": "还原1号线深安大桥南站旧名，按兰州市民政局公告日切换为奥体中心。",
+  "events": [
+    {
+      "kind": "rename",
+      "no": "1",
+      "old": "深安大桥南",
+      "name": "奥体中心",
+      "date": "2023-11-22",
+      "source": 0
+    }
+  ]
+}

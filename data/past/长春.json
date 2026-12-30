@@ -1,0 +1,836 @@
+{
+  "city": "长春",
+  "sources": [
+    "https://zh.wikipedia.org/wiki/%E9%95%BF%E6%98%A5%E8%BD%A8%E9%81%93%E4%BA%A4%E9%80%9A3%E5%8F%B7%E7%BA%BF",
+    "https://zh.wikipedia.org/wiki/%E9%95%BF%E6%98%A5%E8%BD%A8%E9%81%93%E4%BA%A4%E9%80%9A4%E5%8F%B7%E7%BA%BF",
+    "https://jl.cri.cn/2019-05-27/6fa86bc9-44e5-1736-6d00-43a02f63c3bd.html",
+    "https://zh.wikipedia.org/wiki/%E8%BE%BD%E5%AE%81%E8%B7%AF%E7%AB%99",
+    "https://zh.wikipedia.org/wiki/%E9%95%BF%E6%98%A5%E7%AB%99%E7%AB%99",
+    "https://mapcarta.com/W297409395",
+    "https://zh.wikipedia.org/wiki/%E8%8A%99%E8%93%89%E6%A1%A5%E7%AB%99",
+    "https://zh.wikipedia.org/wiki/%E8%A7%A3%E6%94%BE%E6%A1%A5%E7%AB%99",
+    "https://cc.bendibao.com/traffic/202134/51966.shtm",
+    "https://m.tunnelling.cn/news_detail.aspx?Type=NewsDetail.aspx&id=46155",
+    "https://news.cnjiwang.com/jwyc/202305/3722283.html",
+    "https://jl.cri.cn/20190128/cad72690-7692-8fb1-e510-1450e0b62876.html",
+    "https://www.china-emu.cn/UrbanRails/Line/220103/",
+    "https://zh.wikipedia.org/wiki/长春轨道交通",
+    "https://jtyst.jl.gov.cn/ygj/jtyw_5912/202612/t20261221_9767594.html",
+    "https://news.cnjiwang.com/jlxwdt/sn/202612/4111476.html",
+    "https://www.crsc.com.cn/news/tsi_2133_5344_72336.html",
+    "https://www.thepaper.cn/newsDetail_forward_2536297",
+    "https://zh.wikipedia.org/wiki/%E9%95%BF%E6%98%A5%E6%9C%89%E8%BD%A8%E7%94%B5%E8%BD%A6",
+    "https://meta.librarydata.cn/metainfo?metaID=070120020220000591",
+    "https://www.dailyqd.com/2014-08/26/content_115402.htm",
+    "https://bkso.baidu.com/item/%E9%95%BF%E6%98%A5%E5%85%AC%E4%BA%A4G54%E8%B7%AF/60268530?fromModule=lemma_inlink",
+    "https://www.openstreetmap.org/relation/3164763",
+    "https://www.openstreetmap.org/relation/3952529",
+    "https://www.openstreetmap.org/node/3048763534",
+    "https://www.openstreetmap.org/way/123861073",
+    "https://www.openstreetmap.org/node/6520538367",
+    "https://news.cnjiwang.com/jwyc/202105/3374704.html",
+    "https://www.openstreetmap.org/node/5780079728"
+  ],
+  "summary": "还原3、4号线18项更名及3号线旧地面段。旧长春站、芙蓉桥按地标及迁移距离近似。有轨电车选录51至55路，旧线以道路和现代站位示意。52、53路按拆轨节点退出，54路起点年份取线路年表。",
+  "events": [
+    {
+      "kind": "lost",
+      "no": "3",
+      "after": "长春站",
+      "before": "芙蓉桥",
+      "name": "辽宁路",
+      "at": [
+        125.30806,
+        43.90671
+      ],
+      "en": "Liaoning Road",
+      "date": "2021-03-08",
+      "source": 3,
+      "note": "3号线东延入地，原辽宁路地面站停止使用。"
+    },
+    {
+      "kind": "relocate",
+      "no": "3",
+      "name": "长春站",
+      "old": [
+        125.31286,
+        43.90724
+      ],
+      "lineOnly": true,
+      "date": "2021-12-31",
+      "source": 4,
+      "note": "地面站迁入南广场地下。旧站位于春铁大厦与辽宁路之间，以大厦坐标近似。"
+    },
+    {
+      "kind": "relocate",
+      "no": "3",
+      "name": "芙蓉桥",
+      "old": [
+        125.301884,
+        43.90013
+      ],
+      "date": "2021-12-31",
+      "source": 6,
+      "note": "旧站按新站以南约300米估算。新站随东延改入地下，暂缓载客。"
+    },
+    {
+      "kind": "suspend",
+      "no": "3",
+      "date": "2017-11-28",
+      "until": "2023-05-30",
+      "source": 6,
+      "name": "芙蓉桥",
+      "note": "原地面站封闭，改建为地下站后恢复。"
+    },
+    {
+      "kind": "suspend",
+      "no": "3",
+      "date": "2019-06-01",
+      "until": "2020-01-01",
+      "source": 7,
+      "name": "解放桥",
+      "lineOnly": true,
+      "note": "改建换乘厅及扩建站台。"
+    },
+    {
+      "kind": "suspend",
+      "no": "3",
+      "date": "2021-03-08",
+      "until": "2021-12-31",
+      "source": 8,
+      "match": "湖西桥",
+      "opened": "2002-10-30",
+      "untilSource": 9,
+      "note": "东延施工，北端缩至宽平桥。"
+    },
+    {
+      "kind": "suspend",
+      "no": "3",
+      "date": "2021-03-08",
+      "until": "2023-05-12",
+      "source": 8,
+      "name": "西安桥",
+      "untilSource": 10,
+      "note": "东延改造期间暂停，线路恢复后本站继续改造。"
+    },
+    {
+      "kind": "suspend",
+      "no": "3",
+      "date": "2021-04-15",
+      "until": "2021-07-01",
+      "source": 0,
+      "match": "紫杉路",
+      "note": "南延施工，列车暂至净月潭公园。"
+    },
+    {
+      "kind": "suspend",
+      "no": "4",
+      "date": "2022-08-06",
+      "until": "2023-01-15",
+      "source": 1,
+      "match": "宜盛街",
+      "note": "南延施工，职业学院至天工路区间停运。"
+    },
+    {
+      "kind": "rename",
+      "no": "3",
+      "old": "南湖大路",
+      "name": "孟家屯",
+      "date": "2019-05-30",
+      "source": 0,
+      "lineOnly": true
+    },
+    {
+      "kind": "rename",
+      "no": "3",
+      "old": "硅谷大街",
+      "name": "电台街",
+      "date": "2019-05-30",
+      "source": 0,
+      "lineOnly": true
+    },
+    {
+      "kind": "rename",
+      "no": "3",
+      "old": "前进",
+      "name": "前进西",
+      "date": "2019-05-30",
+      "source": 0,
+      "lineOnly": true
+    },
+    {
+      "kind": "rename",
+      "no": "3",
+      "old": "亚泰大街",
+      "name": "亚泰立交桥",
+      "date": "2019-05-30",
+      "source": 0,
+      "lineOnly": true
+    },
+    {
+      "kind": "rename",
+      "no": "3",
+      "old": "临河街",
+      "name": "职业学院",
+      "date": "2019-05-30",
+      "source": 0,
+      "lineOnly": true
+    },
+    {
+      "kind": "rename",
+      "no": "3",
+      "old": "仙台大街",
+      "name": "吉林广电",
+      "date": "2019-05-30",
+      "source": 0,
+      "lineOnly": true
+    },
+    {
+      "kind": "rename",
+      "no": "3",
+      "old": "中医药大学",
+      "name": "金鑫街",
+      "date": "2019-05-30",
+      "source": 0,
+      "lineOnly": true
+    },
+    {
+      "kind": "rename",
+      "no": "3",
+      "old": "东北师大",
+      "name": "博硕路",
+      "date": "2019-05-30",
+      "source": 0,
+      "lineOnly": true
+    },
+    {
+      "kind": "rename",
+      "no": "3",
+      "old": "博学路",
+      "name": "金河街",
+      "date": "2019-05-30",
+      "source": 0,
+      "lineOnly": true
+    },
+    {
+      "kind": "rename",
+      "no": "3",
+      "old": "净月公园",
+      "name": "净月潭公园",
+      "date": "2019-05-30",
+      "source": 0,
+      "lineOnly": true
+    },
+    {
+      "kind": "rename",
+      "no": "3",
+      "old": "福祉路",
+      "name": "宝相街",
+      "date": "2019-05-30",
+      "source": 0,
+      "lineOnly": true
+    },
+    {
+      "kind": "rename",
+      "no": "4",
+      "old": "伪皇宫",
+      "name": "伪满皇宮",
+      "date": "2019-05-30",
+      "source": 1,
+      "lineOnly": true
+    },
+    {
+      "kind": "rename",
+      "no": "4",
+      "old": "自由大路",
+      "name": "海口路",
+      "date": "2019-05-30",
+      "source": 1,
+      "lineOnly": true
+    },
+    {
+      "kind": "rename",
+      "no": "4",
+      "old": "东南湖大路",
+      "name": "威海路",
+      "date": "2019-05-30",
+      "source": 1,
+      "lineOnly": true
+    },
+    {
+      "kind": "rename",
+      "no": "4",
+      "old": "卫星路",
+      "name": "职业学院",
+      "date": "2019-05-30",
+      "source": 1,
+      "lineOnly": true
+    },
+    {
+      "kind": "rename",
+      "no": "4",
+      "old": "南三环",
+      "name": "南环城路",
+      "date": "2019-05-30",
+      "source": 1,
+      "lineOnly": true
+    },
+    {
+      "kind": "rename",
+      "no": "4",
+      "old": "南四环",
+      "name": "宜盛街",
+      "date": "2019-05-30",
+      "source": 1,
+      "lineOnly": true
+    },
+    {
+      "kind": "rename",
+      "no": "4",
+      "old": "车场",
+      "name": "天工路",
+      "date": "2019-05-30",
+      "source": 1,
+      "lineOnly": true
+    },
+    {
+      "kind": "withdrawn",
+      "no": "53",
+      "line": "53路有轨电车",
+      "mode": "有轨电车",
+      "color": "#216b91",
+      "opened": "1948-12",
+      "date": "1992-04-15",
+      "source": 18,
+      "stations": [
+        "长春站",
+        [
+          "",
+          125.3006941,
+          43.8941202
+        ],
+        [
+          "",
+          125.2901427,
+          43.8754439
+        ],
+        "红旗街"
+      ],
+      "demolished": true,
+      "note": "沿白菊路、建设街至红旗街，按道路中心点示意。停运年份有出入，按拆轨日退出。"
+    },
+    {
+      "kind": "withdrawn",
+      "no": "52",
+      "line": "52路有轨电车",
+      "mode": "有轨电车",
+      "color": "#936245",
+      "opened": "1953-07",
+      "date": "1996-05",
+      "source": 18,
+      "stations": [
+        "红旗街",
+        "长影",
+        "湖西路",
+        "长久路",
+        "宽平大路"
+      ],
+      "demolished": true,
+      "note": "旧2线红旗街至宽平大路段，按现有同路段站位近似。"
+    },
+    {
+      "kind": "withdrawn",
+      "no": "52",
+      "line": "52路有轨电车",
+      "mode": "有轨电车",
+      "color": "#936245",
+      "opened": "1954-11",
+      "date": "1996-05",
+      "source": 18,
+      "stations": [
+        "宽平大路",
+        "宽平大桥",
+        "迎春路",
+        "东风大街",
+        [
+          "汽车厂五站",
+          125.2403833,
+          43.855013
+        ]
+      ],
+      "demolished": true,
+      "note": "原2线延至一汽，西端以五站附近位置示意。不同资料对停运年份有出入，按拆轨月退出。"
+    },
+    {
+      "kind": "withdrawn",
+      "no": "51",
+      "line": "51路有轨电车",
+      "mode": "有轨电车",
+      "color": "#94549f",
+      "opened": "1977",
+      "date": "1986-06",
+      "source": 17,
+      "stations": [
+        "人民广场",
+        [
+          "",
+          125.2811332,
+          43.8917735
+        ],
+        [
+          "",
+          125.2901427,
+          43.8754439
+        ],
+        "红旗街"
+      ],
+      "demolished": true,
+      "note": "原1线经建设街至红旗街，采用现代道路和广场位置示意。"
+    },
+    {
+      "kind": "recode",
+      "no": "51",
+      "match": "人民广场",
+      "oldNo": "电1",
+      "oldName": "1路有轨电车",
+      "oldColor": "#94549f",
+      "date": "1983-05",
+      "source": 19
+    },
+    {
+      "kind": "recode",
+      "no": "52",
+      "match": "湖西路",
+      "oldNo": "电2",
+      "oldName": "2路有轨电车",
+      "oldColor": "#936245",
+      "date": "1983-05",
+      "source": 19
+    },
+    {
+      "kind": "recode",
+      "no": "52",
+      "match": "汽车厂五站",
+      "oldNo": "电2",
+      "oldName": "2路有轨电车",
+      "oldColor": "#936245",
+      "date": "1983-05",
+      "source": 19
+    },
+    {
+      "kind": "recode",
+      "no": "53",
+      "match": "长春站",
+      "oldNo": "电3",
+      "oldName": "3路有轨电车",
+      "oldColor": "#216b91",
+      "date": "1983-05",
+      "source": 19
+    },
+    {
+      "kind": "recode",
+      "no": "54",
+      "match": "工农大路",
+      "oldNo": "电4",
+      "oldName": "4路有轨电车",
+      "oldColor": "#9b5127",
+      "date": "1983-05",
+      "source": 19
+    },
+    {
+      "kind": "recode",
+      "no": "54",
+      "match": "西安大路",
+      "oldNo": "电4",
+      "oldName": "4路有轨电车",
+      "oldColor": "#9b5127",
+      "date": "1983-05",
+      "source": 19
+    },
+    {
+      "kind": "suspend",
+      "no": "54",
+      "date": "2000-07",
+      "until": "2002-10",
+      "source": 18,
+      "note": "维修轨道，改造完成后复驶。"
+    },
+    {
+      "kind": "suspend",
+      "no": "54",
+      "date": "2012-08-01",
+      "until": "2012-12-20",
+      "source": 18,
+      "note": "线路改造期间临时改由汽车运营。"
+    },
+    {
+      "kind": "suspend",
+      "no": "54",
+      "date": "2021-05-14",
+      "source": 27,
+      "match": "工农大路",
+      "note": "配合地铁施工，始发终到暂改至长影。"
+    },
+    {
+      "kind": "suspend",
+      "no": "55",
+      "date": "2021-05-14",
+      "source": 27,
+      "match": "工农大路",
+      "note": "配合地铁施工，始发终到暂改至长影。"
+    }
+  ],
+  "overrides": {
+    "1": [
+      {
+        "date": "2017-06-30",
+        "phase": "一期",
+        "source": 13,
+        "from": "北环城路",
+        "to": "红嘴子"
+      },
+      {
+        "date": "2019-01-26",
+        "phase": "增开车站",
+        "names": [
+          "长春站"
+        ],
+        "source": 11
+      },
+      {
+        "date": "2026-12-21",
+        "phase": "南延首通段",
+        "source": 14,
+        "from": "红嘴子",
+        "to": "兴启路（国医中心）"
+      }
+    ],
+    "3": [
+      {
+        "date": "2002-10-30",
+        "phase": "一期北段",
+        "source": 12,
+        "from": "长春站",
+        "to": "宽平桥"
+      },
+      {
+        "date": "2002-10-30",
+        "phase": "一期南段",
+        "source": 12,
+        "from": "宽平桥",
+        "to": "卫光街"
+      },
+      {
+        "date": "2006-12-26",
+        "phase": "二期首通",
+        "source": 12,
+        "from": "卫星广场",
+        "to": "净月潭公园"
+      },
+      {
+        "date": "2006-12-26",
+        "phase": "二期南段",
+        "source": 12,
+        "from": "净月潭公园",
+        "to": "长影世纪城"
+      },
+      {
+        "date": "2007-04-03",
+        "phase": "两期贯通",
+        "source": 12,
+        "from": "卫光街",
+        "to": "卫星广场"
+      },
+      {
+        "date": "2021-12-31",
+        "phase": "东延",
+        "source": 9,
+        "from": "长春站",
+        "to": "伪满皇宮"
+      },
+      {
+        "date": "2026-12-27",
+        "phase": "南延",
+        "source": 15,
+        "from": "长影世纪城",
+        "to": "文远大路"
+      }
+    ],
+    "4": [
+      {
+        "date": "2011-06-30",
+        "phase": "一期高架段北段",
+        "source": 1,
+        "from": "东大桥",
+        "to": "职业学院",
+        "exclude": [
+          "东新路"
+        ]
+      },
+      {
+        "date": "2011-06-30",
+        "phase": "一期高架段南段",
+        "source": 1,
+        "from": "职业学院",
+        "to": "天工路"
+      },
+      {
+        "date": "2012-05-06",
+        "phase": "一期贯通",
+        "source": 13,
+        "from": "长春站北",
+        "to": "东大桥"
+      },
+      {
+        "date": "2023-06-06",
+        "phase": "南延",
+        "source": 16,
+        "from": "天工路",
+        "to": "天新路"
+      },
+      {
+        "date": "2023-12-31",
+        "phase": "增开车站",
+        "source": 13,
+        "names": [
+          "东新路"
+        ]
+      },
+      {
+        "date": "2012-12-17",
+        "phase": "增开车站",
+        "names": [
+          "公平路"
+        ],
+        "source": 1
+      }
+    ],
+    "54": [
+      {
+        "date": "1969",
+        "phase": "4线红旗街段",
+        "source": 18,
+        "from": "工农大路",
+        "to": "长影"
+      },
+      {
+        "date": "1969",
+        "phase": "4线西段",
+        "source": 18,
+        "from": "长影",
+        "to": "西安大路"
+      }
+    ],
+    "55": [
+      {
+        "date": "2014-08-25",
+        "phase": "红旗街段",
+        "source": 20,
+        "from": "工农大路",
+        "to": "长影"
+      },
+      {
+        "date": "2014-08-25",
+        "phase": "首通段",
+        "source": 18,
+        "from": "长影",
+        "to": "站前街"
+      },
+      {
+        "date": "2014-12-16",
+        "phase": "延至长春西站",
+        "source": 18,
+        "from": "站前街",
+        "to": "长春西站"
+      }
+    ]
+  },
+  "additionalLines": [
+    {
+      "no": "54",
+      "name": "54路有轨电车",
+      "color": "#9b5127",
+      "mode": "有轨电车",
+      "stations": [
+        [
+          "工农大路",
+          125.2913419,
+          43.8672
+        ],
+        [
+          "长影",
+          125.2857789,
+          43.8632971
+        ],
+        [
+          "湖西路",
+          125.2835831,
+          43.8617356
+        ],
+        [
+          "长久路",
+          125.2791402,
+          43.8585743
+        ],
+        [
+          "宽平大路",
+          125.2735514,
+          43.8556956
+        ],
+        [
+          "宽平大桥",
+          125.2688335,
+          43.8591751
+        ],
+        [
+          "迎春路",
+          125.2649157,
+          43.8619385
+        ],
+        [
+          "东风大街",
+          125.2612245,
+          43.8656108
+        ],
+        [
+          "创业大街",
+          125.2578285,
+          43.8691794
+        ],
+        [
+          "南阳路",
+          125.2562797,
+          43.8723535
+        ],
+        [
+          "电车公司",
+          125.2561922,
+          43.87807
+        ],
+        [
+          "景阳大路",
+          125.2561114,
+          43.8815075
+        ],
+        [
+          "皓月大路",
+          125.2560222,
+          43.8864949
+        ],
+        [
+          "绿园",
+          125.2559616,
+          43.8910924
+        ],
+        [
+          "农丰市场",
+          125.2558552,
+          43.896044
+        ],
+        [
+          "西安大路",
+          125.2558064,
+          43.8985607
+        ]
+      ]
+    },
+    {
+      "no": "55",
+      "name": "55路有轨电车",
+      "color": "#697b2f",
+      "mode": "有轨电车",
+      "stations": [
+        [
+          "工农大路",
+          125.2913419,
+          43.8672
+        ],
+        [
+          "长影",
+          125.2857789,
+          43.8632971
+        ],
+        [
+          "湖西路",
+          125.2835831,
+          43.8617356
+        ],
+        [
+          "长久路",
+          125.2791402,
+          43.8585743
+        ],
+        [
+          "宽平大路",
+          125.2735514,
+          43.8556956
+        ],
+        [
+          "宽平大桥",
+          125.2688335,
+          43.8591751
+        ],
+        [
+          "迎春路",
+          125.2649157,
+          43.8619385
+        ],
+        [
+          "东风大街",
+          125.2612245,
+          43.8656108
+        ],
+        [
+          "创业大街",
+          125.2578285,
+          43.8691794
+        ],
+        [
+          "和平大街",
+          125.2481364,
+          43.8732577
+        ],
+        [
+          "洛阳街",
+          125.2418633,
+          43.8732628
+        ],
+        [
+          "西环城路",
+          125.2343795,
+          43.8731883
+        ],
+        [
+          "绿地长春上海城",
+          125.2270827,
+          43.8731113
+        ],
+        [
+          "翔天街",
+          125.2210622,
+          43.8730556
+        ],
+        [
+          "腾跃街",
+          125.2133145,
+          43.8737509
+        ],
+        [
+          "市八十七中学南阳校区",
+          125.2067347,
+          43.8745422
+        ],
+        [
+          "站前街",
+          125.2035772,
+          43.8759339
+        ],
+        [
+          "长春西站",
+          125.1959895,
+          43.8754116
+        ]
+      ]
+    }
+  ]
+}

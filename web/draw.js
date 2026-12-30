@@ -110,14 +110,20 @@ function drawNetwork(c,p,entries,cam,w,h,opt={}){
       const n=g.nodes[i];if(n.s>s+.001)break;
       const pt=screen(n);
       if(pt.x< -240||pt.x>w+240||pt.y< -120||pt.y>h+120)continue;
-      let spot=spots.get(n.link);
+      // A line can temporarily use a different platform at an interchange.
+      const key=n.link+'@'+n.x.toFixed(4)+','+n.y.toFixed(4);
+      let spot=spots.get(key);
       if(!spot){
         const a=g.at(n.s-3),b=g.at(n.s+3);
         spot={...pt,n,vertical:Math.abs(a.y-b.y)>Math.abs(a.x-b.x),color:l.color,lines:new Set(),ends:[]};
-        spots.set(n.link,spot);
+        spots.set(key,spot);
       }
       if(l.suspended||n.suspended)continue;
       if(!spot.lines.size){spot.color=l.color;spot.n=n}
+      if(spot.lines.size&&n.name!==spot.n.name){
+        const names=new Set([...spot.n.name.split(' / '),n.name]);
+        spot.n={...spot.n,name:[...names].join(' / '),en:''};
+      }
       spot.lines.add(l.no);
       if((!i||i===g.nodes.length-1)&&!spot.ends.some(v=>v.no===l.no))spot.ends.push(l);
       if(show===l.id)spot.active=true;

@@ -1,0 +1,18 @@
+{
+  "city": "青岛",
+  "sources": [
+    "https://zh.wikipedia.org/wiki/%E8%BE%9B%E5%B1%AF%E7%AB%99",
+    "https://www.qingdao.gov.cn/ywdt/zwzl/ggqsydwgk/ggjt_208051/qddtyyyxgs/yyfw/202403/t20240321_7922970.shtml"
+  ],
+  "summary": "还原辛屯原站名，按6号线开通的换乘节点切换。线路仍以原库的11、13号编号对应蓝谷快线和西海岸快线。",
+  "events": [
+    {
+      "kind": "rename",
+      "no": "13",
+      "old": "辛屯（灵山湾）",
+      "name": "辛屯",
+      "date": "2024-04-26",
+      "source": 0
+    }
+  ]
+}

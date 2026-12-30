@@ -1,0 +1,17 @@
+{
+  "city": "沈阳",
+  "sources": [
+    "https://mzj.shenyang.gov.cn/xxgk/zwgkzdgz/fdzdgknr/qhdmzl/dmgl/202412/t20241226_4785121.html"
+  ],
+  "summary": "按沈阳市民政局公告还原2号线市府广场站原名，未将开通前的工程名记作运营更名。",
+  "events": [
+    {
+      "kind": "rename",
+      "no": "2",
+      "old": "市府广场",
+      "name": "人民广场",
+      "date": "2024-12-26",
+      "source": 0
+    }
+  ]
+}

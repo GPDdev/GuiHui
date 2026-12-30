@@ -3,14 +3,18 @@
 const ChangeForm=(()=>{
   const scopes={station:'单座车站',range:'指定区间',segment:'整个开通段',line:'整条线路'};
   const choices={
-    rename:['station'],relocate:['station'],reroute:['range'],split:['range','segment'],merge:['line'],
+    rename:['station'],relocate:['station'],reroute:['range'],trial:['segment'],regular:['line','segment'],recode:['segment','line'],retire:['station','range','segment','line'],split:['range','segment'],merge:['line'],
     suspend:['station','range','segment','line'],resume:['station','range','segment','line'],
     demolish:['station','range','segment','line']
   };
   const hints={
-    rename:'换乘各线共用站名。改名日前的画面仍显示原名。',
-    relocate:'在地图上点选新站址，或输入坐标。换乘各线随车站一起移动。',
+    rename:'默认换乘各线共用站名。改名日前的画面仍显示原名。',
+    relocate:'在地图上点选新站址，或输入坐标。默认换乘各线随车站一起移动。',
     reroute:'选择保留的两端，沿新走向依次点选。原区间内的车站和折点将被替换。留空时两端直连。',
+    trial:'仅在这一幕展示开通前的公众试乘区间，不累计运营里程。请先填写早于开通的日期。',
+    regular:'试乘结束，进入正式运营阶段，线路和站位保持不变。',
+    recode:'调整开通段或整条线路的线号、名称和配色。可以使用已有线号。',
+    retire:'该站或线路从运营图中退出，实际拆除时间可能不同。',
     split:'选中的区间将使用新的线号、名称和颜色，原有站位不变。',
     merge:'来源线路的各段并入保留线路，沿用后者的线号、名称和颜色。',
     suspend:'选择停运范围。需要复运时，在后续日期添加“恢复运营”。',
@@ -35,7 +39,7 @@ const ChangeForm=(()=>{
       draft.target=active?.type==='line'?active.id:active?.target||'';
       draft.link=activePoint()?.link||active?.link||'';
       if(restore){
-        draft.kind='resume';
+        draft.kind='resume';draft.lineOnly=!!active.lineOnly;
         draft.scope=active.scope==='range'?'segment':active.scope;
       }
     }
@@ -91,7 +95,7 @@ const ChangeForm=(()=>{
       const opts=list(available);
       if(needPick)opts.unshift(['','请重新选择日期或目标线路']);
       html+=field('target',kind==='merge'?'来源线路':multi()?'目标线路':'目标开通段',draft.target,{choices:opts});
-      if(!available.length)html+=help('这一天还没有符合条件的线路。请调整日期、范围或先完成建线。');
+      if(!available.length)html+=help(kind==='trial'?'请选择线路开通之前的日期。':'这一天还没有符合条件的线路。请调整日期、范围或先完成建线。');
       if(target)html+=details();
       if(stale)html+=help('原来的目标在此时已不存在，请重新选择目标或调整日期。');
       fields.innerHTML=html;
@@ -151,11 +155,14 @@ const ChangeForm=(()=>{
         }
         html+=two(field('from','起点站',draft.from,{choices:start}),field('to','终点站',draft.to,{choices:end}));
       }
+      if(scope==='station'){
+        html+='<label class="check"><input id="localOnly" type="checkbox" '+(draft.lineOnly?'checked':'')+'>仅影响本线，保留其他换乘线原状</label>';
+      }
       if(kind==='rename'){
         const old=ns.find(n=>n.link===draft.link);
         html+=two(field('name','新站名',draft.name,{hint:old?.name||'新站名',limit:65}),field('en','新英文名',draft.en,{hint:old?.en||'可留空',limit:120}));
       }
-      if(kind==='split'){
+      if(kind==='split'||kind==='recode'){
         html+=`<div class="changeSplit">${field('no','新线号',draft.no,{hint:'如 8',limit:5})}${field('name','新线路名',draft.name,{hint:'如 8 号线',limit:36})}${field('color','线路色',draft.color,{kind:'color'})}</div>`;
       }
       if(kind==='merge'){
@@ -179,6 +186,7 @@ const ChangeForm=(()=>{
       clearError();
     };
     form.onchange=e=>{
+      if(e.target.id==='localOnly'){draft.lineOnly=e.target.checked;return}
       const k=e.target.dataset.key,val=readValue(e.target);
       if(k==='kind'){
         const prev=draft.kind;

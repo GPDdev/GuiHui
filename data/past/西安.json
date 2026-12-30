@@ -1,0 +1,90 @@
+{
+  "city": "西安",
+  "sources": [
+    "https://www.xixianxinqu.gov.cn/zmhd/hygq/hbjt/60db41d5f8fd1c0bdc365b61.html",
+    "https://news.hsw.cn/system/2022/0920/1523648.shtml",
+    "https://wiki.openstreetmap.org/wiki/Zh-hans%3AXian_Metro",
+    "https://qidian.sxtvs.com/timing/share/content/10625490"
+  ],
+  "summary": "还原机场城际与14号线贯通及西安北站不同线路的旧称。更名按公告时间记录，部分标识随后分批换装。",
+  "events": [
+    {
+      "kind": "recode",
+      "no": "14",
+      "match": "秦汉新城",
+      "oldNo": "机场城际",
+      "oldName": "机场城际线",
+      "oldColor": "#00c1d5",
+      "date": "2021-06-29",
+      "source": 0,
+      "note": "机场城际与东段贯通，统一为14号线。"
+    },
+    {
+      "kind": "rename",
+      "no": "2",
+      "old": "北客站",
+      "name": "西安北站",
+      "date": "2022-09-20",
+      "source": 1,
+      "lineOnly": true
+    },
+    {
+      "kind": "rename",
+      "no": "4",
+      "old": "北客站（北广场）",
+      "name": "西安北站",
+      "date": "2022-09-20",
+      "source": 1,
+      "lineOnly": true
+    },
+    {
+      "kind": "rename",
+      "no": "14",
+      "old": "北客站（北广场）",
+      "name": "西安北站",
+      "date": "2022-09-20",
+      "source": 1,
+      "lineOnly": true
+    },
+    {
+      "kind": "rename",
+      "no": "2",
+      "old": "运动公园",
+      "name": "凤城十路",
+      "date": "2023-06-26",
+      "source": 2
+    },
+    {
+      "kind": "rename",
+      "no": "2",
+      "old": "会展中心",
+      "name": "电视塔",
+      "date": "2023-06-26",
+      "source": 2
+    },
+    {
+      "kind": "rename",
+      "no": "2",
+      "old": "纬一街",
+      "name": "八里村",
+      "date": "2025-07-24",
+      "source": 3
+    },
+    {
+      "kind": "rename",
+      "no": "2",
+      "old": "市图书馆",
+      "name": "青少年中心",
+      "date": "2025-07-24",
+      "source": 3
+    },
+    {
+      "kind": "rename",
+      "no": "4",
+      "old": "元朔路",
+      "name": "元鼎路",
+      "date": "2025-07-24",
+      "source": 3
+    }
+  ]
+}

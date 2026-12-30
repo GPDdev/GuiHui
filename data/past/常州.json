@@ -1,0 +1,21 @@
+{
+  "city": "常州",
+  "sources": [
+    "https://fzg.changzhou.gov.cn/html/fzg/2021/MDNFODQP_1105/34072.html",
+    "https://zg.changzhou.gov.cn/content/suitable/show?catid=2206&id=48335",
+    "https://jsnews.jschina.com.cn/cz/a/202106/t20210624_2805199.shtml",
+    "https://www.ourjiangsu.com/a/20190118/1547805577674.shtml",
+    "https://www.ourjiangsu.com/a/20190909/1567985943790.shtml"
+  ],
+  "summary": "1号线于9月6日至8日举行万人试乘活动。核对1号线29站与2号线15站，武进沿江城际等站在开通前已定名。暂未核得载客后更名或改线的确切日期。",
+  "events": [
+    {
+      "kind": "trial",
+      "no": "1",
+      "date": "2019-09-06",
+      "opened": "2019-09-21",
+      "note": "1号线于9月6日至8日举行万人试乘活动。",
+      "source": 4
+    }
+  ]
+}

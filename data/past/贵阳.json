@@ -1,0 +1,129 @@
+{
+  "city": "贵阳",
+  "sources": [
+    "https://www.thepaper.cn/newsDetail_forward_5375380",
+    "https://www.thepaper.cn/newsDetail_forward_12440890",
+    "https://gz.people.com.cn/n2/2023/1216/c222152-40680837.html",
+    "https://movement.gzstv.com/news/detail/JD9p7/",
+    "https://gz.people.com.cn/n2/2022/0928/c396183-40143673.html",
+    "https://www.gzstv.com/a/3e48b82a92f243aa8b4e937a4f71ead8",
+    "https://www.thepaper.cn/newsDetail_forward_20045802",
+    "https://www.sohu.com/a/588939779_398039",
+    "https://en.wikipedia.org/w/index.php?title=Urban_rail_transit_in_China&oldid=1393717015"
+  ],
+  "summary": "还原2022年9月贵阳地铁1号线南端四站停运和分区运营的主要节点，按9月8日、21日、28日、30日公告切换。未逐日复现2号线过站调整。核对1号线窦官站在2019年12月28日启用，以及2号线和3号线开通资料。沿用分期记录，暂未核得有明确日期的站名或线位变更。",
+  "events": [
+    {
+      "kind": "suspend",
+      "no": "1",
+      "match": "珠江路",
+      "opened": "2018-12-01",
+      "date": "2022-09-02",
+      "until": "2022-09-28",
+      "source": 3,
+      "untilSource": 4,
+      "note": "珠江路至小孟工业园四站暂停运营。"
+    },
+    {
+      "kind": "suspend",
+      "no": "1",
+      "match": "窦官",
+      "opened": "2019-12-28",
+      "date": "2022-09-08",
+      "until": "2022-09-21",
+      "source": 5,
+      "untilSource": 6,
+      "note": "北端延伸段暂停服务。"
+    },
+    {
+      "kind": "suspend",
+      "no": "1",
+      "match": "林城西路",
+      "opened": "2017-12-28",
+      "date": "2022-09-08",
+      "until": "2022-09-21",
+      "source": 5,
+      "untilSource": 6,
+      "note": "窦官至白鹭湖区间暂停服务。"
+    },
+    {
+      "kind": "suspend",
+      "no": "1",
+      "match": "贵阳北站",
+      "opened": "2017-12-28",
+      "date": "2022-09-08",
+      "until": "2022-09-28",
+      "source": 5,
+      "untilSource": 4,
+      "note": "贵阳北站暂停运营。"
+    },
+    {
+      "kind": "suspend",
+      "no": "1",
+      "match": "贵阳北站",
+      "opened": "2018-12-01",
+      "date": "2022-09-08",
+      "until": "2022-09-30",
+      "source": 5,
+      "untilSource": 7,
+      "note": "1号线中段只在雅关至望城坡之间运营。"
+    },
+    {
+      "kind": "suspend",
+      "no": "1",
+      "match": "河滨公园",
+      "opened": "2018-12-01",
+      "date": "2022-09-21",
+      "until": "2022-09-28",
+      "source": 6,
+      "untilSource": 4,
+      "note": "运营范围调整，北段恢复运营。"
+    }
+  ],
+  "overrides": {
+    "1": [
+      {
+        "from": "下麦西",
+        "to": "白鹭湖",
+        "date": "2017-12-28",
+        "phase": "首通段",
+        "source": 8
+      },
+      {
+        "from": "白鹭湖",
+        "to": "贵阳北站",
+        "date": "2017-12-28",
+        "phase": "首通段",
+        "source": 8
+      },
+      {
+        "from": "贵阳北站",
+        "to": "雅关",
+        "date": "2018-12-01",
+        "phase": "南段",
+        "source": 8
+      },
+      {
+        "from": "雅关",
+        "to": "望城坡",
+        "date": "2018-12-01",
+        "phase": "南段",
+        "source": 8
+      },
+      {
+        "from": "望城坡",
+        "to": "小孟工业园",
+        "date": "2018-12-01",
+        "phase": "南段",
+        "source": 8
+      },
+      {
+        "from": "窦官",
+        "to": "下麦西",
+        "date": "2019-12-28",
+        "phase": "延伸段",
+        "source": 0
+      }
+    ]
+  }
+}

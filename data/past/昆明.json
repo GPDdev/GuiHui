@@ -1,0 +1,55 @@
+{
+  "city": "昆明",
+  "sources": [
+    "https://www.yndaily.com/html/2016/yaowenyunnan_0229/102258.html",
+    "https://www.sohu.com/a/168010808_124709",
+    "https://www.yndaily.com/html/2020/shehui_0924/117568.html",
+    "https://zh.wikipedia.org/wiki/%E5%A4%A7%E6%9D%BF%E6%A1%A5%E7%AB%99",
+    "https://zh.wikipedia.org/wiki/%E6%9C%BA%E5%9C%BA%E5%89%8D%E7%AB%99"
+  ],
+  "summary": "6号线一期最初仅两端办客。为接入3号线停运改造，恢复时大板桥和机场前两站一并启用。",
+  "overrides": {
+    "6": [
+      {
+        "date": "2012-06-28",
+        "phase": "一期观光试运行",
+        "from": "东部汽车站",
+        "to": "机场中心",
+        "exclude": [
+          "大板桥",
+          "机场前"
+        ],
+        "source": 0
+      },
+      {
+        "date": "2017-08-29",
+        "phase": "中间站启用",
+        "names": [
+          "大板桥",
+          "机场前"
+        ],
+        "source": 1
+      },
+      {
+        "date": "2020-09-23",
+        "phase": "二期",
+        "from": "塘子巷",
+        "to": "东部汽车站",
+        "source": 2
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "suspend",
+      "no": "6",
+      "match": "机场中心",
+      "opened": "2012-06-28",
+      "date": "2016-03-05",
+      "until": "2017-08-29",
+      "source": 0,
+      "untilSource": 1,
+      "note": "配合东部汽车站施工及3号线接入，机场线暂停载客。"
+    }
+  ]
+}

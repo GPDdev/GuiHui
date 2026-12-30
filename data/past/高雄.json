@@ -1,0 +1,77 @@
+{
+  "city": "高雄",
+  "summary": "按捷运公司公布的新站启用日迁移高雄车站，临时站用原站区约位示意。五站采用2024年4月25日公告改名口径，轻轨哈玛星保留原名。",
+  "sources": [
+    "https://www.krtc.com.tw/Information/news_more?id=5420fbb8f3fc440980b17d8a098627de",
+    "https://www.cna.com.tw/news/aloc/202404150308.aspx",
+    "https://zh.wikipedia.org/wiki/岡山高醫站",
+    "https://zh.wikipedia.org/wiki/楠梓科技園區站",
+    "https://zh.wikipedia.org/wiki/前金站",
+    "https://zh.wikipedia.org/wiki/哈瑪星站",
+    "https://zh.wikipedia.org/wiki/苓雅運動園區站"
+  ],
+  "events": [
+    {
+      "kind": "relocate",
+      "no": "R",
+      "name": "高雄車站",
+      "old": [
+        120.30255,
+        22.6383
+      ],
+      "date": "2018-09-05",
+      "source": 0,
+      "note": "红线由临时站改停永久站，旧址按站区示意。"
+    },
+    {
+      "kind": "rename",
+      "no": "R",
+      "old": "南岡山",
+      "name": "岡山高醫",
+      "oldEn": "Gangshan South",
+      "date": "2024-04-25",
+      "lineOnly": true,
+      "source": 2
+    },
+    {
+      "kind": "rename",
+      "no": "R",
+      "old": "楠梓加工區",
+      "name": "楠梓科技園區",
+      "oldEn": "Nanzih Export Processing Zone",
+      "date": "2024-04-25",
+      "lineOnly": true,
+      "source": 3
+    },
+    {
+      "kind": "rename",
+      "no": "O",
+      "old": "市議會",
+      "name": "前金",
+      "oldEn": "City Council",
+      "date": "2024-04-25",
+      "lineOnly": true,
+      "source": 4
+    },
+    {
+      "kind": "rename",
+      "no": "O",
+      "old": "西子灣",
+      "name": "哈瑪星",
+      "oldEn": "Sizihwan",
+      "date": "2024-04-25",
+      "lineOnly": true,
+      "source": 5
+    },
+    {
+      "kind": "rename",
+      "no": "O",
+      "old": "技擊館",
+      "name": "苓雅運動園區",
+      "oldEn": "Martial Arts Stadium",
+      "date": "2024-04-25",
+      "lineOnly": true,
+      "source": 6
+    }
+  ]
+}

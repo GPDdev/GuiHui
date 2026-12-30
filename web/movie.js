@@ -42,7 +42,7 @@ function changeCam(scene,p){
 }
 function changeRibbon(c,scene,t,cam){
   const {event:e,subject,markers,error}=scene;
-  const tone=error?'#b02e28':e.kind==='resume'?'#007661':['suspend','demolish'].includes(e.kind)?'#914829':'#6740a0';
+  const tone=error?'#b02e28':e.kind==='resume'?'#007661':['suspend','demolish','retire'].includes(e.kind)?'#914829':'#6740a0';
   const label=Chronicle.types[e.kind],message=error||subject;
   c.save();c.font='700 22px '+fontStack;
   const width=clamp(Math.max(c.measureText(message).width,c.measureText(e.note).width*.78)+168,328,940);
@@ -108,8 +108,8 @@ function wedge(c,y,w,h,cut){
 function statusPanel(c,entries,date,explain){
   let km=0,roll=1;
   const groups=new Map(),seen=new Set();
-  for(const {g,s} of entries){
-    if(g.line.suspended)continue;
+  for(const {g,s,trial} of entries){
+    if(trial||g.line.suspended)continue;
     const dl=g.km*s/(g.length||1);km+=dl;
     const l=g.line;
     if(!groups.has(l.no))groups.set(l.no,{l,km:0});
@@ -217,6 +217,7 @@ function frame(c,b,time){
   const change=type==='change';
   const entries=(change?scene.after:scene.before).map(g=>({g,s:g.length}));
   if(current)entries.push({g,s});
+  if(scene.trial)entries.push({g:scene.trial,s:scene.trial.length,trial:true});
   const end=type==='outro',title=type==='title',plan=type==='plan';
   drawBase(c,p,cam,1280,720,end?1-smooth((t-.27)/.54):title?.8:1);
   c.save();
@@ -258,7 +259,7 @@ function frame(c,b,time){
     textAt(c,p.author,1254,p.network?611:isCity(p)?677:694,16,700,'#343b40','right',4,405);c.restore();
   }
   if(end&&p.network){
-    textAt(c,'开通资料  Wikipedia contributors 及公开资料  CC BY-SA 4.0    github.com/GPDdev/GuiHui',1260,634,12,500,'#344552','right',3,590);
+    textAt(c,'历史资料  Wikipedia contributors 及公开资料  CC BY-SA 4.0    github.com/GPDdev/GuiHui',1260,634,12,500,'#344552','right',3,590);
   }
   if(isCity(p)||p.network){
     const info=end?'OpenFreeMap  © OpenMapTiles  © OpenStreetMap contributors    openstreetmap.org/copyright':'OpenFreeMap  © OpenMapTiles  © OpenStreetMap contributors';

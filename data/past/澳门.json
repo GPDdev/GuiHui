@@ -1,0 +1,29 @@
+{
+  "city": "澳门",
+  "summary": "按氹仔线全线更换电缆的停复运日期回放。莲花口岸站更名后，横琴线以新站名接入。",
+  "sources": [
+    "https://www.mlm.com.mo/tc/news_detail/article/kurwk3wp.html",
+    "https://www.mlm.com.mo/tc/news_detail/article/l1ahho4h.html",
+    "https://www.mlm.com.mo/sc/news_detail/article/lkwfknu8.html"
+  ],
+  "events": [
+    {
+      "kind": "suspend",
+      "no": "氹仔",
+      "date": "2021-10-20",
+      "until": "2022-04-03",
+      "source": 0,
+      "untilSource": 1,
+      "note": "全线暂停服务，更换高压电缆。"
+    },
+    {
+      "kind": "rename",
+      "no": "氹仔",
+      "name": "蓮花",
+      "old": "蓮花口岸",
+      "oldEn": "Lotus Checkpoint",
+      "date": "2023-08-11",
+      "source": 2
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "city": "福州",
+  "sources": [
+    "https://www.fuzhou.gov.cn/zwgk/gzdt/rcyw/202512/t20251210_5255455.htm",
+    "https://m.fznews.com.cn/fzxw/20220428/0048502H3w.shtml",
+    "https://jtyst.fujian.gov.cn/zwgk/jtyw/mtsy/202209/t20220901_5985680.htm",
+    "https://k.sina.cn/article_1075661612_401d4b2c00100gxdd.html",
+    "https://gzw.fuzhou.gov.cn/zwgk/gqfc/202308/t20230817_4658198.htm"
+  ],
+  "summary": "还原4号线首通段正式开通前的三天公众试乘。核对4号线后通段、5号线首通段及6号线首通时暂缓载客的莲花、壶井两站。2号线开通前的名称调整未列为在营改名。",
+  "events": [
+    {
+      "kind": "trial",
+      "no": "4",
+      "date": "2023-08-23",
+      "opened": "2023-08-27",
+      "source": 4,
+      "note": "4号线首通段于8月23日至25日向公众开放免费试乘。"
+    }
+  ]
+}

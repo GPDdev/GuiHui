@@ -1,0 +1,585 @@
+{
+  "city": "天津",
+  "sources": [
+    "https://news.enorth.com.cn/system/2009/09/18/004205962.shtml",
+    "https://www.thepaper.cn/newsDetail_forward_6860039",
+    "https://zh.wikipedia.org/wiki/%E6%96%B0%E5%8D%8E%E8%B7%AF%E7%AB%99",
+    "https://tjmetro.epis2048.net/tjmetro-events/simple.html",
+    "https://static.sse.com.cn/disclosure/bond/announcement/corporate/c/2021-11-09/4337939121829829797510779.pdf#page=80",
+    "https://news.enorth.com.cn/system/2013/08/27/011259844.shtml",
+    "https://zh.wikipedia.org/wiki/%E5%BB%BA%E5%9B%BD%E9%81%93%E6%84%8F%E9%A3%8E%E5%8C%BA%E7%AB%99",
+    "https://www.cnr.cn/tj/tjyw/20211221/t20211221_525693452.shtml",
+    "https://tj.people.com.cn/n2/2026/1128/c375366-41763890.html",
+    "https://news.enorth.com.cn/system/2016/12/29/031450704.shtml",
+    "https://zh.wikipedia.org/wiki/Special:PermanentLink/95823803",
+    "https://news.enorth.com.cn/system/2007/05/10/001653820.shtml",
+    "https://umt1998.tongji.edu.cn/article/doi/10.16037/j.1007-869x.20253146",
+    "https://epaper.tianjinwe.com/tjrb/h5/html5/2025-11/11/content_143090_2809151.htm",
+    "https://www.teda.gov.cn/contents/21/108139.html",
+    "https://zh.wikipedia.org/wiki/%E5%A4%A9%E6%B4%A5%E5%BC%80%E5%8F%91%E5%8C%BA%E5%AF%BC%E8%BD%A8%E7%94%B5%E8%BD%A61%E5%8F%B7%E7%BA%BF",
+    "https://zhrail.huijiwiki.com/wiki/%E8%BD%A8%E9%81%93%E4%BA%A4%E9%80%9A%E7%BC%96%E5%B9%B4%E5%8F%B2/%E5%A4%A9%E6%B4%A5%E5%B8%82",
+    "https://download.geofabrik.de/asia/china/tianjin/tianjin-250101.osm.pbf",
+    "https://www.openstreetmap.org/relation/8548847/history"
+  ],
+  "summary": "从新华路至西南角维护性载客试通车起算。补录新华路旧站、既有线改造、双林重建、2号线分段运营、9号线分批复运与6号线二期贯通。旧线位按站序近似。泰达导轨电车14站及走向据2025年1月OpenStreetMap历史数据示意。2011年学院区南撤站改设联合研究院，旧站暂借新站位置。2021年缩短运营，2023年停运，2025年秋拆除。",
+  "events": [
+    {
+      "kind": "withdrawn",
+      "no": "1",
+      "line": "1号线",
+      "color": "#bd0016",
+      "mode": "地铁",
+      "opened": "1980-01",
+      "date": "2001-10-10",
+      "stations": [
+        "营口道",
+        [
+          "新华路",
+          117.2027,
+          39.11573
+        ]
+      ],
+      "source": 2,
+      "note": "据载客试通车记录恢复新华路旧终点。10月9日晚末班车后关闭，区间按站位示意，不表示隧道拆除。",
+      "openingSource": 0,
+      "phase": "维护性载客试通车"
+    },
+    {
+      "kind": "suspend",
+      "no": "1",
+      "date": "2001-10-10",
+      "until": "2006-06-12",
+      "source": 1,
+      "untilSource": 3,
+      "note": "既有线末班车后停运改造，重开时不再停靠新华路。"
+    },
+    {
+      "kind": "suspend",
+      "no": "1",
+      "date": "2016-12-28",
+      "until": "2018-12-03",
+      "source": 3,
+      "match": "双林",
+      "opened": "2006-06-12",
+      "note": "双林原地面站拆除，东延时改为地下站。"
+    },
+    {
+      "kind": "suspend",
+      "no": "1",
+      "date": "2018-02-10",
+      "until": "2018-05-25",
+      "source": 3,
+      "name": "下瓦房",
+      "note": "车站封闭改造。"
+    },
+    {
+      "kind": "rename",
+      "no": "1",
+      "old": "果酒厂",
+      "name": "佳园里",
+      "date": "2018-07-31",
+      "source": 3
+    },
+    {
+      "kind": "rename",
+      "no": "1",
+      "old": "西横堤",
+      "name": "瑞景新苑",
+      "date": "2018-07-31",
+      "source": 3
+    },
+    {
+      "kind": "rename",
+      "no": "2",
+      "old": "建国道",
+      "name": "建国道意风区",
+      "date": "2024-09-28",
+      "source": 6
+    },
+    {
+      "kind": "suspend",
+      "no": "3",
+      "date": "2017-06-19",
+      "until": "2017-08-16",
+      "source": 3,
+      "name": "营口道",
+      "lineOnly": true,
+      "note": "3号线站台因楼扶梯改造暂停服务。"
+    },
+    {
+      "kind": "rename",
+      "no": "6",
+      "old": "黑牛城道",
+      "name": "医大二院",
+      "date": "2021-12-22",
+      "source": 7
+    },
+    {
+      "kind": "recode",
+      "no": "8",
+      "match": "咸水沽西",
+      "oldNo": "6二期",
+      "oldName": "6号线二期",
+      "oldColor": "#602e7c",
+      "date": "2026-11-28",
+      "source": 8,
+      "note": "渌水道至咸水沽西原独立运营，在渌水道与8号线贯通。"
+    },
+    {
+      "kind": "suspend",
+      "no": "9",
+      "date": "2015-08-13",
+      "until": "2015-12-16",
+      "source": 4,
+      "note": "天津港爆炸事故后停运，先恢复天津站至钢管公司。"
+    },
+    {
+      "kind": "suspend",
+      "no": "9",
+      "date": "2015-12-16",
+      "until": "2016-06-26",
+      "source": 4,
+      "match": "塘沽",
+      "opened": "2004-03-28",
+      "note": "钢管公司至市民广场区间继续停运。"
+    },
+    {
+      "kind": "suspend",
+      "no": "9",
+      "date": "2015-12-16",
+      "until": "2016-12-31",
+      "source": 4,
+      "match": "东海路",
+      "opened": "2004-03-28",
+      "untilSource": 9,
+      "note": "市民广场至东海路区间继续停运。"
+    },
+    {
+      "kind": "withdrawn",
+      "no": "泰达1",
+      "line": "泰达导轨电车1号线",
+      "mode": "有轨电车",
+      "color": "#8FC31F",
+      "opened": "2007-05-10",
+      "openingSource": 11,
+      "suspended": "2023-06-01",
+      "suspensionSource": 12,
+      "date": "2025-11",
+      "demolished": true,
+      "source": 13,
+      "note": "2023年6月全线停运，2025年秋拆除轨道，按11月施工报道记月。",
+      "stations": [
+        "泰达",
+        [
+          "",
+          117.672328,
+          39.024695
+        ],
+        [
+          "",
+          117.67223,
+          39.024768
+        ],
+        [
+          "",
+          117.672163,
+          39.02501
+        ],
+        [
+          "",
+          117.672237,
+          39.025337
+        ],
+        [
+          "第一大街",
+          117.67343,
+          39.028835,
+          "First Avenue"
+        ],
+        [
+          "第二大街",
+          117.674751,
+          39.032436,
+          "Second Avenue"
+        ],
+        [
+          "第三大街",
+          117.676346,
+          39.037013,
+          "Third Avenue"
+        ],
+        [
+          "第四大街",
+          117.679165,
+          39.04497,
+          "Fourth Avenue"
+        ],
+        [
+          "第五大街",
+          117.680659,
+          39.049205,
+          "Fifth Avenue"
+        ],
+        [
+          "第六大街",
+          117.682093,
+          39.053425,
+          "Sixth Avenue"
+        ],
+        [
+          "第七大街",
+          117.683263,
+          39.056763,
+          "Seventh Avenue"
+        ],
+        [
+          "第九大街",
+          117.686361,
+          39.064117,
+          "Ninth Avenue"
+        ]
+      ]
+    },
+    {
+      "kind": "withdrawn",
+      "no": "泰达1",
+      "line": "泰达导轨电车1号线",
+      "mode": "有轨电车",
+      "color": "#8FC31F",
+      "opened": "2007-05-10",
+      "openingSource": 11,
+      "suspended": "2023-06-01",
+      "suspensionSource": 12,
+      "date": "2025-11",
+      "demolished": true,
+      "source": 13,
+      "note": "2023年6月全线停运，2025年秋拆除轨道，按11月施工报道记月。",
+      "stations": [
+        "第九大街",
+        [
+          "第十大街",
+          117.688384,
+          39.068835,
+          "Tenth Avenue"
+        ],
+        [
+          "第十一大街",
+          117.690224,
+          39.073105,
+          "Eleventh Avenue"
+        ],
+        [
+          "",
+          117.690317,
+          39.073238
+        ],
+        [
+          "",
+          117.692038,
+          39.077105
+        ],
+        [
+          "",
+          117.692433,
+          39.077318
+        ],
+        [
+          "",
+          117.693917,
+          39.077587
+        ],
+        [
+          "",
+          117.694631,
+          39.077848
+        ],
+        [
+          "",
+          117.695509,
+          39.078317
+        ],
+        [
+          "",
+          117.696182,
+          39.078965
+        ],
+        [
+          "",
+          117.69648,
+          39.079597
+        ],
+        [
+          "联合研究院",
+          117.696512,
+          39.080113,
+          "Joint Academy"
+        ],
+        [
+          "",
+          117.696528,
+          39.080655
+        ],
+        [
+          "",
+          117.696164,
+          39.081647
+        ],
+        [
+          "",
+          117.69566,
+          39.082504
+        ],
+        [
+          "",
+          117.695624,
+          39.082819
+        ],
+        [
+          "",
+          117.69575,
+          39.083288
+        ],
+        [
+          "",
+          117.695864,
+          39.083501
+        ],
+        [
+          "学院区",
+          117.695993,
+          39.08377,
+          "College District"
+        ],
+        [
+          "学院区北",
+          117.698354,
+          39.087572,
+          "North of College District"
+        ]
+      ]
+    },
+    {
+      "kind": "rename",
+      "no": "泰达1",
+      "name": "联合研究院",
+      "old": "学院区南",
+      "oldEn": "South of College District",
+      "date": "2011-08-25",
+      "source": 16,
+      "note": "学院区南撤站，联合研究院启用。旧站址尚待考证，借新站位置显示旧名。"
+    },
+    {
+      "kind": "suspend",
+      "no": "泰达1",
+      "match": "第一大街",
+      "opened": "2007-05-10",
+      "date": "2021-03-30",
+      "until": "2021-11",
+      "source": 15,
+      "note": "洞庭路地道施工期间仅运行第九大街至学院区北。"
+    }
+  ],
+  "overrides": {
+    "1": [
+      {
+        "date": "1980-01",
+        "phase": "维护性载客试通车",
+        "source": 0,
+        "from": "西南角",
+        "to": "营口道"
+      },
+      {
+        "date": "1984-12-28",
+        "phase": "延至西站",
+        "source": 1,
+        "from": "西站",
+        "to": "西南角"
+      },
+      {
+        "date": "2006-06-12",
+        "phase": "西北段延伸",
+        "source": 3,
+        "from": "刘园",
+        "to": "西站"
+      },
+      {
+        "date": "2006-06-12",
+        "phase": "东南段延伸",
+        "source": 3,
+        "from": "营口道",
+        "to": "财经大学"
+      },
+      {
+        "date": "2006-06-12",
+        "phase": "双林段",
+        "source": 3,
+        "from": "财经大学",
+        "to": "双林"
+      },
+      {
+        "date": "2018-12-03",
+        "phase": "增开车站",
+        "source": 10,
+        "names": [
+          "李楼"
+        ]
+      },
+      {
+        "date": "2019-12-28",
+        "phase": "东延",
+        "source": 10,
+        "from": "李楼",
+        "to": "东沽路"
+      },
+      {
+        "date": "2023-07-31",
+        "phase": "增开车站",
+        "source": 10,
+        "names": [
+          "洪泥河东"
+        ]
+      },
+      {
+        "date": "2024-07-01",
+        "phase": "增开车站",
+        "source": 10,
+        "names": [
+          "双桥河"
+        ]
+      }
+    ],
+    "2": [
+      {
+        "date": "2012-07-01",
+        "phase": "西段",
+        "source": 10,
+        "from": "曹庄",
+        "to": "东南角"
+      },
+      {
+        "date": "2012-07-01",
+        "phase": "东段",
+        "source": 10,
+        "from": "天津站",
+        "to": "空港经济区"
+      },
+      {
+        "date": "2012-11-18",
+        "phase": "增开车站",
+        "source": 10,
+        "names": [
+          "芥园西道"
+        ]
+      },
+      {
+        "date": "2013-08-28",
+        "phase": "建国道贯通",
+        "source": 5,
+        "from": "东南角",
+        "to": "天津站"
+      },
+      {
+        "date": "2014-08-28",
+        "phase": "增开车站",
+        "source": 10,
+        "names": [
+          "滨海国际机场"
+        ]
+      }
+    ],
+    "9": [
+      {
+        "date": "2004-03-28",
+        "phase": "一期西段",
+        "source": 10,
+        "from": "中山门",
+        "to": "钢管公司"
+      },
+      {
+        "date": "2004-03-28",
+        "phase": "一期中段",
+        "source": 10,
+        "from": "钢管公司",
+        "to": "市民广场"
+      },
+      {
+        "date": "2004-03-28",
+        "phase": "一期东段",
+        "source": 10,
+        "from": "市民广场",
+        "to": "东海路"
+      },
+      {
+        "date": "2004-05-25",
+        "phase": "增开车站",
+        "names": [
+          "一号桥"
+        ],
+        "source": 10
+      },
+      {
+        "date": "2004-10-18",
+        "phase": "增开车站",
+        "source": 10,
+        "names": [
+          "市民广场"
+        ]
+      },
+      {
+        "date": "2005-03-27",
+        "phase": "增开车站",
+        "source": 10,
+        "names": [
+          "会展中心"
+        ]
+      },
+      {
+        "date": "2005-04-28",
+        "phase": "增开车站",
+        "source": 10,
+        "names": [
+          "二号桥"
+        ]
+      },
+      {
+        "date": "2006-03-01",
+        "phase": "新站开通",
+        "source": 10,
+        "names": [
+          "新立",
+          "小东庄",
+          "军粮城",
+          "胡家园"
+        ]
+      },
+      {
+        "date": "2011-05-01",
+        "phase": "新站开通",
+        "source": 10,
+        "names": [
+          "十一经路",
+          "直沽",
+          "东兴路"
+        ]
+      },
+      {
+        "date": "2012-10-15",
+        "phase": "新站开通",
+        "source": 10,
+        "names": [
+          "天津站",
+          "大王庄"
+        ]
+      },
+      {
+        "date": "2016-12-31",
+        "phase": "新站开通",
+        "source": 10,
+        "names": [
+          "张贵庄",
+          "太湖路"
+        ]
+      }
+    ]
+  }
+}

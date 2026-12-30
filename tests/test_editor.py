@@ -230,8 +230,14 @@ class StudioTest(unittest.TestCase):
         for item in metro_data.catalog():
             with self.subTest(city=item["city"]):
                 data = metro_data.load(item["dir"], item["file"])
-                summary = self.page.evaluate("""([city,net])=>{
-                    const points=net.segments.flatMap(s=>s.points);
+                table = metro_data.DATA / "past" / (item["city"]+".json")
+                records = json.loads(table.read_text("utf-8-sig"))["events"]
+                names = {}
+                for row in sorted(records, key=lambda r: r["date"]):
+                    if row["kind"] == "rename":
+                        names[row.get("no", "")+"/"+row["name"]] = row.get("new", row["name"])
+                summary = self.page.evaluate("""([city,net,current])=>{
+                    const points=net.segments.flatMap(s=>s.points).concat(net.past.footprint);
                     const {center,km}=Metro.frame(points,{...city,name:city.city},40);
                     const {geo,meters}=CityMap.layout(center,km,false);
                     const p=Metro.populate({...emptyProject(),geo,meters,baseType:'blank'},net);
@@ -240,17 +246,60 @@ class StudioTest(unittest.TestCase):
                     ctx.canvas.width=1280;ctx.canvas.height=720;
                     // Exercise station-only and bare-track scenes as well as the overview.
                     const samples=[b.scenes[0], b.scenes.find(s=>s.g?.nodes.length===1),
-                        b.scenes.find(s=>s.g?.nodes.length===0),b.scenes.at(-1)];
+                        b.scenes.find(s=>s.g?.nodes.length===0),b.scenes.at(-1),...b.scenes.filter(s=>s.type==='change')];
                     for(const s of samples.filter(Boolean))frame(ctx,b,s.start+s.seconds*.55);
                     const names=gs=>new Set(gs.flatMap(g=>g.nodes.map(n=>n.name)));
                     const corrected=(net.renames||[]).every(r=>names(b.final).has(r.name));
-                    const renames=b.steps.filter(s=>s.event.kind==='rename').length;
-                    return [Metro.inside(points,geo),b.valid.length,b.count,b.scenes[0].type,
-                            b.issues.map(s=>[s.event.no,s.error]),corrected,renames];
-                }""", [item, data])
-                self.assertEqual(summary, [True, len(data["segments"]), data["stations"], "intro",
-                                           [], True, len(data.get("renames", []))])
+                    const changes=b.steps.filter(s=>s.event.type==='change').length;
+                    const all=new Set(b.final.flatMap(g=>g.nodes.map(n=>n.link))).size;
+                    const missing=[];
+                    for(const s of net.segments){
+                        const live=b.final.filter(g=>g.line.no===s.no).flatMap(g=>g.nodes);
+                        for(const n of s.points)if(n.key!=null){
+                            const [x,y]=RailGeo.toWorld(geo,n.lng,n.lat);
+                            const name=current[s.no+'/'+n.name]||n.name;
+                            if(!live.some(pt=>pt.name===name&&Math.hypot(pt.x-x,pt.y-y)<.001))
+                                missing.push([s.no,name]);
+                        }
+                    }
+                    const operational=new Set(b.final.flatMap(g=>g.line.suspended?[]:
+                        g.nodes.filter(n=>!n.suspended).map(n=>n.link))).size;
+                    return [Metro.inside(points,geo),b.valid.length,all,b.scenes[0].type,
+                            b.issues.map(s=>[s.event.date,s.error]),corrected,changes,missing,b.count===operational];
+                }""", [item, data, names])
+                self.assertEqual(summary, [True, data["past"]["count"], data["stations"], "intro",
+                                           [], True, len(data["past"]["changes"]), [], True])
         self.assertEqual(self.errors, [])
+
+    def test_direct_export_includes_retired_railway(self):
+        p = self.page
+        with patch("map_tiles.tile", return_value=water_tile()):
+            p.fill("#startCity", "香港")
+            p.press("#startCity", "Enter")
+            p.locator("#cross").wait_for()
+            self.click("city-export")
+            p.locator("dialog [data-act=render]:enabled").wait_for()
+            self.assertEqual(p.inner_text("dialog h2"), "导出视频")
+            self.click("close")
+            self.assertEqual(p.evaluate("""()=>{
+                const state=day=>book.steps.filter(s=>s.event.date<=day).at(-1).after;
+                const branch=day=>state(day).find(g=>g.line.no==='STK');
+                const stops=day=>state(day).flatMap(g=>g.nodes.map(n=>n.name));
+                const last=day=>state(day).find(g=>g.nodes.some(n=>n.name==='尖東')).line.no;
+                return [HistoryUI.view(),!!branch('1911'),branch('1912-04-01').nodes.at(-1).name,
+                        branch('1928-04-01').line.suspended,!!branch('1928-06'),
+                        stops('1910-10-01').includes('大埔'),stops('1910-10-01').includes('大埔墟'),
+                        stops('1966').includes('大埔滘'),stops('1984').includes('大埔滘'),
+                        last('2005'),last('2010'),last('2022')];
+            }"""), ["final", False, "沙頭角", True, False, True, False, True, False, "EAL", "WRL", "TML"])
+            self.click("network-report")
+            p.fill("#findSection", "沙頭角")
+            p.locator(".sectionRow:visible").filter(has_text="拆除").first.click()
+            self.click("edit-change")
+            self.assertEqual(p.locator('#changeForm [data-key=date]').input_value(), "1928-06")
+            self.click("apply-change")
+            self.assertEqual(p.evaluate("book.issues.length"), 0)
+            self.assertEqual(self.errors, [])
 
     def test_delayed_station_stays_on_track(self):
         p = self.page
@@ -285,7 +334,7 @@ class StudioTest(unittest.TestCase):
             p.locator("#welcome").wait_for(state="hidden")
             self.assertEqual(p.evaluate("[book.valid.length,book.count]"), [6, 70])
             self.click("network-report")
-            self.assertEqual(p.locator(".sectionRow").count(), 6)
+            self.assertEqual(p.locator(".sectionRow").count(), 7)
             p.fill("#findSection", "徐州东站")
             self.assertEqual(p.locator(".sectionRow:visible").count(), 2)
             self.click("network-select")
@@ -321,7 +370,10 @@ class StudioTest(unittest.TestCase):
                 for k in ("lng", "lat"):
                     self.assertAlmostEqual(a[k], b[k], places=8)
             out = self.project()
-            self.assertEqual(out["events"][0]["date"], "2019-09-29")
+            self.assertEqual(out["events"][0]["kind"], "trial")
+            self.assertEqual(out["events"][0]["date"], "2019-09-20")
+            self.assertEqual(out["events"][1]["date"], "2019-09-29")
+            self.assertEqual(out["events"][0]["target"], out["events"][1]["id"])
             self.assertEqual(out["events"][-1]["name"], "架空支线")
             self.assertNotIn("imported", out["events"][-1])
             self.assertTrue(out["geo"]["detail"])

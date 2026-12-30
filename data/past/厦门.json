@@ -1,0 +1,91 @@
+{
+  "city": "厦门",
+  "sources": [
+    "https://finance.sina.com.cn/wm/2023-08-10/doc-imzfsuqz6865683.shtml",
+    "https://fj.people.com.cn/n2/2021/0626/c181466-34795569.html",
+    "https://www.fjdaily.com/app/content/2022-09/05/content_1585324.html",
+    "https://news.xmnn.cn/xmxw/202306/t20230618_85636.html",
+    "https://xm.fjsen.com/2019-12/24/content_30104979.htm",
+    "https://www.fjdaily.com/app/content/2021-04/25/content_1002662.html",
+    "https://news.xmnn.cn/xmxw/202609/t20260915_450952.html"
+  ],
+  "summary": "按实际载客补列2号线东瑶、鼎美和马銮中心，3号线浦边等五站分批启用，体育会展站随后更名。4、6号线沿用公开试乘日期。",
+  "overrides": {
+    "2": [
+      {
+        "date": "2019-12-25",
+        "phase": "首通段",
+        "from": "五缘湾",
+        "to": "天竺山",
+        "exclude": [
+          "东瑶",
+          "鼎美",
+          "马銮中心"
+        ],
+        "source": 4
+      },
+      {
+        "date": "2021-04-26",
+        "phase": "东瑶站启用",
+        "names": [
+          "东瑶"
+        ],
+        "source": 5
+      },
+      {
+        "date": "2026-09-16",
+        "phase": "增开车站",
+        "names": [
+          "鼎美",
+          "马銮中心"
+        ],
+        "source": 6
+      }
+    ],
+    "3": [
+      {
+        "date": "2021-06-25",
+        "phase": "首通段",
+        "from": "厦门火车站",
+        "to": "蔡厝",
+        "exclude": [
+          "浦边",
+          "国际博览中心",
+          "东界",
+          "洪坑",
+          "翔安市民公园"
+        ],
+        "source": 1
+      },
+      {
+        "date": "2022-09-05",
+        "phase": "浦边站启用",
+        "names": [
+          "浦边"
+        ],
+        "source": 2
+      },
+      {
+        "date": "2023-06-25",
+        "phase": "增开车站",
+        "names": [
+          "国际博览中心",
+          "东界",
+          "洪坑",
+          "翔安市民公园"
+        ],
+        "source": 3
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "rename",
+      "no": "3",
+      "name": "国际博览中心",
+      "old": "体育会展",
+      "date": "2023-08-15",
+      "source": 0
+    }
+  ]
+}

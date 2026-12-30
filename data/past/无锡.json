@@ -1,0 +1,44 @@
+{
+  "city": "无锡",
+  "sources": [
+    "https://mt.sohu.com/20150422/n411657933.shtml",
+    "https://js.people.com.cn/n2/2026/1214/c358232-41777949.html",
+    "https://en.wikipedia.org/w/index.php?title=Urban_rail_transit_in_China&oldid=1393717015",
+    "https://crrcgc.cc/pz/2015-01/27/article_F4354C82884548CE8441FD325CC7CD4C.html"
+  ],
+  "summary": "2号线于12月18日至20日开放万人免费试乘。2号线首通时映月湖公园和迎宾广场两站尚未迎客，已将两站调整到2015年4月28日。另核对4号线二期六座新站。",
+  "events": [
+    {
+      "kind": "trial",
+      "no": "2",
+      "date": "2014-12-18",
+      "opened": "2014-12-28",
+      "note": "2号线于12月18日至20日开放万人免费试乘。",
+      "source": 3
+    }
+  ],
+  "overrides": {
+    "2": [
+      {
+        "date": "2014-12-28",
+        "phase": "开通",
+        "source": 2,
+        "from": "梅园开原寺",
+        "to": "无锡东站",
+        "exclude": [
+          "映月湖公园",
+          "迎宾广场"
+        ]
+      },
+      {
+        "date": "2015-04-28",
+        "phase": "增开车站",
+        "source": 0,
+        "names": [
+          "映月湖公园",
+          "迎宾广场"
+        ]
+      }
+    ]
+  }
+}

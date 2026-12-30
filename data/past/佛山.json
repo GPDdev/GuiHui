@@ -1,0 +1,21 @@
+{
+  "city": "佛山",
+  "sources": [
+    "https://news.sina.com.cn/c/2018-08-11/doc-ihhnunsr1569271.shtml",
+    "https://www.panyu.gov.cn/ztzx/fzqtjygadwqjszl/wqzx/content/post_9834547.html",
+    "https://static.nfnews.com/content/202606/23/c12553952.html?enterColumnId=53152",
+    "https://www.cnbayarea.org.cn/homepage/news/content/post_1331349.html"
+  ],
+  "summary": "收录广佛线西塱站更名。佛山3号线先分段运营，后经敦厚贯通，地铁佛山站晚于贯通日启用。",
+  "events": [
+    {
+      "kind": "rename",
+      "no": "广佛",
+      "name": "西塱",
+      "old": "西朗",
+      "date": "2018-08-10",
+      "source": 0,
+      "note": "按广州地铁通报日记录，1号线与广佛线的标识自当年9月起分批更新。"
+    }
+  ]
+}

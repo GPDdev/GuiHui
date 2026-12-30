@@ -1,0 +1,631 @@
+{
+  "city": "上海",
+  "sources": [
+    "https://zh.wikipedia.org/wiki/%E4%B8%8A%E6%B5%B7%E8%BD%A8%E9%81%93%E4%BA%A4%E9%80%9A1%E5%8F%B7%E7%BA%BF",
+    "https://zh.wikipedia.org/wiki/%E4%B8%8A%E6%B5%B7%E8%BD%A8%E9%81%93%E4%BA%A4%E9%80%9A2%E5%8F%B7%E7%BA%BF",
+    "https://zh.wikipedia.org/wiki/%E4%B8%8A%E6%B5%B7%E8%BD%A8%E9%81%93%E4%BA%A4%E9%80%9A3%E5%8F%B7%E7%BA%BF",
+    "https://www.china-emu.cn/UrbanRails/Line/310003/",
+    "https://news.sina.cn/sa/2006-10-29/detail-ikkntiam7991863.d.html?wm=3049_0015",
+    "https://www.jfdaily.com.cn/wx/detail.do?id=618251",
+    "https://news.sina.com.cn/o/2009-12-31/151616862604s.shtml",
+    "https://bus.mapbar.com/shanghai/xianlu/zhangjiangyouguidianche1lu/",
+    "https://news.sohu.com/20100201/n269980273.shtml",
+    "https://zh.wikipedia.org/wiki/%E5%BC%A0%E6%B1%9F%E9%AB%98%E7%A7%91%E7%AB%99",
+    "https://bdatct.bjtu.edu.cn/docs/2022-08/20220816203729249646.pdf#page=57",
+    "https://zh.wikipedia.org/wiki/%E4%B8%96%E5%8D%9A%E4%BC%9A%E5%8D%9A%E7%89%A9%E9%A6%86%E7%AB%99",
+    "https://sports.sina.com.cn/o/2011-05-07/15475565479.shtml",
+    "https://news.sina.cn/sa/2012-06-07/detail-ikmxzfmk1044402.d.html?vt=4",
+    "https://news.sina.com.cn/c/2013-08-29/095028078322.shtml",
+    "https://www.jfdaily.com/wx/detail.do?id=39825",
+    "https://www.whb.cn/zhuzhan/kandian/20170209/83215.html",
+    "https://news.online.sh.cn/news/gb/content/2017-02/09/content_8264186.htm",
+    "https://www.xuhui.gov.cn/xhda/xhda/xhbl/xhqz/2017/03/24/d_105505.html?tm=1700553299803",
+    "https://zh.wikipedia.org/wiki/%E5%BC%A0%E6%B1%9F%E6%9C%89%E8%BD%A8%E7%94%B5%E8%BD%A6",
+    "https://news.sina.com.cn/c/2002-08-10/1052667051.html",
+    "https://www.openstreetmap.org/#map=14/31.207/121.605",
+    "https://tiles.openfreemap.org/planet",
+    "https://news.sina.com.cn/c/2005-12-30/02127853174s.shtml",
+    "https://www.china-emu.cn/UrbanRails/Line/310004/",
+    "https://news.sina.com.cn/c/162049.html",
+    "https://ivysauro.github.io/CNRT/data/SpSta.html",
+    "https://zh.wikipedia.org/wiki/%E4%B8%8A%E6%B5%B7%E7%81%AB%E8%BD%A6%E7%AB%99%E7%AB%99",
+    "https://news.sina.cn/sa/2008-05-30/detail-ikknscsk3806753.d.html",
+    "https://news.sohu.com/20080122/n254814708.shtml",
+    "https://www.china-emu.cn/UrbanRails/Line/310008/",
+    "https://news.cntv.cn/20120128/108724.shtml",
+    "https://news.sina.com.cn/c/2014-01-31/080029384489.shtml",
+    "https://whb-oss.oss-cn-shanghai.aliyuncs.com/zhuzhan/kandian/20150207/24011.html",
+    "https://www.whb.cn/zhuzhan/kandian/20150227/25299.html",
+    "https://zh.wikipedia.org/wiki/Special:PermanentLink/96275914"
+  ],
+  "summary": "复原早期旧名、明珠线、3号和4号线共线九站、世博专线及施工停复运。长宁路改名仅能确定在2001至2002年间，时间轴按后一年示意。已撤张江有轨电车和张江高科高架旧线按 OpenStreetMap 道路与实训线估算，按停运日退出。",
+  "events": [
+    {
+      "kind": "rename",
+      "no": "1",
+      "name": "锦江乐园",
+      "old": "锦江乐园",
+      "date": "1996-12-28",
+      "source": 0,
+      "new": "虹梅路",
+      "oldEn": "Jinjiang Park",
+      "note": "南延独立运营，新站房启用。区志按次年1月记载。",
+      "newEn": "Hongmei Road"
+    },
+    {
+      "kind": "rename",
+      "no": "1",
+      "name": "上海南站",
+      "old": "新龙华",
+      "date": "1999-12-28",
+      "source": 0,
+      "oldEn": "Xinlonghua"
+    },
+    {
+      "kind": "rename",
+      "no": "2",
+      "name": "世纪公园",
+      "old": "浦东中央公园",
+      "date": "2000-04-19",
+      "source": 1,
+      "oldEn": "Pudong Central Park"
+    },
+    {
+      "kind": "rename",
+      "no": "2",
+      "name": "人民广场",
+      "old": "人民公园",
+      "date": "2000-08-10",
+      "source": 1,
+      "lineOnly": true,
+      "oldEn": "People’s Park",
+      "note": "2号线站名与1号线统一。"
+    },
+    {
+      "kind": "rename",
+      "no": "1",
+      "name": "锦江乐园",
+      "old": "虹梅路",
+      "date": "2001-05-01",
+      "source": 0,
+      "oldEn": "Hongmei Road"
+    },
+    {
+      "kind": "recode",
+      "no": "3",
+      "match": "江湾镇",
+      "opened": "2000-12-26",
+      "oldNo": "明珠",
+      "oldName": "明珠线",
+      "oldColor": "#ffd100",
+      "date": "2002-08-08",
+      "source": 2,
+      "note": "明珠线统一编号为3号线。"
+    },
+    {
+      "kind": "rename",
+      "no": "2",
+      "name": "上海科技馆",
+      "old": "杨高南路",
+      "date": "2002-12-12",
+      "source": 1,
+      "oldEn": "South Yanggao Road"
+    },
+    {
+      "kind": "suspend",
+      "no": "3",
+      "name": "上海南站",
+      "lineOnly": true,
+      "date": "2004-01-01",
+      "until": "2005-10-15",
+      "source": 3,
+      "note": "配合铁路上海南站施工，3号线临时止于石龙路。"
+    },
+    {
+      "kind": "suspend",
+      "no": "3",
+      "name": "宜山路",
+      "lineOnly": true,
+      "date": "2004-06-10",
+      "until": "2004-07-24",
+      "source": 3,
+      "note": "高架整修，3号线南段四站暂停运营。"
+    },
+    {
+      "kind": "suspend",
+      "no": "3",
+      "name": "漕溪路",
+      "lineOnly": true,
+      "date": "2004-06-10",
+      "until": "2004-07-24",
+      "source": 3,
+      "note": "高架整修，3号线南段四站暂停运营。"
+    },
+    {
+      "kind": "suspend",
+      "no": "3",
+      "name": "龙漕路",
+      "lineOnly": true,
+      "date": "2004-06-10",
+      "until": "2004-07-24",
+      "source": 3,
+      "note": "高架整修，3号线南段四站暂停运营。"
+    },
+    {
+      "kind": "suspend",
+      "no": "3",
+      "name": "石龙路",
+      "lineOnly": true,
+      "date": "2004-06-10",
+      "until": "2004-07-24",
+      "source": 3,
+      "note": "高架整修，3号线南段四站暂停运营。"
+    },
+    {
+      "kind": "rename",
+      "no": "3",
+      "name": "大柏树",
+      "old": "汶水东路",
+      "date": "2006-10-19",
+      "source": 2,
+      "oldEn": "East Wenshui Road"
+    },
+    {
+      "kind": "rename",
+      "no": "2",
+      "name": "南京东路",
+      "old": "河南中路",
+      "date": "2006-10-28",
+      "source": 4,
+      "oldEn": "Middle Henan Road"
+    },
+    {
+      "kind": "rename",
+      "no": "2",
+      "name": "南京西路",
+      "old": "石门一路",
+      "date": "2006-10-28",
+      "source": 4,
+      "oldEn": "Shimen No. 1 Road"
+    },
+    {
+      "kind": "withdrawn",
+      "no": "张江1",
+      "line": "张江有轨电车1路",
+      "mode": "有轨电车",
+      "color": "#ec751b",
+      "opened": "2009-12-31",
+      "date": "2023-06-01",
+      "source": 5,
+      "note": "按15座客运站及沿线道路示意，按停运日退出线网，拆轨日期未核定。",
+      "stations": [
+        [
+          "张江地铁站",
+          121.58185,
+          31.20302
+        ],
+        [
+          "",
+          121.57935,
+          31.20286
+        ],
+        [
+          "碧波路高科路",
+          121.58059,
+          31.19733
+        ],
+        [
+          "华佗路达尔文路",
+          121.58121,
+          31.19469
+        ],
+        [
+          "华佗路科苑路",
+          121.58592,
+          31.19549
+        ],
+        [
+          "",
+          121.58938,
+          31.19598
+        ],
+        [
+          "",
+          121.59053,
+          31.1936
+        ],
+        [
+          "蔡伦路金科路",
+          121.59685,
+          31.19451
+        ],
+        [
+          "蔡伦路哈雷路",
+          121.60149,
+          31.19543
+        ],
+        [
+          "",
+          121.60805,
+          31.19602
+        ],
+        [
+          "哥白尼路李冰路",
+          121.60806,
+          31.1981
+        ],
+        [
+          "",
+          121.60808,
+          31.20043
+        ],
+        [
+          "紫薇路高斯路",
+          121.60915,
+          31.20218
+        ],
+        [
+          "高斯路张江路",
+          121.615,
+          31.20352
+        ],
+        [
+          "",
+          121.61729,
+          31.20586
+        ],
+        [
+          "张江中学",
+          121.61617,
+          31.20811
+        ],
+        [
+          "广兰路祖冲之路",
+          121.6137,
+          31.21297
+        ],
+        [
+          "广兰路丹桂路",
+          121.61311,
+          31.21732
+        ],
+        [
+          "丹桂路青桐路",
+          121.61844,
+          31.21766
+        ],
+        [
+          "",
+          121.62216,
+          31.21845
+        ],
+        [
+          "",
+          121.62499,
+          31.22238
+        ],
+        [
+          "丹桂路张东路",
+          121.62832,
+          31.22345
+        ],
+        [
+          "张东路金秋路",
+          121.62856,
+          31.21814
+        ]
+      ],
+      "openingSource": 6
+    },
+    {
+      "kind": "suspend",
+      "no": "2",
+      "match": "张江高科",
+      "opened": "2000-12-26",
+      "date": "2010-02-14",
+      "until": "2010-02-24",
+      "source": 8,
+      "note": "龙阳路至张江高科段拨接停运。"
+    },
+    {
+      "kind": "relocate",
+      "no": "2",
+      "name": "张江高科",
+      "old": [
+        121.58202,
+        31.20356
+      ],
+      "date": "2010-02-24",
+      "source": 9,
+      "note": "高架站迁入地下，旧址按现存实训线末端估算。"
+    },
+    {
+      "kind": "alignment",
+      "no": "2",
+      "from": "龙阳路",
+      "to": "张江高科",
+      "old": [
+        [
+          "",
+          121.56031,
+          31.20469
+        ],
+        [
+          "",
+          121.56723,
+          31.20543
+        ],
+        [
+          "",
+          121.57524,
+          31.20291
+        ],
+        [
+          "",
+          121.57678,
+          31.20287
+        ]
+      ],
+      "date": "2010-02-24",
+      "source": 9,
+      "note": "旧线位按现存实训线示意，复运后接入地下站。"
+    },
+    {
+      "kind": "suspend",
+      "no": "13",
+      "match": "世博会博物馆",
+      "opened": "2010-04-20",
+      "date": "2010-11-01",
+      "until": "2015-12-19",
+      "source": 10,
+      "untilSource": 11,
+      "note": "世博专线闭园后停运，改造后随13号线延伸段恢复。"
+    },
+    {
+      "kind": "rename",
+      "no": "6",
+      "name": "东方体育中心",
+      "old": "济阳路",
+      "date": "2011-05-07",
+      "source": 12,
+      "oldEn": "Jiyang Road"
+    },
+    {
+      "kind": "rename",
+      "no": "7",
+      "name": "龙华中路",
+      "old": "船厂路",
+      "date": "2012-06-06",
+      "source": 13,
+      "oldEn": "Chuanchang Road"
+    },
+    {
+      "kind": "rename",
+      "no": "8",
+      "name": "沈杜公路",
+      "old": "航天博物馆",
+      "date": "2013-08-31",
+      "source": 14,
+      "oldEn": "Aerospace Museum"
+    },
+    {
+      "kind": "rename",
+      "no": "13",
+      "name": "世博会博物馆",
+      "old": "卢浦大桥",
+      "date": "2015-12-19",
+      "source": 11,
+      "oldEn": "Lupu Bridge"
+    },
+    {
+      "kind": "suspend",
+      "no": "1",
+      "name": "人民广场",
+      "lineOnly": true,
+      "date": "2017-01-14",
+      "until": "2017-02-11",
+      "source": 15,
+      "untilSource": 16,
+      "note": "人民广场站改造，2号线照常运营。"
+    },
+    {
+      "kind": "suspend",
+      "no": "8",
+      "name": "人民广场",
+      "lineOnly": true,
+      "date": "2017-01-14",
+      "until": "2017-02-11",
+      "source": 15,
+      "untilSource": 16,
+      "note": "人民广场站改造，2号线照常运营。"
+    },
+    {
+      "kind": "suspend",
+      "no": "2",
+      "name": "张江高科",
+      "date": "2017-01-21",
+      "until": "2017-02-09",
+      "source": 15,
+      "untilSource": 17
+    },
+    {
+      "kind": "suspend",
+      "no": "8",
+      "name": "沈杜公路",
+      "date": "2017-01-25",
+      "until": "2017-02-09",
+      "source": 15,
+      "untilSource": 17
+    },
+    {
+      "kind": "rename",
+      "no": "3",
+      "name": "中山公园",
+      "old": "长宁路",
+      "date": "2002",
+      "source": 26,
+      "oldEn": "Changning Road",
+      "lineOnly": true,
+      "note": "明珠线旧称长宁路，更名在2001至2002年间，采用区间末年示意。"
+    },
+    {
+      "kind": "rename",
+      "no": "3",
+      "name": "上海火车站",
+      "old": "上海站",
+      "date": "2008-06",
+      "source": 26,
+      "lineOnly": true,
+      "oldEn": "Shanghai Railway Station",
+      "note": "3号和4号线共用站台曾称上海站，1号线名称不变。"
+    },
+    {
+      "kind": "rename",
+      "no": "4",
+      "name": "上海火车站",
+      "old": "上海站",
+      "date": "2008-06",
+      "source": 26,
+      "lineOnly": true,
+      "oldEn": "Shanghai Railway Station",
+      "note": "3号和4号线共用站台曾称上海站，1号线名称不变。"
+    },
+    {
+      "kind": "suspend",
+      "no": "8",
+      "match": "耀华路",
+      "opened": "2007-12-29",
+      "date": "2008-01-22",
+      "until": "2008-02-01",
+      "source": 29,
+      "untilSource": 30,
+      "note": "配合越江工程施工，8号线临时止于西藏南路。"
+    },
+    {
+      "kind": "suspend",
+      "no": "4",
+      "name": "海伦路",
+      "date": "2012-01-23",
+      "until": "2012-01-29",
+      "source": 31,
+      "lineOnly": true,
+      "note": "4号线海伦路站封站大修。"
+    },
+    {
+      "kind": "suspend",
+      "no": "3",
+      "match": "铁力路",
+      "date": "2014-01-31",
+      "until": "2014-02-07",
+      "source": 32,
+      "note": "宝杨路至江杨北路四站停运，终点临时改为水产路。"
+    },
+    {
+      "kind": "suspend",
+      "no": "3",
+      "match": "铁力路",
+      "date": "2015-02-16",
+      "until": "2015-03-01",
+      "source": 33,
+      "untilSource": 34,
+      "note": "江杨北路停车场扩容，北端四站停运。"
+    }
+  ],
+  "overrides": {
+    "3": [
+      {
+        "date": "2000-12-26",
+        "phase": "一期",
+        "source": 35,
+        "from": "上海南站",
+        "to": "江湾镇"
+      },
+      {
+        "date": "2006-12-18",
+        "phase": "北延南段",
+        "source": 3,
+        "from": "江湾镇",
+        "to": "水产路"
+      },
+      {
+        "date": "2006-12-18",
+        "phase": "北延北段",
+        "source": 3,
+        "from": "水产路",
+        "to": "江杨北路"
+      }
+    ],
+    "4": [
+      {
+        "date": "2005-12-31",
+        "phase": "C形段",
+        "source": 23,
+        "from": "大木桥路",
+        "to": "蓝村路",
+        "via": "宜山路",
+        "exclude": [
+          "世纪大道"
+        ]
+      },
+      {
+        "date": "2006-10-28",
+        "phase": "增开车站",
+        "source": 24,
+        "names": [
+          "世纪大道"
+        ]
+      },
+      {
+        "date": "2007-12-29",
+        "phase": "成环",
+        "source": 35,
+        "from": "蓝村路",
+        "to": "大木桥路",
+        "via": "南浦大桥"
+      }
+    ],
+    "8": [
+      {
+        "date": "2007-12-29",
+        "phase": "一期浦西段",
+        "source": 30,
+        "from": "市光路",
+        "to": "西藏南路"
+      },
+      {
+        "date": "2007-12-29",
+        "phase": "一期越江段",
+        "source": 30,
+        "from": "西藏南路",
+        "to": "耀华路"
+      },
+      {
+        "date": "2009-07-05",
+        "phase": "二期",
+        "source": 35,
+        "from": "耀华路",
+        "to": "沈杜公路",
+        "exclude": [
+          "东方体育中心",
+          "中华艺术宫"
+        ]
+      },
+      {
+        "date": "2011-04-12",
+        "phase": "增开车站",
+        "source": 35,
+        "names": [
+          "东方体育中心"
+        ]
+      },
+      {
+        "date": "2012-09-28",
+        "phase": "增开车站",
+        "source": 35,
+        "names": [
+          "中华艺术宫"
+        ]
+      }
+    ]
+  }
+}

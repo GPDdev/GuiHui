@@ -1,0 +1,326 @@
+[
+  {
+    "name": "上海",
+    "lines": 20,
+    "changes": 62,
+    "openings": 76
+  },
+  {
+    "name": "东莞",
+    "lines": 2,
+    "changes": 1,
+    "openings": 2
+  },
+  {
+    "name": "乌鲁木齐",
+    "lines": 3,
+    "changes": 4,
+    "openings": 4
+  },
+  {
+    "name": "佛山",
+    "lines": 3,
+    "changes": 1,
+    "openings": 10
+  },
+  {
+    "name": "兰州",
+    "lines": 2,
+    "changes": 1,
+    "openings": 2
+  },
+  {
+    "name": "北京",
+    "lines": 30,
+    "changes": 36,
+    "openings": 112
+  },
+  {
+    "name": "南京",
+    "lines": 17,
+    "changes": 13,
+    "openings": 31
+  },
+  {
+    "name": "南宁",
+    "lines": 5,
+    "changes": 1,
+    "openings": 8
+  },
+  {
+    "name": "南昌",
+    "lines": 4,
+    "changes": 2,
+    "openings": 8
+  },
+  {
+    "name": "南通",
+    "lines": 2,
+    "changes": 1,
+    "openings": 3
+  },
+  {
+    "name": "厦门",
+    "lines": 5,
+    "changes": 1,
+    "openings": 13
+  },
+  {
+    "name": "台中",
+    "lines": 1,
+    "changes": 5,
+    "openings": 1
+  },
+  {
+    "name": "台北",
+    "lines": 6,
+    "changes": 8,
+    "openings": 29
+  },
+  {
+    "name": "台州",
+    "lines": 1,
+    "changes": 2,
+    "openings": 1
+  },
+  {
+    "name": "合肥",
+    "lines": 9,
+    "changes": 4,
+    "openings": 16
+  },
+  {
+    "name": "呼和浩特",
+    "lines": 2,
+    "changes": 2,
+    "openings": 2
+  },
+  {
+    "name": "哈尔滨",
+    "lines": 3,
+    "changes": 1,
+    "openings": 11
+  },
+  {
+    "name": "大连",
+    "lines": 8,
+    "changes": 27,
+    "openings": 25
+  },
+  {
+    "name": "天津",
+    "lines": 13,
+    "changes": 29,
+    "openings": 53
+  },
+  {
+    "name": "太原",
+    "lines": 2,
+    "changes": 2,
+    "openings": 4
+  },
+  {
+    "name": "宁波",
+    "lines": 10,
+    "changes": 2,
+    "openings": 19
+  },
+  {
+    "name": "常州",
+    "lines": 2,
+    "changes": 1,
+    "openings": 2
+  },
+  {
+    "name": "广州",
+    "lines": 19,
+    "changes": 16,
+    "openings": 65
+  },
+  {
+    "name": "徐州",
+    "lines": 4,
+    "changes": 1,
+    "openings": 6
+  },
+  {
+    "name": "成都",
+    "lines": 17,
+    "changes": 1,
+    "openings": 40
+  },
+  {
+    "name": "新北",
+    "lines": 3,
+    "changes": 2,
+    "openings": 5
+  },
+  {
+    "name": "无锡",
+    "lines": 5,
+    "changes": 1,
+    "openings": 9
+  },
+  {
+    "name": "昆明",
+    "lines": 6,
+    "changes": 2,
+    "openings": 11
+  },
+  {
+    "name": "杭州",
+    "lines": 13,
+    "changes": 7,
+    "openings": 55
+  },
+  {
+    "name": "桃园",
+    "lines": 1,
+    "changes": 1,
+    "openings": 2
+  },
+  {
+    "name": "武汉",
+    "lines": 13,
+    "changes": 23,
+    "openings": 35
+  },
+  {
+    "name": "沈阳",
+    "lines": 6,
+    "changes": 1,
+    "openings": 11
+  },
+  {
+    "name": "洛阳",
+    "lines": 2,
+    "changes": 2,
+    "openings": 2
+  },
+  {
+    "name": "济南",
+    "lines": 6,
+    "changes": 1,
+    "openings": 10
+  },
+  {
+    "name": "深圳",
+    "lines": 17,
+    "changes": 9,
+    "openings": 47
+  },
+  {
+    "name": "温州",
+    "lines": 2,
+    "changes": 1,
+    "openings": 3
+  },
+  {
+    "name": "滁州",
+    "lines": 1,
+    "changes": 1,
+    "openings": 1
+  },
+  {
+    "name": "澳门",
+    "lines": 3,
+    "changes": 3,
+    "openings": 5
+  },
+  {
+    "name": "石家庄",
+    "lines": 3,
+    "changes": 8,
+    "openings": 8
+  },
+  {
+    "name": "福州",
+    "lines": 6,
+    "changes": 1,
+    "openings": 11
+  },
+  {
+    "name": "绍兴",
+    "lines": 2,
+    "changes": 2,
+    "openings": 5
+  },
+  {
+    "name": "芜湖",
+    "lines": 2,
+    "changes": 1,
+    "openings": 2
+  },
+  {
+    "name": "苏州",
+    "lines": 9,
+    "changes": 3,
+    "openings": 13
+  },
+  {
+    "name": "西安",
+    "lines": 12,
+    "changes": 9,
+    "openings": 24
+  },
+  {
+    "name": "贵阳",
+    "lines": 4,
+    "changes": 12,
+    "openings": 9
+  },
+  {
+    "name": "郑州",
+    "lines": 13,
+    "changes": 16,
+    "openings": 31
+  },
+  {
+    "name": "重庆",
+    "lines": 13,
+    "changes": 15,
+    "openings": 90
+  },
+  {
+    "name": "金华",
+    "lines": 2,
+    "changes": 4,
+    "openings": 5
+  },
+  {
+    "name": "长春",
+    "lines": 10,
+    "changes": 49,
+    "openings": 32
+  },
+  {
+    "name": "长沙",
+    "lines": 7,
+    "changes": 2,
+    "openings": 11
+  },
+  {
+    "name": "青岛",
+    "lines": 8,
+    "changes": 1,
+    "openings": 17
+  },
+  {
+    "name": "香港",
+    "lines": 10,
+    "changes": 28,
+    "openings": 59
+  },
+  {
+    "name": "高雄",
+    "lines": 3,
+    "changes": 6,
+    "openings": 14
+  },
+  {
+    "name": "悉尼",
+    "lines": 1,
+    "changes": 11,
+    "openings": 6
+  }
+]

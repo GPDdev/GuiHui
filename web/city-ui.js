@@ -32,8 +32,8 @@ function cityControls(){
       <div id="mapLoading" role="status">搜索后可拖动地图，调整拍摄范围</div>
       <progress id="mapProgress" hidden max="1" value="0"></progress></div>
       <div id="placeStatus" class="help">按回车自动加载。工程会保存路网底图。</div>
-      <div class="credit">地图由 <a target="_blank" rel="noopener" href="https://openfreemap.org/">OpenFreeMap</a> 提供，使用 <a target="_blank" rel="noopener" href="https://openmaptiles.org/">© OpenMapTiles</a> 和 <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> 数据。地名索引来自 <a target="_blank" rel="noopener" href="https://www.geonames.org/">GeoNames</a>（<a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，已筛选和修订）。<span id="dateCredit" hidden> 开通日据维基百科贡献者及公开资料整理（CC BY-SA 4.0）。</span></div>
-    </div>`,btn('close',null,'取消')+btn('city-current',null,reframe?'应用到当前工程':'保留线路换底图','',reframe?'primary':'outline')+btn('city-new','plus','新建工程并设站','','primary'));
+      <div class="credit">地图由 <a target="_blank" rel="noopener" href="https://openfreemap.org/">OpenFreeMap</a> 提供，使用 <a target="_blank" rel="noopener" href="https://openmaptiles.org/">© OpenMapTiles</a> 和 <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> 数据。地名索引来自 <a target="_blank" rel="noopener" href="https://www.geonames.org/">GeoNames</a>（<a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，已筛选和修订）。<span id="dateCredit" hidden> 历史记录据维基百科贡献者及公开资料整理（CC BY-SA 4.0）。</span></div>
+    </div>`,btn('close',null,'取消')+btn('city-current',null,reframe?'应用到当前工程':'保留线路换底图','',reframe?'primary':'outline')+btn('city-new','plus','新建工程并设站','','outline')+btn('city-export','export','直接生成视频','','primary'));
     action('city-current').hidden=atStart();
     action('city-new').hidden=reframe;
     $('importLabel').hidden=reframe;
@@ -81,7 +81,9 @@ function cityControls(){
   }
   const action=k=>modal.querySelector('[data-act='+k+']');
   function toggleApply(enabled){
-    action('city-new').disabled=action('city-current').disabled=!enabled;
+    action('city-new').className=importing()?'outline':'primary';
+    action('city-export').hidden=!importing();
+    action('city-export').disabled=action('city-new').disabled=action('city-current').disabled=!enabled;
     action('city-center').disabled=!selection;
     action('city-fit').disabled=!selection;
     action('city-new').textContent=importing()?'导入线网并编辑':'新建工程并设站';
@@ -122,11 +124,11 @@ function cityControls(){
     selection={...city,origin:i};network=result.network;
     $('metroBar').hidden=false;
     if(network?.segments?.length){
-      networkPoints=network.segments.flatMap(s=>s.points);
+      networkPoints=network.segments.flatMap(s=>s.points).concat(network.past?.footprint||[]);
       $('importLabel').hidden=false;$('importMetro').checked=true;
       action('city-fit').hidden=false;
       $('dateCredit').hidden=false;
-      $('lineStats').textContent=`${network.lines} 条线 / ${network.stations} 站 / ${network.segments.length} 段`+(network.renames?.length?' / '+network.renames.length+' 站改名':'')+(network.pending?'，'+network.pending+' 段日期待核实':'');
+      $('lineStats').textContent=`${network.lines} 条线 / ${network.stations} 站 / ${network.past?.count??network.segments.length} 段`+(network.past?.changes.length?' / '+network.past.changes.length+' 项变更':'')+(network.pending?'，'+network.pending+' 段日期待核实':'');
       fit();
     }else{
       network=null;networkPoints=[];
@@ -151,7 +153,7 @@ function cityControls(){
       const sx=ready.geo.dx/project.geo.dx;
       const [x,y]=RailGeo.toWorld(project.geo,ready.geo.lng,ready.geo.lat);
       const coords=projection({x,y,z:view.z*sx},cv.width,cv.height);
-      for(const g of book.lines){
+      for(const g of book.final){
         linePath(ctx,g,g.length,coords);trace(ctx,3.7,'white');trace(ctx,2.1,g.line.color);
         if(book.count<140)for(const n of g.nodes){
           const p=coords(n);circle(ctx,p.x,p.y,2,'white',g.line.color,1);
@@ -161,14 +163,16 @@ function cityControls(){
     toggleApply(true);
     const missing=(reframe||importing())&&!Metro.inside(reframe?oldPoints:networkPoints,ready.geo);
     const msg=$('placeStatus');
+    const former=importing()&&Object.values(network.past?.patches||{}).some(s=>s.historic);
     msg.classList.toggle('warning',missing);
     if(missing){
       msg.textContent='有站点或标记在画面外，请扩大范围、拖动地图或点「适配全网」。';
+      action('city-export').disabled=true;
       action(reframe?'city-current':'city-new').disabled=true;
     }else if(reframe){
       msg.textContent='拖动预览图调整中心。应用后保留线路、车辆段、标注和规划，可撤销。';
     }else{
-      msg.textContent=ready.geo.city+'，宽 '+ready.geo.span+' km。拖动预览图可调整中心。'+(project||startDraft?'新建会替换当前草稿，可撤销恢复。':importing()?'各段按开通日期排列，导入后均可修改。':'');
+      msg.textContent=ready.geo.city+'，宽 '+ready.geo.span+' km。拖动预览图可调整中心。'+(project||startDraft?'新建会替换当前草稿，可撤销恢复。':importing()?former?'紫色虚线为已退出运营的旧线。':'开通和历史事件按日期播放，均可编辑。':'');
     }
   }
   async function load(){
@@ -195,7 +199,7 @@ function cityControls(){
       $('placeStatus').textContent=(err.message==='Failed to fetch'?'本机服务连接中断，请重新打开轨绘。':err.message)+(reframe?' 调整范围重试。':' 点击“加载地图”重试。');
     }
   }
-  async function apply(fresh){
+  async function apply(fresh,exportNow=false){
     if(!ready)return;
     const data=ready,useNetwork=fresh&&importing();
     toggleApply(false);
@@ -205,6 +209,10 @@ function cityControls(){
         const p={...emptyProject(name+'地铁'),...data,events:[newLine()]};
         if(useNetwork)Metro.populate(p,network);
         await loadProject(p,!useNetwork);
+        if(useNetwork&&network.past?.changes.length){
+          if(activeEvent()?.type!=='line')selectEvent(p.events.find(e=>e.type==='line').id);
+          actions['compare-state']({dataset:{view:'final'}});
+        }
       }else{
         const changes=[];
         if(project.geo&&project.baseType==='image'){
@@ -229,6 +237,7 @@ function cityControls(){
       }
       $('quickCity').value='';modal.close();hideSides();mapCanvas.focus({preventScroll:true});
       note(useNetwork?'已导入'+network.lines+' 条线路，可编辑或新建架空线路':reframe?'取景已更新，原有点位与线路已保留':'已加载'+data.geo.city+'，可直接点击设站');
+      if(exportNow&&useNetwork)actions.export();
     }catch(err){toggleApply(true);problem(err.message)}
   }
   function open(query='',current=false){
@@ -257,7 +266,7 @@ function cityControls(){
       else selection={...candidates[selection.origin],origin:selection.origin};
       load();
     },
-    'city-fit':fit,'city-new':()=>apply(true),'city-current':()=>apply(false),
+    'city-fit':fit,'city-export':()=>apply(true,true),'city-new':()=>apply(true),'city-current':()=>apply(false),
     'toggle-refs':()=>{remember();project.hideRefs=!project.hideRefs;refresh({props:false})}
   });
 })();

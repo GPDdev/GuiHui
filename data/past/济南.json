@@ -1,0 +1,55 @@
+{
+  "city": "济南",
+  "sources": [
+    "https://news.e23.cn/jnnews/2024-11-22/2024B2200032.html",
+    "https://news.e23.cn/jnnews/2023-10-25/2023A2500034.html",
+    "https://en.wikipedia.org/w/index.php?title=Urban_rail_transit_in_China&oldid=1393717015",
+    "https://jtt.shandong.gov.cn/art/2024/11/22/art_15690_10322177.html",
+    "https://www.thepaper.cn/newsDetail_forward_34785390"
+  ],
+  "summary": "还原礼耕路原站名，裴家营站按单独启用时间显示。",
+  "events": [
+    {
+      "kind": "rename",
+      "no": "3",
+      "old": "礼耕路",
+      "name": "安成街",
+      "date": "2024-11",
+      "source": 0,
+      "note": "更名消息公布于3号线二期开通前夕，按月记录。"
+    }
+  ],
+  "overrides": {
+    "3": [
+      {
+        "date": "2019-12-28",
+        "phase": "一期",
+        "source": 2,
+        "from": "龙洞",
+        "to": "滩头"
+      },
+      {
+        "date": "2023-10-25",
+        "phase": "增开车站",
+        "names": [
+          "裴家营"
+        ],
+        "source": 1
+      },
+      {
+        "date": "2024-11-22",
+        "phase": "二期",
+        "source": 3,
+        "from": "滩头",
+        "to": "遥墙机场南"
+      },
+      {
+        "date": "2026-12-26",
+        "phase": "机场延伸段",
+        "source": 4,
+        "from": "遥墙机场南",
+        "to": "遥墙机场"
+      }
+    ]
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "city": "武汉",
+  "sources": [
+    "https://news.cjn.cn/sywh/202012/t3752481.htm",
+    "https://news.sina.com.cn/s/2020-12-11/doc-iiznctke5877422.shtml",
+    "https://m.cnhubei.com/content/2021-02/06/content_13617276.html",
+    "https://zh.wikipedia.org/wiki/%E5%BE%AA%E7%A4%BC%E9%97%A8%E7%AB%99",
+    "https://www.wuhan.gov.cn/sy/whyw/202212/t20221205_2109822.shtml",
+    "https://www.sohu.com/a/622598200_162758",
+    "https://m.cnhubei.com/content/2022-12/29/content_15346576.html",
+    "https://www.huangpi.gov.cn/ywdt/hpyw/202004/t20200420_1036249.html",
+    "https://fgw.wuhan.gov.cn/xwzx/mtgz/202004/t20200416_1011241.html",
+    "https://gzw.wuhan.gov.cn/ztzl_69/gzkyzl/202006/t20200617_1380463.html"
+  ],
+  "summary": "补录2020年1月23日停运与3月28日、4月8日、4月22日分批复运。还原1号线江汉路改为循礼门，以及地铁武汉东站、新荣换乘站的旧称。武汉东站以2020年12月查见的地铁官网线网图记月。",
+  "events": [
+    {
+      "kind": "rename",
+      "no": "1",
+      "name": "循礼门",
+      "old": "江汉路",
+      "date": "2010",
+      "source": 3,
+      "note": "避免与2号线江汉路站同名，具体改名日待考。"
+    },
+    {
+      "kind": "rename",
+      "no": "11",
+      "name": "武汉东站",
+      "old": "光谷火车站",
+      "date": "2020-12",
+      "source": 0,
+      "note": "2020年12月9日媒体查见地铁官网已使用武汉东站，实际切换日待考。"
+    },
+    {
+      "kind": "rename",
+      "no": "21",
+      "name": "新荣",
+      "old": "新荣客运站",
+      "date": "2022-12-30",
+      "source": 6,
+      "lineOnly": true,
+      "note": "阳逻线与1号线站内换乘通道启用，两站统一站名。"
+    },
+    {
+      "kind": "suspend",
+      "date": "2020-01-23",
+      "source": 7,
+      "untilSource": 8,
+      "no": "1",
+      "until": "2020-03-28"
+    },
+    {
+      "kind": "suspend",
+      "date": "2020-01-23",
+      "source": 7,
+      "untilSource": 8,
+      "no": "2",
+      "until": "2020-03-28"
+    },
+    {
+      "kind": "suspend",
+      "date": "2020-01-23",
+      "source": 7,
+      "untilSource": 8,
+      "no": "3",
+      "until": "2020-03-28"
+    },
+    {
+      "kind": "suspend",
+      "date": "2020-01-23",
+      "source": 7,
+      "untilSource": 8,
+      "no": "4",
+      "until": "2020-03-28"
+    },
+    {
+      "kind": "suspend",
+      "date": "2020-01-23",
+      "source": 7,
+      "untilSource": 8,
+      "no": "6",
+      "until": "2020-03-28"
+    },
+    {
+      "kind": "suspend",
+      "date": "2020-01-23",
+      "source": 7,
+      "untilSource": 8,
+      "no": "7",
+      "until": "2020-03-28"
+    },
+    {
+      "kind": "suspend",
+      "date": "2020-01-23",
+      "source": 7,
+      "untilSource": 9,
+      "no": "11",
+      "until": "2020-04-22"
+    },
+    {
+      "kind": "suspend",
+      "date": "2020-01-23",
+      "source": 7,
+      "untilSource": 9,
+      "no": "21",
+      "until": "2020-04-22"
+    },
+    {
+      "kind": "suspend",
+      "date": "2020-01-23",
+      "source": 7,
+      "untilSource": 9,
+      "no": "8",
+      "match": "金潭路",
+      "until": "2020-04-08"
+    },
+    {
+      "kind": "suspend",
+      "date": "2020-01-23",
+      "source": 7,
+      "untilSource": 9,
+      "no": "8",
+      "match": "野芷湖",
+      "opened": "2019-11-06",
+      "until": "2020-04-22"
+    }
+  ]
+}

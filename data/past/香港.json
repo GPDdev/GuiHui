@@ -1,0 +1,712 @@
+{
+  "city": "香港",
+  "summary": "从九广铁路英段追溯至现有重铁，补入尖沙咀旧总站、沙头角和和合石支线、大埔滘、旧大埔墟、东隧旧走向及屯马线前身。早期线位、支线站点按旧址或地名近似，只绘可确认的主要站。未覆盖所有临时站、战时中断、轻铁与港岛电车。",
+  "sources": [
+    "https://www.grs.gov.hk/ws/online/KCR/tc/sec1/story-1.html",
+    "https://www.kcrc.com.hk/tc/about-kcrc/history.html",
+    "https://www.grs.gov.hk/ws/online/KCR/tc/sec1/subsec-4.html",
+    "https://www.amo.gov.hk/filemanager/amo/common/form/Declared_Monuments_in_HK_Part_G.pdf#page=32",
+    "https://zh.wikipedia.org/wiki/香港鐵路博物館",
+    "https://zh.wikipedia.org/wiki/大埔墟站",
+    "https://zh.wikipedia.org/wiki/大埔滘站",
+    "https://zh.wikipedia.org/wiki/和合石支線",
+    "https://zh.wikipedia.org/wiki/九龍車站_(尖沙咀)",
+    "https://zh.wikipedia.org/wiki/孔嶺站",
+    "https://zh.wikipedia.org/wiki/沙頭角支線",
+    "https://www.grs.gov.hk/ws/online/KCR/tc/sec3/story-1.html",
+    "https://www.iso.cuhk.edu.hk/chinese/publications/newsletter/index.aspx?issueid=1145",
+    "https://zh.wikipedia.org/wiki/荃灣綫",
+    "https://zh.wikipedia.org/wiki/觀塘綫",
+    "https://www.hyd.gov.hk/tc/road_and_railway/railway_network/ktl/index.html",
+    "https://www.td.gov.hk/tc/publications_and_press_releases/press_releases/transport_department/index_id_379.html",
+    "https://www.mtr.com.hk/archive/corporate/ch/investor/2009frpt_c/CMTRAR2009F.pdf#page=17",
+    "https://zh.wikipedia.org/wiki/屯馬綫",
+    "https://www.mtr.com.hk/archive/corporate/ch/investor/annual2021/CMTRAR21.pdf#page=188",
+    "https://en.wikipedia.org/wiki/List_of_MTR_stations",
+    "https://www.amo.gov.hk/filemanager/amo/common/form/panelsonclocktower.pdf#page=2",
+    "https://www.hyd.gov.hk/tc/road_and_railway/railway_network/er/index.html",
+    "https://www.mtr.com.hk/archive/corporate/en/press_release/PR-22-030-C.pdf",
+    "https://www.hongkongcompanysearch.com/life/place/131971",
+    "https://en.wikipedia.org/wiki/Shek_Chung_Au",
+    "https://en.wikipedia.org/wiki/Lung_Yeuk_Tau",
+    "https://en.wikipedia.org/wiki/Tai_Po_Kau_station",
+    "https://www.mtr.com.hk/en/corporate/images/investor/2014frpt/EMTRAR2014F.pdf#page=30",
+    "https://hongkongstory.org/chronicle/archive/1979/12",
+    "https://www.legco.gov.hk/yr01-02/english/panels/tp/papers/tp0712cb1-2202-2e.pdf",
+    "https://www.kcrc.com/tc/about-kcrc/history.html"
+  ],
+  "events": [
+    {
+      "kind": "withdrawn",
+      "no": "EAL",
+      "line": "九廣鐵路英段",
+      "phase": "尖沙咀舊總站段",
+      "color": "#53b7e8",
+      "mode": "铁路",
+      "opened": "1910-10-01",
+      "date": "1975-11-30",
+      "openingSource": 2,
+      "source": 8,
+      "stations": [
+        "旺角東",
+        [
+          "",
+          114.1758,
+          22.3134
+        ],
+        [
+          "",
+          114.1817,
+          22.3072
+        ],
+        [
+          "",
+          114.1824,
+          22.303
+        ],
+        [
+          "",
+          114.18,
+          22.3
+        ],
+        [
+          "",
+          114.1762,
+          22.2971
+        ],
+        [
+          "",
+          114.1743,
+          22.2959
+        ],
+        [
+          "九龍",
+          114.169079,
+          22.294157,
+          "Kowloon"
+        ]
+      ],
+      "note": "南端总站改设红磡。旧线按尖沙咀海旁示意，早期临时站并入总站表示。"
+    },
+    {
+      "kind": "withdrawn",
+      "no": "STK",
+      "line": "沙頭角支線",
+      "phase": "窄軌鐵路",
+      "color": "#976333",
+      "mode": "铁路",
+      "opened": "1912-04-01",
+      "suspended": "1928-04-01",
+      "date": "1928-06",
+      "demolished": true,
+      "source": 0,
+      "stations": [
+        "粉嶺",
+        [
+          "",
+          114.141,
+          22.498
+        ],
+        [
+          "龍躍頭",
+          114.1472,
+          22.5058,
+          "Lung Yeuk Tau"
+        ],
+        [
+          "",
+          114.1584,
+          22.5085
+        ],
+        [
+          "洪嶺",
+          114.1646,
+          22.5118,
+          "Hung Leng"
+        ],
+        [
+          "",
+          114.1771,
+          22.5176
+        ],
+        [
+          "禾坑",
+          114.1934,
+          22.5278,
+          "Wo Hang"
+        ],
+        [
+          "石涌凹",
+          114.2091,
+          22.5367,
+          "Shek Chung Au"
+        ],
+        [
+          "沙頭角",
+          114.2239,
+          22.5456,
+          "Sha Tau Kok"
+        ]
+      ],
+      "note": "全线于当年6月拆除，旧站与线位按沿途地名示意。"
+    },
+    {
+      "kind": "withdrawn",
+      "no": "WHS",
+      "line": "和合石支線",
+      "phase": "墓地支線",
+      "color": "#71618d",
+      "mode": "铁路",
+      "opened": "1950-09-11",
+      "date": "1983-04-10",
+      "source": 7,
+      "stations": [
+        "粉嶺",
+        [
+          "",
+          114.14265,
+          22.4893
+        ],
+        [
+          "",
+          114.1427,
+          22.4875
+        ],
+        [
+          "和合石",
+          114.13646,
+          22.4801,
+          "Wo Hop Shek"
+        ]
+      ],
+      "note": "主要在扫墓时节开行。旧站位置按铭贤路附近示意。"
+    },
+    {
+      "kind": "lost",
+      "no": "EAL",
+      "after": "粉嶺",
+      "before": "沙田",
+      "name": "大埔滘",
+      "en": "Tai Po Kau",
+      "at": [
+        114.18278,
+        22.44083
+      ],
+      "date": "1983-05-02",
+      "source": 6,
+      "note": "大埔滘站关闭，车站后来拆除。"
+    },
+    {
+      "kind": "rename",
+      "no": "EAL",
+      "name": "大埔滘",
+      "old": "大埔",
+      "oldEn": "Tai Po",
+      "date": "1965-01-01",
+      "source": 6
+    },
+    {
+      "kind": "relocate",
+      "no": "EAL",
+      "name": "大埔墟",
+      "old": [
+        114.16373,
+        22.4483
+      ],
+      "date": "1983-04-07",
+      "source": 5,
+      "note": "新大埔墟站启用，旧站后来成为香港铁路博物馆。"
+    },
+    {
+      "kind": "rename",
+      "no": "EAL",
+      "name": "旺角東",
+      "old": "油蔴地",
+      "oldEn": "Yaumati",
+      "new": "旺角",
+      "newEn": "Mong Kok",
+      "date": "1968-12-31",
+      "source": 11
+    },
+    {
+      "kind": "rename",
+      "no": "EAL",
+      "name": "旺角東",
+      "old": "旺角",
+      "oldEn": "Mong Kok",
+      "date": "2007-12-02",
+      "source": 11,
+      "note": "两铁合并，原东铁旺角站改称旺角东。"
+    },
+    {
+      "kind": "rename",
+      "no": "EAL",
+      "name": "大學",
+      "old": "馬料水",
+      "oldEn": "Ma Liu Shui",
+      "date": "1967-01-01",
+      "source": 12
+    },
+    {
+      "kind": "rename",
+      "no": "EAL",
+      "name": "紅磡",
+      "old": "九龍",
+      "oldEn": "Kowloon",
+      "date": "1996",
+      "source": 1,
+      "note": "原九龙总站改称红磡站，日期精确到年。"
+    },
+    {
+      "kind": "rename",
+      "no": "TWL",
+      "name": "旺角",
+      "old": "旺角",
+      "oldEn": "Argyle",
+      "date": "1985-05-31",
+      "source": 13,
+      "note": "英文站名由 Argyle 改用现名。"
+    },
+    {
+      "kind": "rename",
+      "no": "TWL",
+      "name": "油麻地",
+      "old": "油麻地",
+      "oldEn": "Waterloo",
+      "date": "1985-05-31",
+      "source": 13,
+      "note": "英文站名由 Waterloo 改用现名。"
+    },
+    {
+      "kind": "rename",
+      "no": "TWL",
+      "name": "中環",
+      "old": "中環",
+      "oldEn": "Chater",
+      "date": "1985-05-31",
+      "source": 13,
+      "note": "英文站名由 Chater 改用现名。"
+    },
+    {
+      "kind": "recode",
+      "no": "TWL",
+      "match": "佐敦",
+      "opened": "1979-12-16",
+      "oldNo": "MIS",
+      "oldColor": "#238c62",
+      "oldName": "修正早期系統",
+      "date": "1982-04-26",
+      "source": 13
+    },
+    {
+      "kind": "recode",
+      "no": "TWL",
+      "match": "金鐘",
+      "opened": "1980-02-12",
+      "oldNo": "MIS",
+      "oldColor": "#238c62",
+      "oldName": "修正早期系統",
+      "date": "1982-04-26",
+      "source": 13
+    },
+    {
+      "kind": "recode",
+      "no": "KTL",
+      "match": "觀塘",
+      "opened": "1979-10-01",
+      "oldNo": "MIS",
+      "oldColor": "#238c62",
+      "oldName": "修正早期系統",
+      "date": "1982-04-26",
+      "source": 14
+    },
+    {
+      "kind": "recode",
+      "no": "KTL",
+      "match": "石硤尾",
+      "opened": "1979-12-16",
+      "oldNo": "MIS",
+      "oldColor": "#238c62",
+      "oldName": "修正早期系統",
+      "date": "1982-04-26",
+      "source": 14
+    },
+    {
+      "kind": "withdrawn",
+      "no": "KTL",
+      "line": "觀塘綫",
+      "phase": "東隧過海段",
+      "color": "#00ab4e",
+      "mode": "地铁",
+      "opened": "1989-08-06",
+      "date": "2002-08-04",
+      "stations": [
+        {
+          "anchor": "藍田"
+        },
+        [
+          "",
+          114.232,
+          22.2997
+        ],
+        [
+          "",
+          114.2117,
+          22.2889
+        ],
+        "鰂魚涌"
+      ],
+      "source": 16,
+      "openingSource": 15,
+      "note": "观塘线不再直通港岛，改在油塘换乘过海。旧联络线按站间示意。"
+    },
+    {
+      "kind": "recode",
+      "no": "TKL",
+      "match": "鰂魚涌",
+      "opened": "1989-08-06",
+      "oldNo": "KTL",
+      "date": "2002-08-04",
+      "source": 16
+    },
+    {
+      "kind": "recode",
+      "no": "TKL",
+      "match": "北角",
+      "opened": "2001-09-27",
+      "oldNo": "KTL",
+      "date": "2002-08-04",
+      "source": 16
+    },
+    {
+      "kind": "recode",
+      "no": "TML",
+      "match": "尖東",
+      "opened": "2004-10-24",
+      "oldNo": "EAL",
+      "date": "2009-08-16",
+      "source": 17,
+      "note": "红磡至尖东段改由西铁线运营。"
+    },
+    {
+      "kind": "recode",
+      "no": "TML",
+      "match": "烏溪沙",
+      "oldNo": "MOS",
+      "oldName": "馬鞍山綫",
+      "oldColor": "#9a6247",
+      "date": "2020-02-14",
+      "source": 18
+    },
+    {
+      "kind": "recode",
+      "no": "TML",
+      "match": "屯門",
+      "opened": "2003-12-20",
+      "oldNo": "WRL",
+      "oldName": "西鐵綫",
+      "oldColor": "#a3238e",
+      "date": "2021-06-27",
+      "source": 19
+    },
+    {
+      "kind": "recode",
+      "no": "TML",
+      "match": "紅磡",
+      "opened": "2004-10-24",
+      "oldNo": "WRL",
+      "oldName": "西鐵綫",
+      "oldColor": "#a3238e",
+      "date": "2021-06-27",
+      "source": 19
+    },
+    {
+      "kind": "recode",
+      "no": "TML",
+      "match": "柯士甸",
+      "opened": "2009-08-16",
+      "oldNo": "WRL",
+      "oldName": "西鐵綫",
+      "oldColor": "#a3238e",
+      "date": "2021-06-27",
+      "source": 19
+    },
+    {
+      "kind": "recode",
+      "no": "EAL",
+      "oldNo": "KCR",
+      "oldName": "九廣鐵路英段",
+      "oldColor": "#9b2929",
+      "date": "1996",
+      "source": 31,
+      "note": "九广铁路改称东铁，时间精确到年。"
+    }
+  ],
+  "overrides": {
+    "EAL": [
+      {
+        "date": "1910-10-01",
+        "phase": "九廣鐵路英段",
+        "source": 1,
+        "from": "上水",
+        "to": "旺角東",
+        "exclude": [
+          "上水",
+          "太和",
+          "大學",
+          "火炭",
+          "大圍",
+          "九龍塘",
+          "大埔墟"
+        ]
+      },
+      {
+        "date": "1910-10-01",
+        "phase": "九廣鐵路英段",
+        "source": 21,
+        "from": "羅湖",
+        "to": "上水",
+        "exclude": [
+          "羅湖",
+          "上水"
+        ]
+      },
+      {
+        "date": "1913",
+        "phase": "上水小站啟用",
+        "source": 1,
+        "names": [
+          "上水"
+        ]
+      },
+      {
+        "date": "1913",
+        "phase": "舊大埔墟站",
+        "source": 3,
+        "names": [
+          "大埔墟"
+        ]
+      },
+      {
+        "date": "1949-10-14",
+        "phase": "羅湖邊境總站",
+        "source": 20,
+        "names": [
+          "羅湖"
+        ]
+      },
+      {
+        "date": "1956-09-24",
+        "phase": "馬料水站啟用",
+        "source": 20,
+        "names": [
+          "大學"
+        ]
+      },
+      {
+        "date": "1975-11-30",
+        "phase": "紅磡新總站",
+        "source": 20,
+        "from": "紅磡",
+        "to": "旺角東"
+      },
+      {
+        "date": "1978-10-07",
+        "phase": "馬場支綫",
+        "source": 20,
+        "from": "大學",
+        "to": "沙田"
+      },
+      {
+        "date": "1982-05-06",
+        "phase": "九龍塘站啟用",
+        "source": 1,
+        "names": [
+          "九龍塘"
+        ]
+      },
+      {
+        "date": "1983-08-15",
+        "phase": "大圍站啟用",
+        "source": 20,
+        "names": [
+          "大圍"
+        ]
+      },
+      {
+        "date": "1985-02-15",
+        "phase": "火炭站啟用",
+        "source": 20,
+        "names": [
+          "火炭"
+        ]
+      },
+      {
+        "date": "1989-05-09",
+        "phase": "太和站啟用",
+        "source": 20,
+        "names": [
+          "太和"
+        ]
+      },
+      {
+        "date": "2007-08-15",
+        "phase": "落馬洲支綫",
+        "source": 20,
+        "from": "上水",
+        "to": "落馬洲"
+      },
+      {
+        "date": "2022-05-15",
+        "phase": "過海段",
+        "source": 23,
+        "from": "紅磡",
+        "to": "金鐘"
+      }
+    ],
+    "KTL": [
+      {
+        "date": "1979-10-01",
+        "phase": "修正早期系統首段",
+        "source": 28,
+        "from": "觀塘",
+        "to": "石硤尾"
+      },
+      {
+        "date": "1979-12-16",
+        "phase": "修正早期系統延伸",
+        "source": 29,
+        "from": "石硤尾",
+        "to": "油麻地",
+        "exclude": [
+          "太子",
+          "旺角",
+          "油麻地"
+        ]
+      },
+      {
+        "date": "1979-12-22",
+        "phase": "油麻地站",
+        "source": 20,
+        "names": [
+          "油麻地"
+        ]
+      },
+      {
+        "date": "1979-12-31",
+        "phase": "旺角站",
+        "source": 20,
+        "names": [
+          "旺角"
+        ]
+      },
+      {
+        "date": "1982-05-10",
+        "phase": "太子站啟用",
+        "source": 13,
+        "names": [
+          "太子"
+        ]
+      },
+      {
+        "date": "1989-08-06",
+        "phase": "東隧北段",
+        "source": 15,
+        "exclude": [
+          "藍田"
+        ],
+        "from": "觀塘",
+        "to": "藍田"
+      },
+      {
+        "date": "1989-10-01",
+        "phase": "藍田站",
+        "source": 20,
+        "names": [
+          "藍田"
+        ]
+      },
+      {
+        "date": "2002-08-04",
+        "phase": "延伸至油塘",
+        "source": 30,
+        "from": "藍田",
+        "to": "油塘"
+      },
+      {
+        "date": "2002-08-18",
+        "phase": "延伸至調景嶺",
+        "source": 30,
+        "from": "油塘",
+        "to": "調景嶺"
+      },
+      {
+        "date": "2016-10-23",
+        "phase": "延伸至黃埔",
+        "source": 20,
+        "from": "油麻地",
+        "to": "黃埔"
+      }
+    ],
+    "TWL": [
+      {
+        "date": "1979-12-16",
+        "phase": "修正早期系統延伸",
+        "source": 29,
+        "from": "旺角",
+        "to": "尖沙咀",
+        "exclude": [
+          "旺角",
+          "油麻地"
+        ]
+      },
+      {
+        "date": "1979-12-22",
+        "phase": "油麻地站",
+        "source": 13,
+        "names": [
+          "油麻地"
+        ]
+      },
+      {
+        "date": "1979-12-31",
+        "phase": "旺角站",
+        "source": 13,
+        "names": [
+          "旺角"
+        ]
+      },
+      {
+        "date": "1980-02-12",
+        "phase": "修正早期系統過海段",
+        "source": 13,
+        "from": "尖沙咀",
+        "to": "中環"
+      },
+      {
+        "date": "1982-05-10",
+        "phase": "荃灣支綫通車",
+        "source": 13,
+        "from": "荃灣",
+        "to": "旺角",
+        "exclude": [
+          "美孚",
+          "荔枝角",
+          "長沙灣",
+          "深水埗"
+        ]
+      },
+      {
+        "date": "1982-05-17",
+        "phase": "沿途四站啟用",
+        "source": 13,
+        "names": [
+          "美孚",
+          "荔枝角",
+          "長沙灣",
+          "深水埗"
+        ]
+      }
+    ]
+  }
+}

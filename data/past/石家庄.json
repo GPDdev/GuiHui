@@ -1,0 +1,53 @@
+{
+  "city": "石家庄",
+  "sources": [
+    "https://www.sjz.gov.cn/columns/839b1981-330e-4901-aba5-6c392154ce03/202612/27/fd1cc5e2-1eaa-4bdf-b0a9-5aa9001f5997.html",
+    "https://news.dichan.sina.com.cn/news/48ae77b9-6cff-4fb4-9efa-4390436d3407",
+    "https://hebei.cri.cn/20170615/393a7251-f384-ed8e-986e-6a3639f94a2e.html",
+    "https://www.xinhuanet.com/politics/2021-01/09/c_1126963579.htm",
+    "https://www.xinhuanet.com/politics/2021-02/19/c_1127116066.htm"
+  ],
+  "summary": "2021年1月9日线网停运，2月19日恢复。首开工程开放五天免费试乘，市民凭票体验。核对1号线向正定和鹿泉延伸的开通节点。东杜庄和南村的名称调整发生在开通前，未作为运营期更名收录。",
+  "events": [
+    {
+      "kind": "trial",
+      "no": "1",
+      "date": "2017-06-14",
+      "opened": "2017-06-26",
+      "note": "首开工程开放五天免费试乘，市民凭票体验。",
+      "source": 2
+    },
+    {
+      "kind": "trial",
+      "no": "3",
+      "date": "2017-06-14",
+      "opened": "2017-06-26",
+      "note": "3号线首开段同步开放试乘。",
+      "source": 2
+    },
+    {
+      "kind": "suspend",
+      "no": "1",
+      "date": "2021-01-09",
+      "until": "2021-02-19",
+      "source": 3,
+      "untilSource": 4
+    },
+    {
+      "kind": "suspend",
+      "no": "2",
+      "date": "2021-01-09",
+      "until": "2021-02-19",
+      "source": 3,
+      "untilSource": 4
+    },
+    {
+      "kind": "suspend",
+      "no": "3",
+      "date": "2021-01-09",
+      "until": "2021-02-19",
+      "source": 3,
+      "untilSource": 4
+    }
+  ]
+}

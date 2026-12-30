@@ -32,9 +32,9 @@ Object.assign(actions,{
       const {cities}=await api('/api/metro',{list:true});
       if(!atStart()||modal.open)return;
       const cells=cities.sort((a,b)=>a.name.localeCompare(b.name,'zh-CN')).map(c=>
-        `<button data-act="choose-network" data-name="${esc(c.name)}"><b>${esc(c.name)}</b><small>${c.lines} 条线</small></button>`);
+        `<button data-act="choose-network" data-name="${esc(c.name)}"><b>${esc(c.name)}</b><small>${c.lines} 线 / ${c.openings+c.changes} 项</small></button>`);
       showDialog('已收录线网的 '+cities.length+' 座城市',fields(
-        help('按拼音排列。选择城市即可查看线路和开通记录。其他城市可在起始页搜索，加载地图后自行建线。'),
+        help('按拼音排列。每城列出现网线号数和时间轴记录总数。选好城市即可直接生成视频，也可以先调整线路和历史事件。'),
         '<div id="catalogGrid">'+cells.join('')+'</div>'));
     }catch(err){note(err.message)}
   },

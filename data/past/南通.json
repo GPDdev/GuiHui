@@ -1,0 +1,19 @@
+{
+  "city": "南通",
+  "sources": [
+    "https://finance.sina.com.cn/wm/2026-10-26/doc-iniwqart2148355.shtml",
+    "https://nantong.xiangxundao.cn/news/00yn7tk5",
+    "https://www.ntrailway.com/html/ntrt/default/xinwenzhongxin/gongsidongtai/1589508947688038401.html"
+  ],
+  "summary": "市民于11月5日至6日体验1号线。已核对2号线南通火车站晚于线路首通，2026年10月28日开站。暂未核定其他运营后更名与迁站。",
+  "events": [
+    {
+      "kind": "trial",
+      "no": "1",
+      "date": "2022-11-05",
+      "opened": "2022-11-10",
+      "note": "市民于11月5日至6日体验1号线。",
+      "source": 2
+    }
+  ]
+}

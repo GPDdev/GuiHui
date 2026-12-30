@@ -1,0 +1,27 @@
+{
+  "city": "洛阳",
+  "sources": [
+    "https://www.lysubway.com.cn/company_notice/detail/2644.html",
+    "https://zh.wikipedia.org/wiki/%E5%90%AF%E6%98%8E%E5%8D%97%E8%B7%AF%E7%AB%99"
+  ],
+  "summary": "1号线青年宫站更名为洛邑古城站，采用运营方公告中的启动日期。启明南路站增列副站名，按月记录。",
+  "events": [
+    {
+      "kind": "rename",
+      "no": "1",
+      "name": "洛邑古城",
+      "old": "青年宫",
+      "date": "2024-03-04",
+      "source": 0
+    },
+    {
+      "kind": "rename",
+      "no": "1",
+      "name": "启明南路·河南省洛阳正骨医院",
+      "old": "启明南路",
+      "date": "2025-03",
+      "source": 1,
+      "note": "站名标识增加河南省洛阳正骨医院副站名。"
+    }
+  ]
+}

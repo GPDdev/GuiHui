@@ -1,0 +1,797 @@
+{
+  "city": "重庆",
+  "sources": [
+    "https://news.focus.cn/cq/2016-04-22/10839319.html",
+    "https://cq.cri.cn/20171204/86e3e523-a4d4-fd0e-58de-959def7a32c5.html",
+    "https://www.baike.com/wikiid/3747397007229309127",
+    "https://www.sina.cn/news/detail/4444283832138043.html",
+    "https://www.sohu.com/a/70994715_355653",
+    "https://www.cq.gov.cn/ywdt/bmts/201812/t20181228_8655180.html",
+    "https://zh.wikipedia.org/wiki/%E9%87%8D%E5%BA%86%E8%BD%A8%E9%81%93%E4%BA%A4%E9%80%9A%E8%BD%A6%E7%AB%99%E5%88%97%E8%A1%A8",
+    "https://china-emu.cn/UrbanRails/Line/500000/",
+    "https://zfcxjw.cq.gov.cn/zjzj/tszj/gdjt/202211/t20221128_11340099.html",
+    "https://zh.wikipedia.org/wiki/%E9%87%8D%E5%BA%86%E8%BD%A8%E9%81%93%E4%BA%A4%E9%80%9A3%E5%8F%B7%E7%BA%BF",
+    "https://zfcxjw.cq.gov.cn/zjzj/tszj/gdjt/202211/t20221128_11340139.html",
+    "https://politics.people.com.cn/n/2014/0925/c70731-25732815.html",
+    "https://www.china-emu.cn/UrbanRails/Line/500050/",
+    "https://china-emu.cn/UrbanRails/Line/500040/",
+    "https://m.wxnum.cn/zqgdjt-wx-1.html",
+    "https://news.sina.com.cn/o/2012-12-29/025925921021.shtml",
+    "https://news.sina.cn/2015-10-24/detail-ifxizwti7011002.d.html",
+    "https://news.sina.com.cn/o/2012-09-28/053925271083.shtml",
+    "https://www.china-emu.cn/UrbanRails/Line/500060/",
+    "https://zh.wikipedia.org/wiki/%E9%87%8D%E5%BA%86%E8%BD%A8%E9%81%93%E4%BA%A4%E9%80%9A2%E5%8F%B7%E7%BA%BF",
+    "https://zfcxjw.cq.gov.cn/zjzj/tszj/gdjt/202211/t20221128_11340152.html",
+    "https://fzggw.cq.gov.cn/zwxx/bmdt/202002/t20200212_5203311.html",
+    "https://zh.wikipedia.org/wiki/%E8%B0%A2%E5%AE%B6%E6%B9%BE%E7%AB%99",
+    "https://www.cq.gov.cn/gzh/csts/202408/t20240807_13475173_app.html",
+    "https://app.cqrb.cn/economic/2018-12-28/64043_pc.html",
+    "https://admin.cq.gov.cn/ywdt/bmts/202201/t20220124_10333339.html",
+    "https://wap.cq.gov.cn/zwgk/zfxxgkzl/fdzdgknr/zdxm/dtxx/202301/t20230118_11521462.html",
+    "https://news.sina.com.cn/c/2005-06-18/13066207039s.shtml",
+    "https://www.cq.gov.cn/ywdt/bmts/202201/t20220119_10317477.html",
+    "https://www.cq.gov.cn/ywdt/bmts/202203/t20220309_10482226.html",
+    "https://cq.people.com.cn/n2/2022/0222/c365402-35143476.html",
+    "https://jtj.cq.gov.cn/sy_240/bmdt/202203/t20220308_10475148.html"
+  ],
+  "summary": "还原2号线分段观光试乘、七座车站的旧称和2022年环线分段停复运。2号线观光期只标各段端站，常规中途停靠以2004年12月28日起的记录为准。谢家湾站启用日各来源不一，暂按2006年7月记。未收入缆车和索道。",
+  "overrides": {
+    "1": [
+      {
+        "date": "2011-07-28",
+        "phase": "首通段",
+        "source": 8,
+        "from": "较场口",
+        "to": "沙坪坝",
+        "exclude": [
+          "高庙村",
+          "马家岩"
+        ]
+      },
+      {
+        "date": "2011-09-27",
+        "phase": "东延",
+        "source": 6,
+        "from": "小什字",
+        "to": "较场口"
+      },
+      {
+        "date": "2011-10-17",
+        "phase": "增开车站",
+        "names": [
+          "高庙村"
+        ],
+        "source": 6
+      },
+      {
+        "date": "2012-12-20",
+        "phase": "西延",
+        "source": 8,
+        "from": "沙坪坝",
+        "to": "大学城",
+        "exclude": [
+          "微电园",
+          "石井坡"
+        ]
+      },
+      {
+        "date": "2013-03-28",
+        "phase": "增开车站",
+        "names": [
+          "微电园"
+        ],
+        "source": 6
+      },
+      {
+        "date": "2013-09-25",
+        "phase": "增开车站",
+        "names": [
+          "马家岩"
+        ],
+        "source": 6
+      },
+      {
+        "date": "2014-09-28",
+        "phase": "增开车站",
+        "names": [
+          "石井坡"
+        ],
+        "source": 11
+      },
+      {
+        "date": "2014-12-30",
+        "phase": "西延",
+        "source": 8,
+        "from": "大学城",
+        "to": "尖顶坡"
+      },
+      {
+        "date": "2019-12-30",
+        "phase": "西延",
+        "source": 8,
+        "from": "尖顶坡",
+        "to": "璧山"
+      },
+      {
+        "date": "2020-12-31",
+        "phase": "东延",
+        "source": 8,
+        "from": "朝天门",
+        "to": "小什字"
+      }
+    ],
+    "2": [
+      {
+        "date": "2004-11-06",
+        "phase": "观光试运行",
+        "source": 19,
+        "from": "大坪",
+        "to": "动物园",
+        "exclude": [
+          "杨家坪",
+          "袁家岗",
+          "谢家湾"
+        ]
+      },
+      {
+        "date": "2004-12-11",
+        "phase": "一期全线观光试运行",
+        "source": 19,
+        "from": "较场口",
+        "to": "大坪",
+        "exclude": [
+          "李子坝",
+          "牛角沱",
+          "大溪沟",
+          "临江门",
+          "佛图关",
+          "曾家岩",
+          "黄花园"
+        ]
+      },
+      {
+        "date": "2004-12-28",
+        "phase": "增开车站",
+        "names": [
+          "杨家坪",
+          "袁家岗",
+          "李子坝",
+          "牛角沱",
+          "大溪沟",
+          "临江门"
+        ],
+        "source": 21
+      },
+      {
+        "date": "2005-04-09",
+        "phase": "增开车站",
+        "names": [
+          "佛图关"
+        ],
+        "source": 19
+      },
+      {
+        "date": "2005-06-15",
+        "phase": "增开车站",
+        "names": [
+          "曾家岩"
+        ],
+        "source": 19
+      },
+      {
+        "date": "2005-06-18",
+        "phase": "增开车站",
+        "names": [
+          "黄花园"
+        ],
+        "source": 19
+      },
+      {
+        "date": "2006-07-01",
+        "phase": "二期",
+        "source": 19,
+        "from": "动物园",
+        "to": "新山村"
+      },
+      {
+        "date": "2006-07-10",
+        "phase": "增开车站",
+        "names": [
+          "谢家湾"
+        ],
+        "source": 22
+      },
+      {
+        "date": "2014-12-30",
+        "phase": "南延",
+        "source": 19,
+        "from": "新山村",
+        "to": "鱼洞"
+      }
+    ],
+    "3": [
+      {
+        "date": "2011-09-29",
+        "phase": "首通段",
+        "source": 9,
+        "from": "两路口",
+        "to": "鸳鸯",
+        "exclude": [
+          "童家院子",
+          "红旗河沟",
+          "郑家院子",
+          "龙头寺"
+        ]
+      },
+      {
+        "date": "2011-10-08",
+        "phase": "北延",
+        "source": 9,
+        "from": "鸳鸯",
+        "to": "长福路"
+      },
+      {
+        "date": "2011-12-30",
+        "phase": "南延",
+        "source": 9,
+        "from": "重庆交通大学",
+        "to": "两路口",
+        "exclude": [
+          "铜元局",
+          "工贸"
+        ]
+      },
+      {
+        "date": "2011-12-30",
+        "phase": "北延",
+        "source": 9,
+        "from": "长福路",
+        "to": "江北机场T2航站楼"
+      },
+      {
+        "date": "2011-12-30",
+        "phase": "增开车站",
+        "names": [
+          "童家院子"
+        ],
+        "source": 9
+      },
+      {
+        "date": "2012-03-01",
+        "phase": "增开车站",
+        "names": [
+          "红旗河沟"
+        ],
+        "source": 9
+      },
+      {
+        "date": "2012-05-01",
+        "phase": "增开车站",
+        "names": [
+          "郑家院子"
+        ],
+        "source": 9
+      },
+      {
+        "date": "2012-12-28",
+        "phase": "南延",
+        "source": 15,
+        "from": "鱼洞",
+        "to": "重庆交通大学",
+        "exclude": [
+          "岔路口",
+          "花溪",
+          "金竹"
+        ]
+      },
+      {
+        "date": "2012-12-28",
+        "phase": "增开车站",
+        "names": [
+          "铜元局",
+          "工贸"
+        ],
+        "source": 9
+      },
+      {
+        "date": "2013-01-31",
+        "phase": "增开车站",
+        "names": [
+          "岔路口",
+          "花溪",
+          "金竹"
+        ],
+        "source": 9
+      },
+      {
+        "date": "2013-02-05",
+        "phase": "增开车站",
+        "names": [
+          "龙头寺"
+        ],
+        "source": 9
+      },
+      {
+        "date": "2016-12-28",
+        "phase": "空港支线",
+        "source": 9,
+        "from": "碧津",
+        "to": "举人坝"
+      }
+    ],
+    "4": [
+      {
+        "date": "2018-12-28",
+        "phase": "一期",
+        "source": 5,
+        "from": "重庆北站北广场",
+        "to": "唐家沱",
+        "exclude": [
+          "港城"
+        ]
+      },
+      {
+        "date": "2019-01-11",
+        "phase": "西延",
+        "source": 13,
+        "from": "民安大道",
+        "to": "重庆北站北广场"
+      },
+      {
+        "date": "2022-06-18",
+        "phase": "二期",
+        "source": 13,
+        "from": "唐家沱",
+        "to": "黄岭"
+      },
+      {
+        "date": "2023-10-07",
+        "phase": "增开车站",
+        "names": [
+          "港城"
+        ],
+        "source": 6
+      },
+      {
+        "date": "2026-02-10",
+        "phase": "西延",
+        "source": 13,
+        "from": "石马河立交",
+        "to": "民安大道"
+      }
+    ],
+    "5": [
+      {
+        "date": "2017-12-28",
+        "phase": "一期北段",
+        "source": 12,
+        "from": "园博中心",
+        "to": "大龙山"
+      },
+      {
+        "date": "2018-12-24",
+        "phase": "延伸段",
+        "source": 12,
+        "from": "大龙山",
+        "to": "大石坝"
+      },
+      {
+        "date": "2021-01-20",
+        "phase": "一期南段",
+        "source": 12,
+        "from": "石桥铺",
+        "to": "跳磴"
+      },
+      {
+        "date": "2023-02-27",
+        "phase": "北延",
+        "source": 12,
+        "from": "悦港北路",
+        "to": "园博中心",
+        "exclude": [
+          "玉河沟"
+        ]
+      },
+      {
+        "date": "2023-11-30",
+        "phase": "贯通段",
+        "source": 12,
+        "from": "大石坝",
+        "to": "石桥铺"
+      },
+      {
+        "date": "2025-07-15",
+        "phase": "增开车站",
+        "names": [
+          "玉河沟"
+        ],
+        "source": 12
+      }
+    ],
+    "6": [
+      {
+        "date": "2012-09-28",
+        "phase": "首通段",
+        "source": 17,
+        "from": "五里店",
+        "to": "康庄",
+        "exclude": [
+          "冉家坝"
+        ]
+      },
+      {
+        "date": "2012-12-26",
+        "phase": "北延",
+        "source": 10,
+        "from": "康庄",
+        "to": "礼嘉",
+        "exclude": [
+          "九曲河"
+        ]
+      },
+      {
+        "date": "2013-01-20",
+        "phase": "增开车站",
+        "names": [
+          "冉家坝"
+        ],
+        "source": 6
+      },
+      {
+        "date": "2013-05-15",
+        "phase": "国博支线",
+        "source": 10,
+        "from": "礼嘉",
+        "to": "悦来",
+        "exclude": [
+          "欢乐谷",
+          "黄茅坪",
+          "高义口"
+        ]
+      },
+      {
+        "date": "2013-12-31",
+        "phase": "北延",
+        "source": 10,
+        "from": "礼嘉",
+        "to": "北碚",
+        "exclude": [
+          "西南大学",
+          "向家岗",
+          "曹家湾"
+        ]
+      },
+      {
+        "date": "2014-09-28",
+        "phase": "增开车站",
+        "names": [
+          "九曲河",
+          "西南大学"
+        ],
+        "source": 11
+      },
+      {
+        "date": "2014-11-26",
+        "phase": "增开车站",
+        "names": [
+          "向家岗"
+        ],
+        "source": 6
+      },
+      {
+        "date": "2014-12-30",
+        "phase": "南延",
+        "source": 10,
+        "from": "茶园",
+        "to": "五里店",
+        "exclude": [
+          "江北城"
+        ]
+      },
+      {
+        "date": "2015-02-28",
+        "phase": "增开车站",
+        "names": [
+          "欢乐谷",
+          "黄茅坪"
+        ],
+        "source": 6
+      },
+      {
+        "date": "2015-10-26",
+        "phase": "增开车站",
+        "names": [
+          "高义口",
+          "曹家湾"
+        ],
+        "source": 16
+      },
+      {
+        "date": "2016-01-28",
+        "phase": "增开车站",
+        "names": [
+          "江北城"
+        ],
+        "source": 6
+      },
+      {
+        "date": "2020-12-31",
+        "phase": "国博支线延伸",
+        "source": 10,
+        "from": "悦来",
+        "to": "沙河坝"
+      },
+      {
+        "date": "2025-06-27",
+        "phase": "东站段",
+        "source": 18,
+        "from": "刘家坪",
+        "to": "重庆东站"
+      }
+    ],
+    "9": [
+      {
+        "date": "2022-01-25",
+        "phase": "一期",
+        "source": 25,
+        "from": "高滩岩",
+        "to": "兴科大道",
+        "exclude": [
+          "宝圣湖"
+        ]
+      },
+      {
+        "date": "2022-07-28",
+        "phase": "增开车站",
+        "names": [
+          "宝圣湖"
+        ],
+        "source": 14
+      },
+      {
+        "date": "2023-01-18",
+        "phase": "二期",
+        "source": 26,
+        "from": "兴科大道",
+        "to": "花石沟"
+      }
+    ],
+    "10": [
+      {
+        "date": "2017-12-28",
+        "phase": "一期",
+        "source": 20,
+        "from": "王家庄",
+        "to": "鲤鱼池",
+        "exclude": [
+          "重庆北站南广场"
+        ]
+      },
+      {
+        "date": "2018-12-28",
+        "phase": "增开车站",
+        "names": [
+          "重庆北站南广场"
+        ],
+        "source": 24
+      },
+      {
+        "date": "2023-01-18",
+        "phase": "二期首通段",
+        "source": 20,
+        "from": "鲤鱼池",
+        "to": "后堡"
+      },
+      {
+        "date": "2023-11-30",
+        "phase": "二期后通段",
+        "source": 23,
+        "from": "后堡",
+        "to": "兰花路"
+      }
+    ],
+    "环": [
+      {
+        "date": "2018-12-28",
+        "phase": "东北半环",
+        "source": 5,
+        "from": "重庆图书馆",
+        "to": "海峡路",
+        "via": "五里店",
+        "exclude": [
+          "民安大道",
+          "弹子石",
+          "罗家坝",
+          "南桥寺",
+          "天星桥",
+          "仁济",
+          "上浩"
+        ]
+      },
+      {
+        "date": "2019-01-11",
+        "phase": "增开车站",
+        "names": [
+          "民安大道"
+        ],
+        "source": 6
+      },
+      {
+        "date": "2019-07-01",
+        "phase": "增开车站",
+        "names": [
+          "弹子石",
+          "罗家坝"
+        ],
+        "source": 7
+      },
+      {
+        "date": "2019-12-15",
+        "phase": "增开车站",
+        "names": [
+          "南桥寺"
+        ],
+        "source": 6
+      },
+      {
+        "date": "2019-12-30",
+        "phase": "西南半环",
+        "source": 7,
+        "from": "海峡路",
+        "to": "谢家湾"
+      },
+      {
+        "date": "2019-12-30",
+        "phase": "西南半环",
+        "source": 7,
+        "from": "谢家湾",
+        "to": "奥体中心"
+      },
+      {
+        "date": "2019-12-30",
+        "phase": "西南半环",
+        "source": 7,
+        "from": "奥体中心",
+        "to": "二郎"
+      },
+      {
+        "date": "2021-01-20",
+        "phase": "成环",
+        "source": 6,
+        "from": "二郎",
+        "to": "重庆图书馆",
+        "via": "重庆西站"
+      },
+      {
+        "date": "2021-02-04",
+        "phase": "增开车站",
+        "names": [
+          "天星桥",
+          "仁济"
+        ],
+        "source": 6
+      },
+      {
+        "date": "2023-10-07",
+        "phase": "增开车站",
+        "names": [
+          "上浩"
+        ],
+        "source": 7
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "regular",
+      "no": "2",
+      "match": "动物园",
+      "opened": "2004-11-06",
+      "date": "2005-06-18",
+      "source": 27,
+      "note": "2号线一期结束观光和试运行阶段，正式投入运营。"
+    },
+    {
+      "kind": "regular",
+      "no": "2",
+      "match": "较场口",
+      "opened": "2004-12-11",
+      "date": "2005-06-18",
+      "source": 27,
+      "note": "2号线一期结束观光和试运行阶段，正式投入运营。"
+    },
+    {
+      "kind": "rename",
+      "no": "3",
+      "name": "重庆北站南广场",
+      "old": "重庆北站",
+      "date": "2016-04",
+      "source": 0,
+      "note": "4月分批更换车站、列车导向和广播。"
+    },
+    {
+      "kind": "rename",
+      "no": "6",
+      "name": "欢乐谷",
+      "old": "平场",
+      "date": "2017-12",
+      "source": 1,
+      "note": "12月3日现场报道已见新站牌，按月记录。"
+    },
+    {
+      "kind": "rename",
+      "no": "3",
+      "name": "江北机场T2航站楼",
+      "old": "江北机场",
+      "date": "2017-12",
+      "source": 2,
+      "note": "10号线通车前后分批更新标识，按月记录。"
+    },
+    {
+      "kind": "rename",
+      "no": "3",
+      "name": "重庆工商大学",
+      "old": "五公里",
+      "date": "2019-12-01",
+      "source": 3
+    },
+    {
+      "kind": "rename",
+      "no": "3",
+      "name": "重庆交通大学",
+      "old": "二塘",
+      "date": "2019-12-01",
+      "source": 3
+    },
+    {
+      "kind": "rename",
+      "no": "6",
+      "name": "西南大学",
+      "old": "天生",
+      "date": "2019-12-01",
+      "source": 3
+    },
+    {
+      "kind": "rename",
+      "no": "环",
+      "name": "重庆大学",
+      "old": "沙正街",
+      "date": "2019-12-01",
+      "source": 3
+    },
+    {
+      "kind": "suspend",
+      "no": "环",
+      "match": "海峡路",
+      "opened": "2019-12-30",
+      "date": "2022-01-18",
+      "until": "2022-02-21",
+      "source": 28,
+      "untilSource": 30,
+      "note": "配合鹅公岩轨道大桥检修，海峡路至谢家湾段暂停运营。"
+    },
+    {
+      "kind": "suspend",
+      "no": "环",
+      "match": "奥体中心",
+      "opened": "2019-12-30",
+      "date": "2022-01-18",
+      "until": "2022-03-08",
+      "source": 28,
+      "untilSource": 29,
+      "note": "谢家湾至奥体中心段暂停运营。"
+    },
+    {
+      "kind": "suspend",
+      "no": "环",
+      "match": "陈家坪",
+      "opened": "2019-12-30",
+      "date": "2022-02-13",
+      "until": "2022-03-08",
+      "source": 31,
+      "untilSource": 29,
+      "note": "受沿线燃油渗漏隐患影响，奥体中心至二郎段暂停运营。",
+      "untilNote": "环线恢复全线贯通。"
+    }
+  ]
+}

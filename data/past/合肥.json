@@ -1,0 +1,105 @@
+{
+  "city": "合肥",
+  "sources": [
+    "https://ah.people.com.cn/n2/2025/1030/c358428-41395685.html",
+    "https://ah.people.com.cn/n2/2025/1226/c358428-41454825.html",
+    "https://www.cnr.cn/ah/news/20251225/t20251225_527472472.shtml",
+    "https://bkso.baidu.com/item/%E5%AE%89%E5%8C%BB%E4%B8%80%E9%99%84%E9%99%A2%E5%8C%97%E5%8C%BA%E7%AB%99/64359667?fromModule=lemma_inlink",
+    "https://www.metroman.cn/changelog",
+    "https://artsexpo.cn/index.php/news/14820.html",
+    "https://weibo.com/2/detail/5380663427465253",
+    "https://en.wikipedia.org/w/index.php?title=Urban_rail_transit_in_China&oldid=1393717015"
+  ],
+  "summary": "4号线安医大四附院站更名，北雁湖至青龙岗拆解停运后并入6号线。市博物馆站暂缓开通。S1线五里墩站按实际启用日期补列。",
+  "events": [
+    {
+      "kind": "rename",
+      "no": "4",
+      "name": "安医一附院北区",
+      "old": "安医大四附院",
+      "date": "2023-10-31",
+      "source": 3
+    },
+    {
+      "kind": "recode",
+      "no": "6",
+      "match": "青龙岗",
+      "oldNo": "4",
+      "suspended": "2025-11-05",
+      "date": "2025-12-26",
+      "source": 1,
+      "note": "科大先研院至青龙岗四站停运后改由6号线运营。",
+      "suspensionSource": 0
+    }
+  ],
+  "overrides": {
+    "4": [
+      {
+        "date": "2021-12-26",
+        "phase": "一期",
+        "source": 7,
+        "from": "综保区",
+        "to": "北雁湖"
+      },
+      {
+        "date": "2024-05-01",
+        "phase": "南延",
+        "source": 7,
+        "from": "北雁湖",
+        "to": "烧脉岗"
+      }
+    ],
+    "6": [
+      {
+        "date": "2021-12-26",
+        "phase": "4号线一期西段",
+        "source": 0,
+        "from": "青龙岗",
+        "to": "北雁湖"
+      },
+      {
+        "date": "2025-12-26",
+        "phase": "一期新建段",
+        "source": 1,
+        "from": "北雁湖",
+        "to": "龙塘",
+        "exclude": [
+          "市博物馆"
+        ]
+      }
+    ],
+    "S1": [
+      {
+        "date": "2026-11-19",
+        "phase": "合肥段",
+        "from": "省中医院西区",
+        "to": "T2航站楼",
+        "source": 5
+      },
+      {
+        "date": "2026-12-26",
+        "phase": "五里墩段",
+        "from": "省中医院西区",
+        "to": "五里墩",
+        "source": 6
+      }
+    ]
+  },
+  "exclude": [
+    {
+      "no": "4",
+      "names": [
+        "科大先研院",
+        "量子科学中心",
+        "合肥七中",
+        "青龙岗"
+      ]
+    },
+    {
+      "no": "6",
+      "names": [
+        "市博物馆"
+      ]
+    }
+  ]
+}

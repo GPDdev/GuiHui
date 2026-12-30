@@ -1,0 +1,21 @@
+{
+  "city": "成都",
+  "sources": [
+    "https://zh.wikipedia.org/wiki/%E6%88%90%E9%83%BD%E5%9C%B0%E9%93%8119%E5%8F%B7%E7%BA%BF",
+    "https://sc.people.com.cn/n2/2023/0918/c345167-40574170.html",
+    "https://zh.wikipedia.org/wiki/%E4%B9%9D%E6%B1%9F%E5%8C%97%E7%AB%99_%28%E6%88%90%E9%83%BD%E5%B8%82%29"
+  ],
+  "summary": "原17号线金星至机投桥贯通运营。2023年9月22日两线在九江北拆分，此后金星至九江北归19号线。",
+  "events": [
+    {
+      "kind": "recode",
+      "no": "19",
+      "match": "金星",
+      "opened": "2020-12-18",
+      "oldNo": "17",
+      "date": "2023-09-22",
+      "source": 0,
+      "note": "原17号线在九江北拆分，金星方向改由19号线运营。"
+    }
+  ]
+}

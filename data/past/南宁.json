@@ -1,0 +1,20 @@
+{
+  "city": "南宁",
+  "sources": [
+    "https://v.gxnews.com.cn/live2/44069?order=asc",
+    "https://www.crecg.com/web/xwzx61/gsyw87/2025092915342632930/index.html",
+    "https://www.sina.cn/media/2994833630",
+    "https://www.gxnews.com.cn/staticpages/20160626/newgx576f1aa4-15049549.shtml"
+  ],
+  "summary": "市民代表提前体验南湖至火车东站区间。核对1号线分段运营和4号线后通段。2025年9月26日启用清平坡、龙岗，五象火车站当时未开放。尚未核实其他可重建的旧站旧线。",
+  "events": [
+    {
+      "kind": "trial",
+      "no": "1",
+      "date": "2016-06-25",
+      "opened": "2016-06-28",
+      "note": "市民代表提前体验南湖至火车东站区间。",
+      "source": 3
+    }
+  ]
+}

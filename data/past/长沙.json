@@ -1,0 +1,19 @@
+{
+  "city": "长沙",
+  "sources": [
+    "https://hunan.voc.com.cn/article/202206/20220630121701710187.html",
+    "https://www.cctat.cn/index/shows?catid=52&id=13963"
+  ],
+  "summary": "长沙磁浮快线曾全线停运以安装东延工程道岔，按实际停运和恢复运营日期记录。",
+  "events": [
+    {
+      "kind": "suspend",
+      "no": "磁浮",
+      "date": "2022-05-05",
+      "until": "2022-06-30",
+      "source": 0,
+      "untilSource": 1,
+      "note": "东延线接入黄花机场T3航站楼，既有线加装道岔。"
+    }
+  ]
+}

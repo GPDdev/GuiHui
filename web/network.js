@@ -31,6 +31,18 @@ const Metro=(()=>{
     const ratio=ctx.canvas.width/1600;
     const colorsByLine=new Map();
     ctx.save();ctx.scale(ratio,ratio);
+    // The current network is solid. Retired corridors are included in framing.
+    ctx.save();ctx.setLineDash([6,4]);
+    for(const s of Object.values(network.past?.patches||{})){
+      if(!s.historic)continue;
+      ctx.beginPath();
+      s.points.forEach((n,i)=>{
+        const [x,y]=RailGeo.toWorld(geo,n.lng,n.lat);
+        if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);
+      });
+      trace(ctx,5.4,'#ffffffca');trace(ctx,2.9,'#684c83');
+    }
+    ctx.restore();
     for(const s of network.segments){
       if(!colorsByLine.has(s.no))colorsByLine.set(s.no,paint(s,colorsByLine.size));
       const path=s.points.map(n=>RailGeo.toWorld(geo,n.lng,n.lat));
@@ -46,50 +58,57 @@ const Metro=(()=>{
   function populate(p,net){
     const links=new Map(),palette=new Map();
     p.geo.radius=160/p.meters;
-    p.events=net.segments.map(s=>{
+    const past=net.past||{};
+    function convert(raw){
+      const [x,y]=RailGeo.toWorld(p.geo,raw.lng,raw.lat);
+      const n=raw.key==null?point('bend',x,y):point('station',x,y,raw.name,raw.en||'');
+      const key=raw.key??raw.anchorKey;
+      if(key==null)return n;
+      if(raw.anchorKey!=null)n.trackAnchor=true;
+      if(!links.has(key))links.set(key,n.link);
+      n.link=links.get(key);
+      return n;
+    }
+    const segments=net.segments.slice();
+    for(const [i,s] of Object.entries(past.patches||{}))segments[i]=s;
+    p.events=segments.map(s=>{
+      const points=s.points.map(convert),count=points.filter(n=>n.kind==='station').length;
+      // Keep redundant words out of the opening ribbon, e.g. "一期通车…开通".
+      let phase=s.phase.startsWith(s.name)?s.phase.slice(s.name.length):s.phase;
+      phase=phase.replace(/(?:啟用|启用|开通|通车|通車|运营|運營)$/,'');
+      if(s.single&&count===1&&phase===points[0].name+'站')phase='增设车站';
+      if(s.single&&s.originNo==null){
+        const owner=segments.find(v=>v.originNo===s.no&&v.date<=s.date&&
+          v.points.some(n=>n.anchorKey===s.points[0].key));
+        if(owner&&!past.changes.some(c=>c.kind==='recode'&&c.target===segments.indexOf(owner)&&c.date<=s.date)){
+          s={...s,no:owner.no,name:owner.name,color:owner.color,originNo:s.no};
+        }
+      }
       if(!palette.has(s.no))palette.set(s.no,paint(s,palette.size));
-      const points=s.points.map(raw=>{
-        const [x,y]=RailGeo.toWorld(p.geo,raw.lng,raw.lat);
-        const n=raw.key==null?point('bend',x,y):point('station',x,y,raw.name,raw.en||'');
-        const key=raw.key??raw.anchorKey;
-        if(key==null)return n;
-        if(raw.anchorKey!=null)n.trackAnchor=true;
-        if(!links.has(key))links.set(key,n.link);
-        n.link=links.get(key);
-        return n;
-      });
-      const count=points.filter(n=>n.kind==='station').length;
       const line={...newLine(),no:s.no,name:s.name,mode:s.mode,color:palette.get(s.no),points,
-        date:s.date,phase:s.phase,train:'',action:s.single?'开站':pending(s)?'':'开通',
+        date:s.date,phase,train:'',action:s.action||(s.single?'开站':pending(s)?'':'开通'),
         seconds:s.single?2:Math.round(clamp(2.5+.4*count,3,12)*10)/10,imported:true};
+      if(s.originNo)line.originNo=s.originNo;
       if(s.single)line.infill=true;
       if(!s.single&&count<2)line.trackOpening=true;
       if(typeof s.source==='number')line.sourceIndex=s.source;
       return line;
     });
-    // The network snapshot uses current names. Build the opening-day version first,
-    // then let ordinary editable timeline chapters restore the documented names.
-    const changes=[];
-    for(const row of net.renames||[]){
-      const candidates=p.events.flatMap(l=>row.no&&row.no!==l.no?[]:stations(l)
-        .filter(n=>n.name===row.name).map(n=>({l,n})));
-      if(new Set(candidates.map(c=>c.n.link)).size!==1)continue;
-      const {l,n}=candidates[0],link=n.link;
-      if(l.date>=row.date)continue;
-      const next={name:n.name,en:n.en};
-      for(const line of p.events)for(const st of stations(line)){
-        if(st.link===link){st.name=row.old;st.en=row.oldEn||''}
-      }
-      const event=(kind,date,source)=>({...Chronicle.make(kind),target:l.id,link,date,source,seconds:2.8});
-      if(row.suspended)changes.push(event('suspend',row.suspended,row.suspensionSource));
-      changes.push({...event('rename',row.date,row.source),...next});
-      if(row.suspended)changes.push(event('resume',row.date,row.source));
+    for(const row of past.changes||[]){
+      const {target,key,start,end,points,...props}=row,line=p.events[target];
+      const event={...Chronicle.make(row.kind),...props,target:line.id,seconds:2.8};
+      if(key!=null)event.link=links.get(key);
+      if(points)event.points=points.map(convert);
+      if(start!=null){event.from=line.points[start].id;event.to=line.points[end].id}
+      if(row.kind==='recode')event.color=paint(row,palette.size);
+      p.events.push(event);
     }
-    if(changes.length){p.events.push(...changes);p.events.sort(Chronicle.order)}
-    const intro=p.events.find(e=>stations(e).length>=3)||p.events.find(e=>stations(e).length>=2);
+    p.events.sort(Chronicle.order);
+    const opening=e=>e.type==='line'&&stations(e).length>=2;
+    const intro=p.events.find(e=>opening(e)&&stations(e).length>=3)||p.events.find(opening);
     p.introId=intro?.id||'';
     if(intro){p.from=stations(intro)[0].id;p.to=stations(intro).at(-1).id}
-    p.network={city:net.city,source:net.source,asOf:net.asOf,sources:net.sources};
+    p.network={city:net.city,source:net.source,asOf:net.asOf,sources:net.sources,summary:past.summary||''};
     p.subtitle='轨道交通发展史';
     p.zoom=clamp(Math.round(p.geo.span/18*10)/10,1.9,7.5);
     p.hideRefs=true;
@@ -99,10 +118,10 @@ const Metro=(()=>{
     const b=$('networkReport');
     b.hidden=!project.network;
     if(b.hidden)return;
-    const phases=project.events.filter(e=>e.imported);
+    const phases=project.events.filter(e=>e.imported||e.type==='change');
     const n=phases.filter(pending).length;
     b.classList.toggle('review',n>0);
-    b.innerHTML=icon('list')+'<span>线网资料</span><small>'+ (n?n+' 段日期待核实':phases.length+' 段已导入')+'</small>'+icon('right');
+    b.innerHTML=icon('list')+'<span>线网资料</span><small>'+ (n?n+' 段日期待核实':phases.length+' 项记录')+'</small>'+icon('right');
   }
   function report(){
     const data=project.network,parts=project.events.filter(e=>e.imported||e.type==='change');
@@ -115,8 +134,8 @@ const Metro=(()=>{
     }).join('');
     const html=parts.map(e=>{
       if(e.type==='change'){
-        const s=book.steps.find(v=>v.event===e);
-        return `<button class="sectionRow" data-act="network-select" data-id="${esc(e.id)}"><span class="badge" style="background:#6947aa">${icon('history')}</span><span class="copy"><b>${esc(Chronicle.types[e.kind])}</b><small>${esc(s.subject)}</small></span><span>${esc(e.date)}</span>${icon('right')}</button>`;
+        const s=book.steps.find(v=>v.event===e),ref=data.sources?.indexOf(e.source)??-1;
+        return `<button class="sectionRow" data-act="network-select" data-id="${esc(e.id)}"><span class="badge" style="background:#6947aa">${icon('history')}</span><span class="copy"><b>${esc(Chronicle.types[e.kind]+(ref>=0?'  ['+(ref+1)+']':''))}</b><small>${esc(s.subject)}</small></span><span>${esc(e.date)}</span>${icon('right')}</button>`;
       }
       const list=book.steps.find(s=>s.event===e)?.g?.nodes||stations(e);
       const range=list.length>1?list[0].name+' → '+list.at(-1).name:list[0]?.name||'区间开通';
@@ -125,14 +144,15 @@ const Metro=(()=>{
     }).join('');
     showDialog(data.city+'线网资料',fields(
       `<p>${parts.length} 项线路与历史事件，${n?'其中 '+n+' 段开通日期待核实。':'日期可逐段修改。'}点击任一行编辑，修改后可在左侧按日期排序。</p>`,
+      data.summary?help(esc(data.summary)):'',
       '<input id="findSection" type="search" placeholder="搜索线路、车站、阶段或日期" aria-label="搜索开通记录">',
       '<div class="networkList">'+html+'<p id="noSections" hidden>没有匹配的记录</p></div>',
-      help('线路与站位据 OpenStreetMap 整理，里程按路径估算。按现有线路回放，历史改名、拆分、停运和改线可能与当年不同。'),
-      help('开通日来自维基百科贡献者及各地公开资料（整理数据 CC BY-SA 4.0）或地图记录。没有可靠日期时标记为待核实。'),
+      help('线路与站位据 OpenStreetMap 整理，里程按路径估算。旧线按可考的站序或走向示意，未记载的区间沿用现状。'),
+      help('开通日与历史事件来自维基百科贡献者及各地公开资料（整理数据 CC BY-SA 4.0）或地图记录。没有可靠日期时标记为待核实。'),
       '<div class="netLinks">'+links+'</div>'
     ),btn('close',null,'关闭','','outline')+btn('network-sort','sort','按日期排序','','primary'));
     const search=$('findSection'),rows=modal.querySelectorAll('.sectionRow');
-    const index=parts.map(e=>[e.no,e.name,e.phase,e.date,Chronicle.types[e.kind],book.steps.find(s=>s.event===e)?.subject,...stations(e).flatMap(n=>[n.name,n.en]),...(book.steps.find(s=>s.event===e)?.g?.nodes||[]).flatMap(n=>[n.name,n.en])].join(' ').toLowerCase());
+    const index=parts.map(e=>[e.no,e.name,e.phase,e.note,e.date,Chronicle.types[e.kind],book.steps.find(s=>s.event===e)?.subject,...stations(e).flatMap(n=>[n.name,n.en]),...(book.steps.find(s=>s.event===e)?.g?.nodes||[]).flatMap(n=>[n.name,n.en])].join(' ').toLowerCase());
     search.oninput=()=>{
       const q=search.value.trim().toLowerCase();
       rows.forEach((row,i)=>row.hidden=!index[i].includes(q));

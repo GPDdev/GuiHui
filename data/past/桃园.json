@@ -1,0 +1,20 @@
+{
+  "city": "桃园",
+  "summary": "机场线先向公众开放自由试乘，再转为正式运营。老街溪按通车日出现。未将建设期拟定站名当作运营旧名。",
+  "sources": [
+    "https://www.tymetro.com.tw/tymetro-new/tw/_pages/news/show-322-67.html",
+    "https://www.tymetro.com.tw/tymetro-new/tw/_pages/about/index.php"
+  ],
+  "events": [
+    {
+      "kind": "regular",
+      "no": "A",
+      "trial": "2017-02-16",
+      "trialSource": 0,
+      "opened": "2017-03-02",
+      "date": "2017-03-02",
+      "source": 1,
+      "note": "台北車站至環北结束自由试乘，开始正式运营。"
+    }
+  ]
+}

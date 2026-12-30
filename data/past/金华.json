@@ -1,0 +1,48 @@
+{
+  "city": "金华",
+  "sources": [
+    "https://zzhz.zjol.com.cn/hz/lsnews/202208/t20220830_24731838.shtml",
+    "https://app.tmuyun.com/webDetails/news?id=10917906&tenantId=49",
+    "https://news.zgyww.cn/system/2026/04/30/010300943.shtml",
+    "https://news.zgyww.cn/system/2026/07/04/010304070.shtml",
+    "https://news.zgyww.cn/system/2022/01/13/010219846.shtml",
+    "https://guoqi.zjol.com.cn/yw/202204/t20220419_24106031.shtml",
+    "https://zjnews.zjol.com.cn/202205/t20220507_24192128.shtml"
+  ],
+  "summary": "核对金义段、横店高铁站后开及义乌高铁站试乘与收费日期。金义段、义乌高铁站至凌云段分列公开试乘与收费运营。",
+  "events": [
+    {
+      "kind": "regular",
+      "no": "金义",
+      "opened": "2022-08-30",
+      "trial": "2022-01-11",
+      "phase": "金义段",
+      "date": "2022-08-30",
+      "source": 0,
+      "trialSource": 4,
+      "note": "金义段结束试乘，转入收费运营。"
+    },
+    {
+      "kind": "suspend",
+      "no": "金义",
+      "date": "2022-04-15",
+      "until": "2022-05-07",
+      "source": 5,
+      "untilSource": 6,
+      "note": "金义段暂停试乘。",
+      "untilNote": "金华至秦塘恢复试乘。"
+    },
+    {
+      "kind": "regular",
+      "no": "义东",
+      "match": "义乌高铁站",
+      "opened": "2026-07-01",
+      "trial": "2026-04-26",
+      "phase": "义乌高铁站段",
+      "date": "2026-07-01",
+      "source": 3,
+      "trialSource": 2,
+      "note": "义乌高铁站至凌云区间转入收费运营。"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "city": "哈尔滨",
+  "sources": [
+    "https://www.sohu.com/a/149299633_349336",
+    "https://k.sina.cn/article_1451977335_p568b6a7702700gn5v.html",
+    "https://zh.wikipedia.org/wiki/%E5%87%AF%E7%9B%9B%E6%BA%90%E5%B9%BF%E5%9C%BA%E7%AB%99",
+    "https://www.hlj.gov.cn/hlj/c108424/202112/c00_31180908.shtml",
+    "https://en.wikipedia.org/w/index.php?title=Urban_rail_transit_in_China&oldid=1393717015",
+    "https://www.hlj.gov.cn/hlj/c107858/202411/c00_31788193.shtml"
+  ],
+  "summary": "补录3号线哈尔滨大街站延后投用和更名。不同资料对更名日期记载有出入，采用车站沿革所记月份。",
+  "events": [
+    {
+      "kind": "rename",
+      "no": "3",
+      "old": "哈尔滨大街",
+      "name": "凯盛源广场",
+      "date": "2018-11",
+      "source": 2,
+      "note": "更名按车站沿革所载月份，现场标识更换和正式批复时间可能不同。"
+    }
+  ],
+  "overrides": {
+    "3": [
+      {
+        "date": "2017-01-26",
+        "phase": "一期",
+        "source": 4,
+        "from": "哈尔滨西站",
+        "to": "医大二院",
+        "via": "哈西大街"
+      },
+      {
+        "date": "2017-06-16",
+        "phase": "增开车站",
+        "names": [
+          "凯盛源广场"
+        ],
+        "source": 0
+      },
+      {
+        "date": "2021-11-26",
+        "phase": "二期东南环",
+        "source": 3,
+        "from": "医大二院",
+        "to": "太平桥",
+        "via": "进乡街"
+      },
+      {
+        "date": "2021-11-26",
+        "phase": "二期西段",
+        "source": 3,
+        "from": "哈尔滨西站",
+        "to": "体育公园",
+        "via": "城乡路"
+      },
+      {
+        "date": "2023-09-29",
+        "phase": "二期西北环首通段",
+        "source": 4,
+        "from": "太平桥",
+        "to": "中华巴洛克街区",
+        "via": "靖宇公园"
+      },
+      {
+        "date": "2023-12-26",
+        "phase": "延伸段",
+        "source": 4,
+        "from": "中华巴洛克街区",
+        "to": "北马路"
+      },
+      {
+        "date": "2024-11-26",
+        "phase": "成环",
+        "source": 5,
+        "from": "北马路",
+        "to": "体育公园",
+        "via": "友谊宫"
+      }
+    ]
+  }
+}

@@ -1,0 +1,335 @@
+{
+  "city": "南京",
+  "sources": [
+    "https://news.sina.com.cn/c/2014-05-23/183030213742.shtml",
+    "https://news.sina.com.cn/c/2014-06-24/161030414823.shtml",
+    "https://zh.wikipedia.org/wiki/%E5%BE%90%E5%BA%84%E7%AB%99",
+    "https://www.p5w.net/news/cjxw/201106/t3683702.htm",
+    "https://nj.bendibao.com/traffic/20151019/58122.shtm",
+    "https://jsnews.jschina.com.cn/hxms/202407/t20240705_3429004.shtml",
+    "https://www.xhby.net/content/s66bf218fe4b0458dc38c505a.html",
+    "https://www.xhby.net/content/s676ea075e4b09f022e59b3fd.html",
+    "https://js.ifeng.com/c/8hd46KcEx9E",
+    "https://www.crrcgc.cc/pz/2015-08/27/article_163E0EE1F81B4A17B95F1A16AD81C096.html",
+    "https://newtown.nanjing.gov.cn/xcyx/pzxc/jtpt/201703/t20170317_2112581.html",
+    "https://jsnews.jschina.com.cn/nj/a/202105/t20210501_2774668.shtml",
+    "https://jiangsu.sina.com.cn/news/general/2021-09-16/detail-iktzqtyt6130315.shtml",
+    "https://zh.wikipedia.org/wiki/%E5%8D%97%E4%BA%AC%E6%9C%89%E8%BD%A8%E7%94%B5%E8%BD%A6",
+    "https://bkso.baidu.com/item/%E9%B1%BC%E5%98%B4%E7%AB%99/69305659?fromModule=lemma_inlink",
+    "https://sjw.nanjing.gov.cn/gdzsj/xydt/jddt/201710/t20171031_530814.html",
+    "https://jsnews.jschina.com.cn/hxms/201710/t20171031_1153293.shtml",
+    "https://www.openstreetmap.org/#map=14/31.988/118.691",
+    "https://www.openstreetmap.org/#map=14/32.032/118.895",
+    "https://tiles.openfreemap.org/planet",
+    "https://en.wikipedia.org/w/index.php?title=Urban_rail_transit_in_China&oldid=1393717015",
+    "https://www.js.gov.cn/art/2025/12/20/art_84347_11694227.html"
+  ],
+  "summary": "补入西延改接、南京南站与上元门后开、5号及7号线施工停复运。增补河西和麒麟两条有轨电车，按 OpenStreetMap 站位示意。河西线分段复运，秦新路按恢复客运时的鱼嘴站名切换。",
+  "events": [
+    {
+      "kind": "recode",
+      "no": "10",
+      "match": "小行",
+      "oldNo": "1",
+      "suspended": "2014-06-01",
+      "date": "2014-07-01",
+      "source": 1,
+      "note": "1号线西延四站停运改接，7月随10号线恢复。",
+      "suspensionSource": 0
+    },
+    {
+      "kind": "rename",
+      "no": "4",
+      "name": "徐庄·苏宁总部",
+      "old": "苏宁总部·徐庄",
+      "date": "2018-03",
+      "source": 2
+    },
+    {
+      "kind": "suspend",
+      "no": "7",
+      "date": "2024-07-10",
+      "until": "2024-08-18",
+      "source": 5,
+      "untilSource": 6,
+      "note": "南北两段停运，配合中段割接。"
+    },
+    {
+      "kind": "suspend",
+      "no": "5",
+      "match": "吉印大道",
+      "date": "2025-01-01",
+      "until": "2025-03-12",
+      "source": 7,
+      "untilSource": 8,
+      "note": "南段停运，配合北段割接。"
+    },
+    {
+      "kind": "suspend",
+      "no": "T1",
+      "match": "富春江西街",
+      "date": "2021-05-07",
+      "until": "2021-09-19",
+      "source": 11,
+      "untilSource": 12,
+      "note": "地铁西延工程施工，河西有轨电车停运后先恢复保双街至奥体中心东门。"
+    },
+    {
+      "kind": "suspend",
+      "no": "T1",
+      "match": "保双街东",
+      "date": "2021-05-07",
+      "until": "2024-09-15",
+      "source": 11,
+      "untilSource": 14,
+      "note": "保双街东与鱼嘴两站恢复后全线贯通。"
+    },
+    {
+      "kind": "rename",
+      "no": "T1",
+      "name": "鱼嘴",
+      "old": "秦新路",
+      "date": "2024-09-15",
+      "source": 13,
+      "oldEn": "Qinxin Road",
+      "lineOnly": true,
+      "note": "停运期间更名，按重新载客日切换。"
+    }
+  ],
+  "overrides": {
+    "T1": [
+      {
+        "date": "2014-08-01",
+        "phase": "首通段北段",
+        "from": "奥体中心东门",
+        "to": "保双街",
+        "source": 9
+      },
+      {
+        "date": "2014-08-01",
+        "phase": "首通段南段",
+        "from": "保双街",
+        "to": "鱼嘴",
+        "source": 9
+      }
+    ],
+    "T2": [
+      {
+        "date": "2017-10-31",
+        "phase": "首通段",
+        "from": "马群",
+        "to": "石杨路",
+        "source": 16
+      }
+    ],
+    "1": [
+      {
+        "date": "2005-09-03",
+        "phase": "一期",
+        "source": 20,
+        "from": "迈皋桥",
+        "to": "安德门"
+      },
+      {
+        "date": "2010-05-28",
+        "phase": "南延",
+        "source": 20,
+        "from": "安德门",
+        "to": "中国药科大学",
+        "exclude": [
+          "南京南站"
+        ]
+      },
+      {
+        "date": "2011-06-28",
+        "phase": "增开车站",
+        "source": 3,
+        "names": [
+          "南京南站"
+        ]
+      },
+      {
+        "date": "2022-12-28",
+        "phase": "北延",
+        "source": 20,
+        "from": "八卦洲大桥南",
+        "to": "迈皋桥"
+      }
+    ],
+    "3": [
+      {
+        "date": "2015-04-01",
+        "phase": "首通段",
+        "source": 20,
+        "from": "林场",
+        "to": "秣周东路",
+        "exclude": [
+          "上元门"
+        ]
+      },
+      {
+        "date": "2015-10-18",
+        "phase": "增开车站",
+        "source": 4,
+        "names": [
+          "上元门"
+        ]
+      },
+      {
+        "date": "2025-12-19",
+        "phase": "三期",
+        "source": 21,
+        "from": "秣周东路",
+        "to": "秣陵"
+      }
+    ]
+  },
+  "additionalLines": [
+    {
+      "mode": "有轨电车",
+      "no": "T1",
+      "name": "河西有轨电车",
+      "color": "#72a630",
+      "stations": [
+        [
+          "奥体中心东门",
+          118.723465,
+          32.007039
+        ],
+        [
+          "富春江西街",
+          118.720306,
+          32.003149
+        ],
+        [
+          "元通",
+          118.716073,
+          31.997272
+        ],
+        [
+          "博览中心东门",
+          118.712028,
+          31.992345
+        ],
+        [
+          "江山大街",
+          118.70741,
+          31.987804
+        ],
+        [
+          "友谊街",
+          118.702254,
+          31.982822
+        ],
+        [
+          "平良大街",
+          118.696552,
+          31.979436
+        ],
+        [
+          "吴侯街",
+          118.688913,
+          31.977693
+        ],
+        [
+          "龙王大街",
+          118.682862,
+          31.976924
+        ],
+        [
+          "天保街",
+          118.676194,
+          31.976028
+        ],
+        [
+          "保双街",
+          118.669381,
+          31.975109
+        ],
+        [
+          "保双街东",
+          118.668255,
+          31.971914
+        ],
+        [
+          "鱼嘴",
+          118.662724,
+          31.969766
+        ]
+      ]
+    },
+    {
+      "mode": "有轨电车",
+      "no": "T2",
+      "name": "麒麟有轨电车",
+      "color": "#099a8d",
+      "stations": [
+        [
+          "马群",
+          118.891522,
+          32.051062
+        ],
+        [
+          "百水桥路",
+          118.901086,
+          32.048957
+        ],
+        [
+          "马高路",
+          118.909611,
+          32.049043
+        ],
+        [
+          "北湾营街",
+          118.914583,
+          32.045051
+        ],
+        [
+          "天泉路",
+          118.909503,
+          32.03904
+        ],
+        [
+          "南湾营街",
+          118.904262,
+          32.033874
+        ],
+        [
+          "天兴路",
+          118.899997,
+          32.030381
+        ],
+        [
+          "启迪大街",
+          118.894166,
+          32.026461
+        ],
+        [
+          "麒麟生态公园",
+          118.887316,
+          32.023213
+        ],
+        [
+          "光华路",
+          118.880718,
+          32.020157
+        ],
+        [
+          "水街坊",
+          118.876523,
+          32.016741
+        ],
+        [
+          "智汇路",
+          118.872982,
+          32.012488
+        ],
+        [
+          "石杨路",
+          118.870472,
+          32.007425
+        ]
+      ]
+    }
+  ]
+}

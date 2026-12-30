@@ -1,0 +1,57 @@
+{
+  "city": "宁波",
+  "sources": [
+    "https://news.cnnb.com.cn/system/2024/12/19/030637105.shtml",
+    "https://sdxw.iqilu.com/share/YS0yMS0xNjE3NDExNw%3D%3D.html",
+    "https://news.cnnb.com.cn/system/2024/06/28/030596150.shtml",
+    "https://zh.wikipedia.org/wiki/Special:PermanentLink/96263992"
+  ],
+  "summary": "按运营线网显示与5号线贯通的3号线二期，补入4号线慈城至洪大路七站因声屏障施工停运及提前复运。",
+  "events": [
+    {
+      "kind": "suspend",
+      "no": "4",
+      "match": "官山河",
+      "opened": "2020-12-23",
+      "date": "2024-12-28",
+      "until": "2025-01-10",
+      "source": 0,
+      "untilSource": 1,
+      "note": "声屏障施工期间，4号线暂以庄桥火车站为终点。"
+    }
+  ],
+  "overrides": {
+    "4": [
+      {
+        "date": "2020-12-23",
+        "phase": "首通段东段",
+        "source": 0,
+        "from": "东钱湖",
+        "to": "庄桥火车站"
+      },
+      {
+        "date": "2020-12-23",
+        "phase": "首通段西段",
+        "source": 0,
+        "from": "庄桥火车站",
+        "to": "慈城"
+      },
+      {
+        "date": "2025-01-10",
+        "phase": "增开车站",
+        "source": 3,
+        "names": [
+          "慈城西"
+        ]
+      },
+      {
+        "date": "2025-05-16",
+        "phase": "增开车站",
+        "source": 3,
+        "names": [
+          "国际会议中心"
+        ]
+      }
+    ]
+  }
+}

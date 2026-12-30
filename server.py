@@ -30,7 +30,7 @@ ROOT = Path(sys.executable if getattr(sys, "frozen", False) else __file__).resol
 WEB = (Path(__file__).resolve().parent / "web").resolve()
 OUTPUT = ROOT / "成片"
 PORT = 18758
-VERSION = "1.3.0"
+VERSION = "1.4.0"
 HOST = "127.0.0.1"
 APP = "metro-history-encoder"
 MB = 1024 * 1024
@@ -399,9 +399,9 @@ class Handler(BaseHTTPRequestHandler):
             if not isinstance(data, dict):
                 raise RequestError("请求参数无效")
             if path == "/api/metro":
-                from metro_data import catalog, network_for
+                from metro_data import history_index, network_for
                 if data.get("list") is True:
-                    return {"cities": [{"name": c["city"], "lines": c["lines"]} for c in catalog()]}
+                    return {"cities": history_index()}
                 return {"network": network_for(data.get("name"), data.get("lng"), data.get("lat"))}
             if path == "/api/cities":
                 from city_names import search

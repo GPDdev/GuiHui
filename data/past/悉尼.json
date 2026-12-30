@@ -1,0 +1,129 @@
+{
+  "city": "悉尼",
+  "summary": "向前追溯两段改造前的市郊铁路，含班克斯敦方向分期开通、早期站名及改造停运。旧轨道沿现线示意，只计后来转为地铁的区间。Wiley Park 增站和 Dulwich Hill 更名仅精确到年。",
+  "sources": [
+    "https://www.innerwest.nsw.gov.au/sites/default/files/page-documents/Heritage_Impact_Statement.pdf#page=19",
+    "https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSI-8256%2120190228T022051.483+GMT#page=30",
+    "https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSI-8256%2120190228T022216.247+GMT#page=89",
+    "https://www.sydneymetro.info/sites/default/files/2021-10/Sydney_Metro_City_and_Southwest-Sydenham_to_Bankstown_Heritage_Interpretation_Strategy.pdf#page=40",
+    "https://majorprojects.planningportal.nsw.gov.au/prweb/PRRestService/mp/01/getContent?AttachRef=SSI-8256-PA-72%2120210322T220453.736+GMT#page=48",
+    "https://files.parliament.nsw.gov.au/fileapi/ParlFiles/GetArtifact/TIDC%20Ann%20Report%202009%20web%20version%5B1%5D.pdf?serverRelativeUrl=%2Ftp%2Ffiles%2F48134%2FTIDC+Ann+Report+2009+web+version%5B1%5D.pdf#page=18",
+    "https://opendataforum.transport.nsw.gov.au/t/station-link-data-now-available/1383",
+    "https://www.transport.nsw.gov.au/system/files/media/documents/2024/240929%20-%20HAYLEN%20-%20BANKSTOWN-LINE-CLOSURE_0.pdf#page=1",
+    "https://www.sydneymetro.info/about",
+    "https://www.nsw.gov.au/media-releases/historic-day-for-sydney-as-metro-comes-alive-under-city",
+    "https://www.nsw.gov.au/ministerial-releases/southwest-metro-to-open-friday-30-october-2026",
+    "https://transportnsw.info/news/2026/southwest-metro-now-open",
+    "https://www.sydneymetro.info/article/upgrade-complete-between-epping-and-chatswood"
+  ],
+  "overrides": {
+    "M1": [
+      {
+        "date": "1895-02-01",
+        "from": "Sydenham",
+        "to": "Belmore",
+        "phase": "西段一期",
+        "source": 0
+      },
+      {
+        "date": "1909-04-14",
+        "from": "Belmore",
+        "to": "Bankstown",
+        "exclude": [
+          "Wiley Park"
+        ],
+        "phase": "延伸至 Bankstown",
+        "source": 1
+      },
+      {
+        "date": "1938",
+        "names": [
+          "Wiley Park"
+        ],
+        "phase": "增设车站",
+        "source": 2
+      },
+      {
+        "date": "2009-02-23",
+        "from": "Epping",
+        "to": "Chatswood",
+        "phase": "新建段",
+        "source": 5
+      },
+      {
+        "date": "2019-05-26",
+        "from": "Tallawong",
+        "to": "Epping",
+        "phase": "西北新建段",
+        "source": 8
+      },
+      {
+        "date": "2024-08-19",
+        "from": "Chatswood",
+        "to": "Sydenham",
+        "phase": "市区段",
+        "source": 9
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "rename",
+      "no": "M1",
+      "name": "Hurlstone Park",
+      "old": "Fernhill",
+      "date": "1911-08-19",
+      "source": 4
+    },
+    {
+      "kind": "rename",
+      "no": "M1",
+      "name": "Dulwich Hill",
+      "old": "Wardell Road",
+      "date": "1920",
+      "source": 3
+    },
+    {
+      "kind": "recode",
+      "no": "M1",
+      "match": "Macquarie University",
+      "oldNo": "ECRL",
+      "oldName": "Epping–Chatswood Railway",
+      "oldColor": "#b23434",
+      "date": "2019-05-26",
+      "suspended": "2018-09-30",
+      "suspensionSource": 6,
+      "suspensionNote": "铁路暂停服务，进行地铁改造。",
+      "source": 8,
+      "note": "原市郊铁路改为自动驾驶地铁。"
+    },
+    {
+      "kind": "recode",
+      "no": "M1",
+      "match": "Canterbury",
+      "oldNo": "BK",
+      "oldName": "Bankstown Line",
+      "oldColor": "#f48223",
+      "date": "2026-10-30",
+      "suspended": "2024-09-30",
+      "suspensionSource": 7,
+      "suspensionNote": "原市郊铁路停运，西南段开始地铁改造。",
+      "source": 10,
+      "note": "原市郊铁路区间并入 M1 线。"
+    },
+    {
+      "kind": "recode",
+      "no": "M1",
+      "match": "Lakemba",
+      "oldNo": "BK",
+      "oldName": "Bankstown Line",
+      "oldColor": "#f48223",
+      "date": "2026-10-30",
+      "suspended": "2024-09-30",
+      "suspensionSource": 7,
+      "suspensionNote": "原市郊铁路停运，西南段开始地铁改造。",
+      "source": 10,
+      "note": "原市郊铁路区间并入 M1 线。"
+    }
+  ]
+}

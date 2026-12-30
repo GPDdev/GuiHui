@@ -1,0 +1,27 @@
+{
+  "city": "新北",
+  "summary": "淡海绿山线和安坑轻轨分列开放试乘与正式收费，蓝海线按实际加入时间出现。环状线第一阶段的震后停运在台北工程里回放。",
+  "sources": [
+    "https://zh.wikipedia.org/wiki/淡海輕軌",
+    "https://zh.wikipedia.org/wiki/安坑輕軌",
+    "https://www.ntmetro.com.tw/basic/?node=10136"
+  ],
+  "events": [
+    {
+      "kind": "regular",
+      "no": "V",
+      "opened": "2018-12-24",
+      "date": "2019-02-01",
+      "source": 0,
+      "note": "淡海轻轨绿山线开始收费。"
+    },
+    {
+      "kind": "regular",
+      "no": "K",
+      "opened": "2023-02-10",
+      "date": "2023-03-13",
+      "source": 1,
+      "note": "安坑轻轨试运营结束，开始收费。"
+    }
+  ]
+}

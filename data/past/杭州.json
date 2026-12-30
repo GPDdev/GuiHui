@@ -1,0 +1,503 @@
+{
+  "city": "杭州",
+  "sources": [
+    "https://hznews.hangzhou.com.cn/chengshi/content/2021-07/08/content_8003333.htm",
+    "https://hz.bendibao.com/traffic/202153/102023.shtm",
+    "https://www.hzzx.gov.cn/cshz/content/2024-01/26/content_8680747.htm",
+    "https://zh.wikipedia.org/wiki/%E6%9D%AD%E5%B7%9E%E5%9C%B0%E9%93%81",
+    "https://hznews.hangzhou.com.cn/chengshi/content/2013-06/27/content_4785533.htm",
+    "https://nginx-hzwcm.hangzhou.com.cn/hzwcm/site3/mweb/2025-06/28/content_9027403.html",
+    "https://zjnews.zjol.com.cn/yc/qmt/202507/t20250726_31137106.shtml",
+    "https://zh.wikipedia.org/wiki/%E7%8B%AC%E5%9F%8E%E7%94%9F%E6%80%81%E5%85%AC%E5%9B%AD%E7%AB%99",
+    "https://tidenews.com.cn/news.html?id=2731737",
+    "https://tidenews.com.cn/news.html?id=2753065",
+    "https://en.wikipedia.org/w/index.php?title=Urban_rail_transit_in_China&oldid=1393717015",
+    "https://nginx-hzwcm.hangzhou.com.cn/hzwcm/site3/mweb/2025-01/01/content_8834571.html",
+    "https://zh.wikipedia.org/wiki/杭州地铁9号线"
+  ],
+  "summary": "临平支线按实际独立运营日转入9号线。补录新桥与之浦路更名、19号线机场段施工停复运，并按实际载客日显示独城生态公园、火车东站、文三路等后开车站。",
+  "events": [
+    {
+      "kind": "rename",
+      "no": "6",
+      "name": "阳陂湖",
+      "old": "新桥",
+      "date": "2021-04-30",
+      "source": 1
+    },
+    {
+      "kind": "recode",
+      "no": "9",
+      "oldNo": "1",
+      "oldName": "1号线临平支线",
+      "match": "乔司",
+      "date": "2021-07-10",
+      "source": 0
+    },
+    {
+      "kind": "rename",
+      "no": "6",
+      "name": "之江文化中心",
+      "old": "之浦路",
+      "date": "2024-02-01",
+      "source": 2
+    },
+    {
+      "kind": "suspend",
+      "no": "19",
+      "match": "平澜路",
+      "date": "2024-03-06",
+      "until": "2024-03-31",
+      "source": 8,
+      "untilSource": 9,
+      "note": "御道至永盛路区段加装声屏障，御道以西正常运营。"
+    }
+  ],
+  "overrides": {
+    "19": [
+      {
+        "date": "2022-09-22",
+        "phase": "西段",
+        "from": "火车西站",
+        "to": "御道",
+        "source": 3,
+        "exclude": [
+          "文三路",
+          "五联",
+          "驿城路",
+          "荆长路"
+        ]
+      },
+      {
+        "date": "2022-09-22",
+        "phase": "机场段",
+        "from": "御道",
+        "to": "永盛路",
+        "source": 3
+      },
+      {
+        "date": "2023-02-21",
+        "phase": "增开车站",
+        "source": 3,
+        "names": [
+          "文三路"
+        ]
+      },
+      {
+        "date": "2023-11-30",
+        "phase": "增开车站",
+        "source": 3,
+        "names": [
+          "五联",
+          "驿城路"
+        ]
+      },
+      {
+        "date": "2025-06-30",
+        "phase": "增开车站",
+        "source": 5,
+        "names": [
+          "荆长路"
+        ]
+      }
+    ],
+    "1": [
+      {
+        "date": "2012-11-24",
+        "phase": "一期",
+        "source": 10,
+        "from": "湘湖",
+        "to": "文泽路",
+        "exclude": [
+          "火车东站"
+        ]
+      },
+      {
+        "date": "2013-06-30",
+        "phase": "增开车站",
+        "source": 4,
+        "names": [
+          "火车东站"
+        ]
+      },
+      {
+        "date": "2015-11-24",
+        "phase": "下沙延伸段",
+        "source": 10,
+        "from": "文泽路",
+        "to": "下沙江滨"
+      },
+      {
+        "date": "2020-12-30",
+        "phase": "三期",
+        "source": 10,
+        "from": "下沙江滨",
+        "to": "萧山国际机场"
+      }
+    ],
+    "2": [
+      {
+        "date": "2014-11-24",
+        "phase": "东南段",
+        "source": 10,
+        "from": "朝阳",
+        "to": "钱江路",
+        "exclude": [
+          "钱江世纪城"
+        ]
+      },
+      {
+        "date": "2016-04-28",
+        "phase": "增开车站",
+        "source": 3,
+        "names": [
+          "钱江世纪城"
+        ]
+      },
+      {
+        "date": "2017-07-03",
+        "phase": "西北段",
+        "source": 10,
+        "from": "钱江路",
+        "to": "古翠路",
+        "exclude": [
+          "下宁桥"
+        ]
+      },
+      {
+        "date": "2017-12-27",
+        "phase": "延伸段",
+        "source": 10,
+        "from": "古翠路",
+        "to": "良渚"
+      },
+      {
+        "date": "2020-06-30",
+        "phase": "增开车站",
+        "source": 3,
+        "names": [
+          "下宁桥"
+        ]
+      }
+    ],
+    "3": [
+      {
+        "date": "2022-02-21",
+        "phase": "首通段",
+        "source": 10,
+        "from": "星桥",
+        "to": "潮王路"
+      },
+      {
+        "date": "2022-06-10",
+        "phase": "后通段",
+        "source": 10,
+        "from": "潮王路",
+        "to": "文一西路",
+        "exclude": [
+          "武林门"
+        ]
+      },
+      {
+        "date": "2022-06-10",
+        "phase": "支线",
+        "source": 10,
+        "from": "西溪湿地南",
+        "to": "石马"
+      },
+      {
+        "date": "2022-07-20",
+        "phase": "增开车站",
+        "source": 3,
+        "names": [
+          "武林门"
+        ]
+      },
+      {
+        "date": "2022-09-22",
+        "phase": "北延",
+        "source": 10,
+        "from": "文一西路",
+        "to": "吴山前村"
+      }
+    ],
+    "4": [
+      {
+        "date": "2015-02-02",
+        "phase": "首通段",
+        "source": 10,
+        "from": "彭埠",
+        "to": "近江",
+        "exclude": [
+          "新塘"
+        ]
+      },
+      {
+        "date": "2015-06-28",
+        "phase": "增开车站",
+        "source": 3,
+        "names": [
+          "新塘"
+        ]
+      },
+      {
+        "date": "2018-01-09",
+        "phase": "南段",
+        "source": 10,
+        "from": "近江",
+        "to": "浦沿",
+        "exclude": [
+          "联庄"
+        ]
+      },
+      {
+        "date": "2018-06-06",
+        "phase": "增开车站",
+        "source": 3,
+        "names": [
+          "联庄"
+        ]
+      },
+      {
+        "date": "2022-02-21",
+        "phase": "二期",
+        "source": 10,
+        "from": "彭埠",
+        "to": "池华街",
+        "exclude": [
+          "独城生态公园"
+        ]
+      },
+      {
+        "date": "2025-07-26",
+        "phase": "增开车站",
+        "source": 6,
+        "names": [
+          "独城生态公园"
+        ]
+      }
+    ],
+    "5": [
+      {
+        "date": "2019-06-24",
+        "phase": "首通段",
+        "source": 10,
+        "from": "良睦路",
+        "to": "善贤"
+      },
+      {
+        "date": "2020-04-23",
+        "phase": "西段",
+        "source": 10,
+        "from": "金星",
+        "to": "良睦路"
+      },
+      {
+        "date": "2020-04-23",
+        "phase": "东段",
+        "source": 10,
+        "from": "善贤",
+        "to": "姑娘桥",
+        "exclude": [
+          "火车南站",
+          "宝善桥"
+        ]
+      },
+      {
+        "date": "2020-06-30",
+        "phase": "增开车站",
+        "source": 3,
+        "names": [
+          "火车南站"
+        ]
+      },
+      {
+        "date": "2022-04-01",
+        "phase": "增开车站",
+        "source": 3,
+        "names": [
+          "宝善桥"
+        ]
+      },
+      {
+        "date": "2025-01-01",
+        "phase": "西延",
+        "source": 11,
+        "from": "南湖东",
+        "to": "金星"
+      }
+    ],
+    "6": [
+      {
+        "date": "2020-12-30",
+        "phase": "一期",
+        "source": 10,
+        "from": "钱江世纪城",
+        "to": "美院象山",
+        "exclude": [
+          "之江文化中心"
+        ]
+      },
+      {
+        "date": "2020-12-30",
+        "phase": "双浦支线",
+        "source": 10,
+        "from": "美院象山",
+        "to": "双浦"
+      },
+      {
+        "date": "2020-12-30",
+        "phase": "杭富段",
+        "source": 10,
+        "from": "美院象山",
+        "to": "桂花西路"
+      },
+      {
+        "date": "2021-04-29",
+        "phase": "增开车站",
+        "source": 3,
+        "names": [
+          "之江文化中心"
+        ]
+      },
+      {
+        "date": "2021-11-06",
+        "phase": "二期",
+        "source": 10,
+        "from": "钱江世纪城",
+        "to": "枸桔弄",
+        "exclude": [
+          "丰北",
+          "亚运村"
+        ]
+      },
+      {
+        "date": "2023-02-21",
+        "phase": "增开车站",
+        "source": 3,
+        "names": [
+          "丰北",
+          "亚运村"
+        ]
+      }
+    ],
+    "7": [
+      {
+        "date": "2020-12-30",
+        "phase": "首通段",
+        "source": 10,
+        "from": "奥体中心",
+        "to": "江东二路"
+      },
+      {
+        "date": "2021-09-17",
+        "phase": "西延",
+        "source": 10,
+        "from": "奥体中心",
+        "to": "市民中心"
+      },
+      {
+        "date": "2022-04-01",
+        "phase": "后通段",
+        "source": 10,
+        "from": "市民中心",
+        "to": "吴山广场",
+        "exclude": [
+          "莫邪塘"
+        ]
+      },
+      {
+        "date": "2022-04-22",
+        "phase": "增开车站",
+        "source": 3,
+        "names": [
+          "莫邪塘"
+        ]
+      }
+    ],
+    "9": [
+      {
+        "date": "2012-11-24",
+        "phase": "原1号线临平支线",
+        "source": 12,
+        "from": "客运中心",
+        "to": "临平"
+      },
+      {
+        "date": "2021-09-17",
+        "phase": "北段",
+        "source": 10,
+        "from": "临平",
+        "to": "龙安"
+      },
+      {
+        "date": "2022-04-01",
+        "phase": "南段",
+        "source": 10,
+        "from": "客运中心",
+        "to": "观音塘",
+        "exclude": [
+          "五堡",
+          "六堡"
+        ]
+      },
+      {
+        "date": "2022-12-14",
+        "phase": "增开车站",
+        "source": 3,
+        "names": [
+          "五堡",
+          "六堡"
+        ]
+      }
+    ],
+    "10": [
+      {
+        "date": "2022-02-21",
+        "phase": "首通段",
+        "source": 10,
+        "from": "逸盛路",
+        "to": "翠柏路"
+      },
+      {
+        "date": "2022-06-24",
+        "phase": "延伸段",
+        "source": 10,
+        "from": "翠柏路",
+        "to": "学院路"
+      },
+      {
+        "date": "2022-09-22",
+        "phase": "后通段",
+        "source": 10,
+        "from": "学院路",
+        "to": "黄龙体育中心",
+        "exclude": [
+          "文三路"
+        ]
+      },
+      {
+        "date": "2023-02-21",
+        "phase": "增开车站",
+        "source": 3,
+        "names": [
+          "文三路"
+        ]
+      }
+    ]
+  },
+  "additions": [
+    {
+      "name": "独城生态公园",
+      "no": "4",
+      "after": "吴家角港",
+      "before": "平安桥",
+      "at": [
+        120.1574694,
+        30.3595
+      ],
+      "en": "Ducheng Ecopark",
+      "source": 7
+    }
+  ]
+}

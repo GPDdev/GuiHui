@@ -1,0 +1,25 @@
+{
+  "city": "呼和浩特",
+  "sources": [
+    "https://inews.nmgnews.com.cn/system/2026/11/21/030427973.shtml"
+  ],
+  "summary": "按机场转场当日及场馆搬迁后的站名调整，还原1号线两个车站的旧称。",
+  "events": [
+    {
+      "kind": "rename",
+      "no": "1",
+      "old": "内蒙古博物院",
+      "name": "内蒙古大剧院",
+      "date": "2026-11-26",
+      "source": 0
+    },
+    {
+      "kind": "rename",
+      "no": "1",
+      "old": "坝堰（机场）",
+      "name": "白塔",
+      "date": "2026-11-26",
+      "source": 0
+    }
+  ]
+}

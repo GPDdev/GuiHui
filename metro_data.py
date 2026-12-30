@@ -44,6 +44,11 @@ def catalog():
     return items
 
 
+@lru_cache(maxsize=1)
+def history_index():
+    return json.loads((DATA / "history-index.json").read_text("utf-8-sig"))
+
+
 def network_for(name, lng, lat):
     if (not isinstance(name, str) or not 1 <= len(name) <= 150 or
             not all(type(v) in (int, float) and math.isfinite(v) for v in [lng, lat])
@@ -67,10 +72,15 @@ def load(folder, filename):
         network = json.load(f)
     filepath = DATA / "openings" / (network["city"] + ".json")
     openings = json.loads(filepath.read_text("utf-8-sig")) if filepath.is_file() else {}
+    import past_data
+    history = DATA / "past" / (network["city"] + ".json")
+    past = json.loads(history.read_text("utf-8-sig")) if history.is_file() else dict(sources=[], events=[], summary="")
+    past_data.prepare(network, openings, past)
     result = compile_network(network, openings)
     path = DATA / "renames.json"
     if path.is_file():
         result["renames"] = json.loads(path.read_text("utf-8-sig")).get(network["city"], [])
+    result["past"] = past_data.compile_past(result, past)
     return result
 
 
