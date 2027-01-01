@@ -34,12 +34,15 @@ function remember(old=snapshot()){
 }
 async function travel(stack,reverse){
   if(!stack.length)return;
+  const previousGeo=project.geo;
   pause();reverse.push(snapshot());
   ({project,eventId,pointId}=stack.pop());await assets.prepare(project);
-  mode='select';hover=null;HistoryUI.reset();refresh();if(!watch)drawEditor();
+  mode='select';hover=null;HistoryUI.reset();refresh();
+  if(!watch&&previousGeo!==project.geo)fitMap();
 }
 function refresh({props=true,save=true}={}){
-  book=compile(project);now=clamp(now,0,book.total);
+  const baseTime=now*(book?.filmSpeed??1);
+  book=compile(project);now=clamp(baseTime/book.filmSpeed,0,book.total);
   $('undo').disabled=!undoStack.length;$('redo').disabled=!redoStack.length;
   $('projectName').textContent=project.title;
   paintEvents();paintTrack();paintPalette();
@@ -68,8 +71,9 @@ function paintTrack(){
   $('clips').innerHTML=book.scenes.map(s=>{
     const v=s.event,short=s.type==='change'?Chronicle.types[v.kind].replace(/^车站|^线路/,'').replace('恢复运营','复运'):s.type==='plan'?'规划文件':s.type==='intro'?'片头':s.type==='outro'?'全网':s.name;
     const col=s.type==='line'?v.color:({intro:'#14665b',change:'#6947aa',title:'#465d6b',plan:'#887046',outro:'#476570'}[s.type]);
-    return `<div class="clip ${s.type==='change'?'historyClip':''}" title="${esc(s.name)}  ${s.seconds} 秒" style="--col:${col};width:${s.seconds/total*100}%;min-width:0"><span class="ellipsis">${esc(short)}</span>${v?'<small>'+esc(v.date.slice(0,4))+'</small>':''}</div>`;
+    return `<div class="clip ${s.type==='change'?'historyClip':''}" title="${esc(s.name)}  ${Number(s.seconds.toFixed(2))} 秒" style="--col:${col};width:${s.seconds/total*100}%;min-width:0"><span class="ellipsis">${esc(short)}</span>${v?'<small>'+esc(v.date.slice(0,4))+'</small>':''}</div>`;
   }).join('');
+  $('filmRate').textContent='成片 '+book.filmSpeed+'×';
   $('total').textContent=durationText(book.total);timeline.setAttribute('aria-valuemax',book.total);
   timeUI();
 }
@@ -120,6 +124,7 @@ function seekPointer(e){
 }
 timeline.onpointerdown=e=>{timeline.setPointerCapture(e.pointerId);seekPointer(e)};
 timeline.onpointermove=e=>{if(timeline.hasPointerCapture(e.pointerId))seekPointer(e)};
+for(const rate of [...filmSpeeds,4])$('speed').add(new Option(rate+'×',rate,rate===1,rate===1));
 $('speed').onchange=()=>song.playbackRate=Number($('speed').value);
 film.onclick=play;
 function hideSides(){document.querySelectorAll('.side').forEach(el=>el.classList.remove('show'))}
@@ -161,6 +166,7 @@ window.addEventListener('beforeunload',e=>{
 });
 async function loadProject(p,isNew=false){
   await assets.prepare(p);
+  $('speed').value='1';
   if(project){remember();setMusic(null)}
   else if(startDraft&&startDraft!==p&&!inTutorial()){
     undoStack.push({project:startDraft,eventId:startDraft.events[0]?.id||'',pointId:''});

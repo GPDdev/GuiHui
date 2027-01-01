@@ -12,12 +12,13 @@ const onRoute=p=>['station','bend'].includes(p.kind);
 const stations=l=>l.points.filter(p=>p.kind==='station');
 const lineName=l=>l.name||l.no+'号线';
 const numberLines=ls=>new Set(ls.map(l=>l.no)).size;
-const durationText=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0');
+const durationText=t=>String(Math.floor((t+1e-7)/60)).padStart(2,'0')+':'+String(Math.floor((t+1e-7)%60)).padStart(2,'0');
+const filmSpeeds=[.25,.5,.75,1,1.25,1.5,2];
 const newLine=(no=1)=>({type:'line',id:uid(),name:no+'号线',no:String(no),mode:'地铁',color:colors[(no-1)%colors.length],date:new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10),phase:'一期',action:'开通运营',train:'6B编组',km:0,seconds:8,points:[]});
 const newPlan=()=>({type:'plan',id:uid(),name:'城市轨道交通建设规划',date:'2027-01-01',ref:'',body:'规划线路及开通时间仅为预测，请以实际开通为准。',note:'',image:'',seconds:5});
 const point=(kind,x,y,name='',en='',pos='auto')=>({kind,x,y,name,en,pos,id:uid(),link:uid(),symbol:''});
 function emptyProject(title='我的城市轨道交通发展史'){
-  return {version:1,title,subtitle:'',author:'',baseType:'art',seed:42,meters:26,opacity:88,image:'',geo:null,events:[],
+  return {version:1,title,subtitle:'',author:'',filmSpeed:1,baseType:'art',seed:42,meters:26,opacity:88,image:'',geo:null,events:[],
     introId:'',from:'',to:'',introSec:3.5,titleSec:3,outroSec:4,zoom:2.45,english:true,mini:true,hud:true,badges:true,labels:1};
 }
 function example(){
@@ -176,11 +177,13 @@ function compile(p){
   const routes=steps.filter(s=>s.g?.nodes.length>=2&&s.g.length>0).map(s=>s.g);
   const intro=routes.find(g=>g.line.id===p.introId)||routes.at(-1);
   const selected=steps.find(s=>s.g&&s.g===intro);
-  const scenes=[];
-  let total=0;
-  function add(type,seconds,name,data={}){
-    if(seconds<=0)return;
-    scenes.push({type,seconds,name,start:total,...data});total+=seconds;
+  // Store original seconds for animation cues. Seek, preview and export share the scaled clock.
+  const scenes=[],filmSpeed=p.filmSpeed??1;
+  let baseTotal=0;
+  function add(type,baseSeconds,name,data={}){
+    if(baseSeconds<=0)return;
+    scenes.push({type,baseSeconds,seconds:baseSeconds/filmSpeed,name,start:baseTotal/filmSpeed,...data});
+    baseTotal+=baseSeconds;
   }
   if(selected){
     const chosen=selected.g;
@@ -199,11 +202,11 @@ function compile(p){
   }
   add('outro',p.outroSec,'全网总览',{index,before:final});
   const box=bounds([...valid.flatMap(g=>g.line.points),...steps.filter(v=>v.event.type==='change').flatMap(v=>v.event.points)]);
-  return {project:p,lines,valid,routes,scenes,total,box,...history,...Chronicle.stats(final)};
+  return {project:p,lines,valid,routes,scenes,filmSpeed,baseTotal,total:baseTotal/filmSpeed,box,...history,...Chronicle.stats(final)};
 }
 function timeState(book,time){
-  const scene=book.scenes.find(s=>time<s.start+s.seconds)||book.scenes.at(-1);
+  const scene=book.scenes.findLast(s=>s.start<=time)||book.scenes[0];
   if(!scene)return null;
   const t=clamp((time-scene.start)/scene.seconds);
-  return {scene,t,sec:t*scene.seconds};
+  return {scene,t,sec:t*scene.baseSeconds};
 }

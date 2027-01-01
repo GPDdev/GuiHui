@@ -203,8 +203,12 @@ function sizeMap(){
   const ratio=Math.min(2,Math.max(1.35,window.devicePixelRatio));
   mapCanvas.width=Math.round(mapCanvas.clientWidth*ratio);mapCanvas.height=Math.round(mapCanvas.clientHeight*ratio);drawEditor();
 }
-function fitMap(){
+function fitMap(useFilmFrame=true){
   const w=mapCanvas.clientWidth,h=mapCanvas.clientHeight;
+  if(useFilmFrame&&FilmFrame.overview(book)){
+    cam={x:800,y:450,z:Math.min(w/1600,h/900)};
+    drawEditor();return;
+  }
   const points=project.events.flatMap(l=>l.points||[]);
   if(isCity(project)&&points.length<2){
     cam={x:800,y:450,z:Math.max(w/1600,h/900,.52)};
@@ -357,4 +361,4 @@ mapCanvas.onpointerup=e=>{
 };
 mapCanvas.onpointercancel=()=>{if(drag?.node&&drag.moved){remember(drag.old);refresh()}drag=null};
 mapCanvas.onpointerleave=()=>{hover=null;if(!drag)drawEditor()};
-Object.assign(actions,{in:()=>zoom(1.3),out:()=>zoom(1/1.3),fit:fitMap});
+Object.assign(actions,{in:()=>zoom(1.3),out:()=>zoom(1/1.3),fit:()=>fitMap(false)});

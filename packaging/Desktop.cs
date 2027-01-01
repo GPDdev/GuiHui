@@ -12,7 +12,7 @@ using Microsoft.Web.WebView2.WinForms;
 [assembly: AssemblyTitle("轨绘")]
 [assembly: AssemblyProduct("轨绘")]
 [assembly: AssemblyCompany("GPDdev")]
-[assembly: AssemblyVersion("1.4.0.0")]
+[assembly: AssemblyVersion("1.5.0.0")]
 
 internal sealed class EditorWindow : Form
 {

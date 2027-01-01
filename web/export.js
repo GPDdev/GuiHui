@@ -16,12 +16,13 @@ function exportMenu(){
     field('name','文件名',project.title,{limit:80}),
     two(field('size','分辨率','1920',{choices:[['1280','720p  HD'],['1920','1080p  全高清'],['2560','1440p  QHD'],['3840','2160p  4K']]}),
     field('fps','帧率','30',{choices:['24','25','30','50','60']})),
+    filmTiming(),
     '<div class="row between"><h3>配乐</h3>'+btn('audio','music','选择本地音频','','outline')+'</div>',
     '<div id="audioStatus"></div>',
-    help('MP4 / H.264　'+durationText(book.total)+'　'+book.count+' 座车站　'+book.km.toFixed(1)+' km'),
+    help('MP4 / H.264　'+book.count+' 座车站　'+book.km.toFixed(1)+' km'),
     '<p class="quiet" id="destination">正在检查本地编码器</p>'
   ),btn('close',null,'取消')+btn('render','export','开始合成','','primary'));
-  updateAudio();
+  bindFilmTiming();updateAudio();
   const start=modal.querySelector('[data-act=render]');start.disabled=true;
   if(book.issues.length){
     const {event,error}=book.issues[0];
@@ -47,8 +48,11 @@ function jpeg(canvas){
   return new Promise((ok,fail)=>canvas.toBlob(blob=>blob?ok(blob):fail(new Error('生成画面失败，请尝试降低分辨率')),'image/jpeg',.96));
 }
 async function render(){
-  const opts=readFields(modal),width=Number(opts.size),height=width*9/16,fps=Number(opts.fps),frames=Math.ceil(book.total*fps-1e-7);
+  const opts=readFields(modal),width=Number(opts.size),height=width*9/16,fps=Number(opts.fps);
   if(!opts.name){problem('请填写文件名');return}
+  const rate=Number(opts.filmSpeed);
+  if(rate!==book.filmSpeed){remember();project.filmSpeed=rate;refresh()}
+  const frames=Math.ceil(book.total*fps-1e-7);
   rendering=true;stopExport=false;jobId='';
   showDialog('正在合成视频',fields(
     '<canvas id="renderView" width="832" height="468"></canvas><div class="row between"><b id="progressName">准备编码器</b><span id="percentage">0%</span></div><progress id="progress" max="1" value="0"></progress><p class="quiet" id="eta">请保持当前页面和本地服务开启</p>'

@@ -98,10 +98,11 @@
     <div class="row"><button data-act="start" title="回到开头"><i data-i="start"></i></button>
     <button data-act="play" id="play" title="播放或暂停 空格"><i data-i="play"></i></button>
     <button data-act="next" title="下一段"><i data-i="next"></i></button>
-    <span class="time"><b id="now">00:00</b> / <span id="total">00:00</span></span></div>
+    <span class="time"><b id="now">00:00</b> / <span id="total">00:00</span></span>
+    <button data-act="film-speed" id="filmRate" title="在影片设置中调整成片倍速">成片 1×</button></div>
     <span id="caption"></span>
     <div class="row"><button data-act="scene-edit" id="goto"><i data-i="pen"></i>编辑本段</button>
-    <select aria-label="预览倍速" id="speed"><option value="0.5">0.5×</option><option value="1" selected>1.0×</option><option value="1.5">1.5×</option><option value="2">2.0×</option><option value="4">4.0×</option></select>
+    <label class="row previewSpeed" title="仅改变试听和预览速度，导出按成片倍速播放">预览<select aria-label="预览倍速" id="speed"></select></label>
     <button data-act="full" title="全屏预览"><i data-i="full"></i></button><button data-act="help" title="操作指南"><i data-i="help"></i></button></div>
   </div>
   <div id="track" tabindex="0" role="slider" aria-label="影片时间轴">
@@ -119,6 +120,8 @@
 <script src="history.js"></script>
 <script src="draw.js"></script>
 <script src="measure.js"></script>
+<script src="framing.js"></script>
+<script src="film-design.js"></script>
 <script src="movie.js"></script>
 <script src="ui.js"></script>
 <script src="studio.js"></script>

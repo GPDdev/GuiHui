@@ -55,7 +55,7 @@
       dialog:'settings',accept:'apply-settings',next:'保存设置'},
     {target:'#play',title:'播放你的第一部影片',text:'点击播放，从第一站出发。平时也可以按空格暂停，拖动底部时间轴查看任意时刻。',run:()=>{seek(0);play()}},
     {target:'header [data-act=export]',title:'预览满意后导出',text:'可以先看完整段动画。点击「导出视频」查看分辨率、帧率和配乐选项，这一步还不会生成文件。',preview:true,run:()=>actions.export()},
-    {...group('#modal [data-key=size],#modal [data-key=fps]','选择画质和帧率','试试 720p 和 24 fps。正式导出可选本地配乐，缺少 FFmpeg 时可在导出窗口下载。下一步可选择是否生成 MP4。',()=>{
+    {...group('#modal [data-key=size],#modal [data-key=fps],#modal [data-key=filmSpeed]','选择画质和帧率','试试 720p 和 24 fps。成片倍速调到 0.5×，看看预计片长的变化。预览倍速不会写入影片。下一步可选择是否生成 MP4。',()=>{
       exportPrefs=readFields(modal);modal.close();switchMode(false);timeUI();
     }),dialog:'export',next:'完成练习'}
   ];
@@ -198,6 +198,7 @@
     for(const [k,v] of Object.entries(exportPrefs)){
       const field=modal.querySelector('[data-key="'+k+'"]');if(field)field.value=v;
     }
+    modal.querySelector('[data-key=filmSpeed]')?.dispatchEvent(new Event('input'));
   }
   Object.assign(actions,{tutorial:start,'tour-next':advance,'tour-prev':previous,'tour-exit':exit,
     'tour-save':()=>actions.save(),'tour-export':exportPractice});

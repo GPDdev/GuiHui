@@ -18,7 +18,8 @@ function validateProject(p){
     }
     if(o.id&&!/^[\w-]+$/.test(o.id))fail();
   }
-  check(p,emptyProject());
+  check({filmSpeed:1,...p},emptyProject());
+  if(p.filmSpeed!==undefined&&!filmSpeeds.includes(p.filmSpeed))fail();
   if(p.smoothRoute!==undefined&&typeof p.smoothRoute!=='boolean')fail();
   const limits={introSec:[1,60],titleSec:[0,60],outroSec:[0,60],opacity:[0,100],zoom:[.3,8],labels:[.5,2],meters:[.000001,50000]};
   for(const [k,[min,max]] of Object.entries(limits))if(p[k]<min||p[k]>max)fail();
@@ -26,6 +27,7 @@ function validateProject(p){
   if(p.geo&&(!['lng','lat','dx','dy'].every(k=>Number.isFinite(p.geo[k]))||p.geo.dx<=0||p.geo.dy<=0))fail();
   if(p.geo?.projection==='mercator'){
     const g=p.geo;
+    if(g.filmFrame!==undefined&&typeof g.filmFrame!=='boolean')fail();
     if(g.radius!==undefined&&(!Number.isFinite(g.radius)||g.radius<=0||g.radius>100000))fail();
     if(typeof g.city!=='string'||g.city.length>150||!Number.isFinite(g.span)||g.span<1||g.span>500||
        Math.abs(g.lat)>84||Math.abs(g.lng)>180||!Array.isArray(g.refs)||g.refs.length>5000)fail();
@@ -80,6 +82,28 @@ function layerUI(){
     help('支持 PNG、JPEG、WebP 和含道路、水域或用地的 WGS84 GeoJSON。更换底图会保留线路坐标。')
   ),applyButtons('apply-map'));
 }
+function filmTiming(){
+  const choices=filmSpeeds.map(rate=>[rate,rate+'×'+(rate===1?'  原速':'')]);
+  return '<div class="filmTiming">'+two(
+    field('filmSpeed','成片倍速',book.filmSpeed,{choices}),
+    '<label>预计片长<output id="filmDuration"></output></label>'
+  )+help('按各段原始秒数统一变速，配乐保持原速。')+'</div>';
+}
+function bindFilmTiming(){
+  const speed=modal.querySelector('[data-key=filmSpeed]');
+  const inputs=['introSec','titleSec','outroSec'].map(key=>modal.querySelector('[data-key='+key+']')).filter(Boolean);
+  function update(){
+    let seconds=book.baseTotal;
+    for(const input of inputs){
+      const key=input.dataset.key;
+      if(key!=='introSec'||book.routes.length)seconds+=readValue(input)-project[key];
+    }
+    const tenths=Math.round(10*seconds/Number(speed.value));
+    $('filmDuration').value=durationText(tenths/10)+'.'+tenths%10;
+  }
+  for(const input of [speed,...inputs])input.oninput=update;
+  update();
+}
 function settingsUI(){
   const p=project;
   const opts=book.routes.map(g=>[g.line.id,lineName(g.line)+'  '+g.line.phase+'  '+g.line.date]);
@@ -87,6 +111,7 @@ function settingsUI(){
   showDialog('影片设置',fields(
     field('title','片名与工程名',p.title,{limit:48}),field('subtitle','副标题',p.subtitle,{hint:'城市轨道交通发展史'}),
     field('author','画面署名',p.author,{hint:'留空则不显示'}),
+    filmTiming(),
     '<h3>片头跟拍</h3>',
     field('introId','先展示一段线路，再拉远到全网',intro?.line.id||'',{choices:opts.length?opts:[['','完成一段线路后自动选取']]}),
     '<div id="interval"></div>',
@@ -96,6 +121,7 @@ function settingsUI(){
     two(field('english','英文站名',p.english,{kind:'check'}),field('mini','右上角线网图',p.mini,{kind:'check'})),
     two(field('hud','日期与运营数据',p.hud,{kind:'check'}),field('badges','端点线路编号',p.badges,{kind:'check'}))
   ),applyButtons('apply-settings','保存设置'));
+  bindFilmTiming();
   const select=modal.querySelector('[data-key=introId]');
   function options(){
     const g=book.valid.find(v=>v.line.id===select.value);
@@ -132,9 +158,12 @@ Object.assign(actions,{
     await loadProject(p);modal.close();note('已载入工程，可撤销返回原草稿');
   }),
   settings:settingsUI,
+  'film-speed':()=>{settingsUI();modal.querySelector('[data-key=filmSpeed]').focus()},
   'apply-settings':()=>{
     const next=readFields(modal);if(!next.title){problem('请填写片名');return}
-    remember();Object.assign(project,next);modal.close();now=0;refresh();
+    next.filmSpeed=Number(next.filmSpeed);
+    if(next.filmSpeed===book.filmSpeed)now=0;
+    remember();Object.assign(project,next);modal.close();refresh();
   },
   layers:()=>{layerData={...project};layerUI()},
   'map-image':()=>pickFile('image/png,image/jpeg,image/webp',async f=>{
@@ -162,13 +191,14 @@ Object.assign(actions,{
   help:()=>showDialog('轨绘使用指南',fields(
     '<h3>从真实城市开始</h3><p>输入城市并回车。有线网的城市会预选导入，在预览中确认线路和开通记录后点“导入线网并编辑”。也可取消勾选，从空白路网开始。地图上的空心参考点可吸附站名和坐标，不会出现在成片中。</p>',
     '<h3>改造已有线网</h3><p>点左侧“线网资料”跳转至指定区段，检查标为“待核实”的日期。可拖动车站、改名、调色，或新增一条架空线路。修改后按日期排序再预览。开通资料据维基百科贡献者及各地公开资料整理，详见各城市来源。</p>',
-    '<h3>扩大画面或查看卫星图</h3><p>点地图下方“调整取景”，拖动地图或增大横向范围，按需勾选“精细路网”。点“应用到当前工程”保留线路地理位置。卫星影像仅供编辑参考，预览和视频都使用路网图。</p>',
+    '<h3>扩大画面或查看卫星图</h3><p>点地图下方“调整取景”，拖动地图或增大横向范围，按需勾选“精细路网”。改范围或移动中心后会勾选“成片沿用取景”。应用后全网镜头显示所选范围，线路跟拍留在框内。旧工程可直接勾选，取消后恢复自动适配。卫星影像仅供编辑参考，预览和视频都使用路网图。</p>',
     '<h3>从空白地图开始</h3><p>点击左上工程名新建，或在示例中新增线路。左下“底图”可换成自己的城市图。左侧排列顺序就是播放顺序，日期可填 2028-05-01 或 2035+。</p>',
     '<h3>在地图上画线</h3><p>按 S 后依次点击设站，输入站名后按回车。点击别的线路上的车站建立换乘，点首站可闭环。按 B 加折点，在已有线段上点击可插站或插折点。按 V 拖动标记，滚轮缩放，拖动空白处平移。按 D 设置车辆段，按 T 加注记。</p>',
     '<h3>重现历史变更</h3><p>选中原开通段或车站，点左侧“添加历史事件”，填写生效日期与对象。迁站可以直接点选新位置，改道可在两端之间重画车站与折点。拆分把区间独立成新线，合并沿用接收线路的编号和颜色。暂时关闭请选择停运，之后可以添加恢复运营。拆除会移除选定对象。</p>',
     '<p>点紫色事件对照变更前后。修改日期会重排时间轴，同一天按列表顺序生效。若删除了后续事件依赖的线路，请按“需修正”提示重选目标。工程菜单中的“历史事件示例”演示全部八类操作。</p>',
     '<h3>读图与绘制曲线</h3><p>比例尺随镜头缩放。左下“自动平滑”让线路穿过每座车站，可随时关闭。设站时鼠标旁显示沿线距上一站的公里数，包含折点和曲线，按地图比例估算。</p>',
     '<h3>安排线路和规划</h3><p>分期建设请用“新建延伸段”，编号相同会累计里程。规划文件可以填文字或插入 PDF 单页。点右上角“影片设置”指定片头区间。线路至少需要两座位置不同的车站。</p>',
+    '<h3>放慢或加快影片</h3><p>点时间轴旁的“成片”调整整部影片的倍速，0.5× 会把片长加倍。原始秒数和配乐速度保持不变。导出时也可调整，开始合成后会记入工程。右下角的“预览”只影响本次试看。</p>',
     '<h3>预览并导出</h3><p>空格播放或暂停，点击时间轴跳转，方向键逐步查看，Esc 返回编辑。本机自动保存一份草稿，Ctrl+S 可另存独立工程，配乐需另选。Ctrl+Z 撤销，Ctrl+Y 重做。</p>'
   ),btn('tutorial','guide','进入新手教程','','outline')+btn('close',null,'知道了','','primary'))
 });

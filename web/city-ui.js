@@ -7,7 +7,7 @@ function cityControls(){
   $('work').classList.toggle('city-active',active);
   if(!active)return;
   $('cityTitle').textContent=project.geo.city+'  调整取景  '+project.geo.span+' km'+(project.geo.detail?' 精细':'');
-  $('cityTitle').title=project.geo.city+'，扩大范围或切换精细路网';
+  $('cityTitle').title=project.geo.city+'，调整成片取景或切换精细路网';
   $('referenceToggle').textContent=project.hideRefs?'显示参考':'隐藏参考';
 }
 (()=>{
@@ -20,8 +20,9 @@ function cityControls(){
       ${reframe?'':`<form id="lookup" class="citySearch"><input type="search" maxlength="80" id="cityQuery" aria-label="搜索城市" placeholder="城市名或拼音，例如 徐州、Shanghai" value="${esc(initial)}" autocomplete="off" required>
       <button class="primary" type="submit">加载地图</button></form>
       <div id="choices" class="cityChoices"><button data-query="徐州">徐州</button><button data-query="石家庄">石家庄</button><button data-query="上海">上海</button><button data-query="深圳">深圳</button><button data-query="成都">成都</button></div>`}
-      <div id="areaSettings" class="row between"><label>横向范围<select id="cityWidth" aria-label="横向范围">${Metro.widths.map(n=>`<option value="${n}" ${n===40?'selected':''}>${n} km</option>`).join('')}</select></label>
+      <div id="areaSettings" class="row between" style="flex-wrap:wrap"><label>横向范围<select id="cityWidth" aria-label="横向范围">${Metro.widths.map(n=>`<option value="${n}" ${n===40?'selected':''}>${n} km</option>`).join('')}</select></label>
         <label class="check"><input type="checkbox" id="cityDetail">精细路网</label>
+        <label class="check" title="取消后，成片总览将按线路范围自动取景"><input type="checkbox" id="cityFilmFrame">成片沿用取景</label>
         <button data-act="city-center" class="outline" disabled>${reframe?'恢复原取景':'回到市中心'}</button>
       </div>
       <div id="metroBar" hidden>
@@ -58,7 +59,9 @@ function cityControls(){
       if(importing()&&ready&&!Metro.inside(networkPoints,ready.geo)){fit();return}
       if(ready)preview();
     };
-    $('cityWidth').onchange=$('cityDetail').onchange=()=>{if(selection)load()};
+    $('cityWidth').onchange=()=>{if(selection){$('cityFilmFrame').checked=true;load()}};
+    $('cityDetail').onchange=()=>{if(selection)load()};
+    $('cityFilmFrame').onchange=()=>{if(ready)preview()};
     let pan=null;
     const cv=$('cityPreview');
     cv.onpointerdown=e=>{
@@ -74,7 +77,7 @@ function cityControls(){
       pan=null;cv.style.transform='';
       if(Math.hypot(dx,dy)<4)return;
       const [lng,lat]=RailGeo.toCoord(ready.geo,800-dx*1600/cv.clientWidth,450-dy*900/cv.clientHeight);
-      selection={...selection,lng,lat};load();
+      $('cityFilmFrame').checked=true;selection={...selection,lng,lat};load();
     };
     cv.onpointercancel=()=>{pan=null;cv.style.transform=''};
     toggleApply(false);
@@ -112,6 +115,7 @@ function cityControls(){
   async function choose(i){
     const id=++searchId;
     clearRequest();selection=network=null;toggleApply(false);
+    $('cityFilmFrame').checked=false;
     $('metroBar').hidden=$('dateCredit').hidden=true;
     $('choices').innerHTML=candidates.map((v,k)=>`<button type="button" data-idx="${k}" class="${k===i?'chosen':''}">${esc(v.label)}</button>`).join('');
     $('choices').children[i]?.scrollIntoView({block:'nearest',inline:'nearest'});
@@ -169,8 +173,10 @@ function cityControls(){
       msg.textContent='有站点或标记在画面外，请扩大范围、拖动地图或点「适配全网」。';
       action('city-export').disabled=true;
       action(reframe?'city-current':'city-new').disabled=true;
+    }else if($('cityFilmFrame').checked){
+      msg.textContent='成片总览采用上图的 '+ready.geo.span+' km 范围，跟拍镜头不越界。拖动地图可调整中心。';
     }else if(reframe){
-      msg.textContent='拖动预览图调整中心。应用后保留线路、车辆段、标注和规划，可撤销。';
+      msg.textContent='成片总览自动适配线网。勾选「成片沿用取景」可使用上图范围。';
     }else{
       msg.textContent=ready.geo.city+'，宽 '+ready.geo.span+' km。拖动预览图可调整中心。'+(project||startDraft?'新建会替换当前草稿，可撤销恢复。':importing()?former?'紫色虚线为已退出运营的旧线。':'开通和历史事件按日期播放，均可编辑。':'');
     }
@@ -184,6 +190,13 @@ function cityControls(){
     $('cross').hidden=true;cv.style.transform='';ctx.clearRect(0,0,cv.width,cv.height);
     $('placeStatus').textContent=model.name+'，精细路网需要加载更多道路和地块。';
     try{
+      // Restoring the saved view or just changing the framing option needs no tiles.
+      const g=reframe&&project.geo;
+      if(g&&km===g.span&&model.lng===g.lng&&model.lat===g.lat&&detail===!!g.detail&&assets.images.has(project.image)){
+        baseline=assets.images.get(project.image);
+        ready={image:project.image,baseType:'image',geo:g,meters:project.meters,opacity:project.opacity};
+        msg.hidden=true;bar.hidden=true;preview();$('cross').hidden=false;return;
+      }
       let raster;
       const output=await CityMap.build(model,km,detail,job.signal,(canvas,n,count)=>{
         if(job!==request)return;
@@ -201,12 +214,14 @@ function cityControls(){
   }
   async function apply(fresh,exportNow=false){
     if(!ready)return;
-    const data=ready,useNetwork=fresh&&importing();
+    const data={...ready,geo:{...ready.geo}},useNetwork=fresh&&importing();
+    if($('cityFilmFrame').checked)data.geo.filmFrame=true;
+    else delete data.geo.filmFrame;
     toggleApply(false);
     try{
       if(fresh){
         const name=data.geo.city.replace(/市$/,'');
-        const p={...emptyProject(name+'地铁'),...data,events:[newLine()]};
+        const p={...emptyProject(name+'地铁'),...data,filmSpeed:.75,events:[newLine()]};
         if(useNetwork)Metro.populate(p,network);
         await loadProject(p,!useNetwork);
         if(useNetwork&&network.past?.changes.length){
@@ -215,7 +230,8 @@ function cityControls(){
         }
       }else{
         const changes=[];
-        if(project.geo&&project.baseType==='image'){
+        const sameGrid=reframe&&['lng','lat','dx','dy'].every(k=>data.geo[k]===project.geo[k]);
+        if(project.geo&&project.baseType==='image'&&!sameGrid){
           for(const e of project.events)for(const n of e.points||[]){
             const [x,y]=RailGeo.toWorld(data.geo,...RailGeo.toCoord(project.geo,n.x,n.y));
             if(x<-.001||x>1600.001||y<-.001||y>900.001)throw new Error('所选范围无法覆盖原有点位。请扩大范围或移动中心。');
@@ -231,7 +247,8 @@ function cityControls(){
           data.opacity=project.opacity;
           data.geo.radius=(project.geo.radius??26)/ratio;
           data.meters=project.meters*ratio;
-          project.zoom=clamp(project.zoom*ratio,.3,8);
+          // Keep the user's tracking magnification relative to the new frame.
+          if(!data.geo.filmFrame)project.zoom=clamp(project.zoom*ratio,.3,8);
         }
         Object.assign(project,data);switchMode(false);refresh();fitMap();
       }
@@ -240,6 +257,12 @@ function cityControls(){
       if(exportNow&&useNetwork)actions.export();
     }catch(err){toggleApply(true);problem(err.message)}
   }
+  function restoreView(){
+    const g=project.geo;
+    selection={name:g.city,lng:g.lng,lat:g.lat};
+    $('cityWidth').value=String(g.span);$('cityDetail').checked=!!g.detail;
+    $('cityFilmFrame').checked=g.filmFrame===true;
+  }
   function open(query='',current=false){
     searchId++;selection=network=null;candidates=[];clearRequest();
     reframe=current&&isCity(project);
@@ -247,11 +270,10 @@ function cityControls(){
     if(reframe){
       const g=project.geo;
       if(!Metro.widths.includes(g.span))$('cityWidth').add(new Option(g.span+' km',g.span));
-      $('cityWidth').value=String(g.span);$('cityDetail').checked=!!g.detail;
-      selection={name:g.city,lng:g.lng,lat:g.lat};
+      restoreView();
       oldPoints=Metro.coordinates(project);
       $('metroBar').hidden=false;action('city-fit').hidden=!oldPoints.length;
-      $('lineStats').textContent='当前 '+g.span+' km'+(g.detail?' 精细路网':' 标准路网')+'，共 '+book.count+' 站';
+      $('lineStats').textContent='原取景 '+g.span+' km'+(g.detail?' 精细路网':' 标准路网')+'，共 '+book.count+' 站';
       load();
     }else if(query)search(query);
   }
@@ -262,11 +284,15 @@ function cityControls(){
     'locate-city':()=>open('',true),
     'city-center':()=>{
       if(!selection)return;
-      if(reframe){const g=project.geo;selection={name:g.city,lng:g.lng,lat:g.lat};$('cityWidth').value=String(g.span);$('cityDetail').checked=!!g.detail}
-      else selection={...candidates[selection.origin],origin:selection.origin};
+      if(reframe)restoreView();
+      else{
+        selection={...candidates[selection.origin],origin:selection.origin};
+        $('cityFilmFrame').checked=true;
+      }
       load();
     },
-    'city-fit':fit,'city-export':()=>apply(true,true),'city-new':()=>apply(true),'city-current':()=>apply(false),
+    'city-fit':()=>{$('cityFilmFrame').checked=true;fit()},
+    'city-export':()=>apply(true,true),'city-new':()=>apply(true),'city-current':()=>apply(false),
     'toggle-refs':()=>{remember();project.hideRefs=!project.hideRefs;refresh({props:false})}
   });
 })();
